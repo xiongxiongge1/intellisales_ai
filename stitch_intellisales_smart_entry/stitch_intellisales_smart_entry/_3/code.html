@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>编辑识别详情 - SmartOne</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface": "#0b1c30",
+                        "tertiary-container": "#dd7b07",
+                        "secondary-container": "#2eaafe",
+                        "on-primary-fixed-variant": "#004a75",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-bright": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "primary-fixed": "#cee5ff",
+                        "on-secondary-fixed-variant": "#004a75",
+                        "on-surface-variant": "#3f4851",
+                        "on-primary-fixed": "#001d32",
+                        "secondary-fixed": "#cee5ff",
+                        "on-secondary-container": "#003c61",
+                        "error": "#ba1a1a",
+                        "primary-container": "#009bee",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed-dim": "#96ccff",
+                        "tertiary-fixed-dim": "#ffb77b",
+                        "background": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed": "#ffdcc2",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#904d00",
+                        "on-tertiary-container": "#472400",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001d32",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#6d3900",
+                        "secondary": "#00639a",
+                        "outline-variant": "#bec7d3",
+                        "primary-fixed-dim": "#96ccff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#009BEE",
+                        "outline": "#6f7883",
+                        "on-primary-container": "#002f4d",
+                        "inverse-primary": "#96ccff",
+                        "surface-tint": "#009BEE"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "button": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "button": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar (Transactional - Hidden or Simplified. Let's keep a simplified header for 'Edit' view) -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-[56px] z-50 bg-primary text-on-primary shadow-md shrink-0">
+<div class="flex items-center gap-md">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold">编辑识别详情</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="font-button text-button px-4 py-2 bg-primary-container text-on-primary-container rounded-DEFAULT hover:bg-primary-container/80 transition-colors shadow-sm">
+                保存并返回
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-desktop md:p-margin-desktop bg-background">
+<div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Raw Text / Image Reference (Bento Layout) -->
+<div class="lg:col-span-5 space-y-gutter flex flex-col">
+<!-- Original Image Card (Optional visual context) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_1px_3px_rgba(0,0,0,0.05)] border border-outline-variant/30 overflow-hidden shrink-0">
+<div class="p-4 border-b border-outline-variant/30 bg-surface-bright flex justify-between items-center">
+<h2 class="font-title-sm text-title-sm text-on-surface">名片图像参考</h2>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">zoom_in</span>
+</button>
+</div>
+<div class="h-48 bg-surface-container-low flex items-center justify-center relative group">
+<img alt="A professional business card lying on a minimalist wooden desk. The card features a clean, modern design with a subtle geometric logo in deep blue. The lighting is soft and natural, casting a gentle shadow to the right, highlighting the card's premium texture. The overall aesthetic is corporate, crisp, and high-end." class="max-h-full max-w-full object-contain p-4 opacity-90 transition-opacity group-hover:opacity-100" data-alt="A professional business card lying on a minimalist wooden desk. The card features a clean, modern design with a subtle geometric logo in deep blue. The lighting is soft and natural, casting a gentle shadow to the right, highlighting the card's premium texture. The overall aesthetic is corporate, crisp, and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL2KAXgODc_J_ug6ywGEMlh6U3HW8ary5TpuWszYfi6ilcfxaEl7u44h0qcMvXop6xEI3ZlzJFt3KzVdPqhLEnzyUvDvY8VwzrKiJbh2tweIW0wpOlLWZpsCSabicVcEfndjofIwyPjuOIKuJSod7VNuvDy8Tltf8VIFBxRs7neb-iWIl6CQA8T7ofUDysyL_qTRb7Zb1gtlA_21IM3wlHr2Qptdfp13hYk6vbR3K4sPBgFzsmWOgky6H0QVoUnV-awt6srfl7H9E"/>
+</div>
+</div>
+<!-- Raw OCR Text Edit Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_1px_3px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex-1 flex flex-col">
+<div class="p-4 border-b border-outline-variant/30 bg-surface-bright">
+<h2 class="font-title-sm text-title-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">document_scanner</span>
+                            原始识别文本
+                        </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">直接点击下方文本区域进行修改，结构化字段将尝试同步更新。</p>
+</div>
+<div class="p-4 flex-1">
+<textarea class="w-full h-full min-h-[200px] bg-surface p-4 rounded-DEFAULT border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 font-body-md text-body-md text-on-surface resize-none outline-none transition-all" spellcheck="false">张伟
+技术总监
+
+智汇科技（北京）有限公司
+SmartTech Beijing Co., Ltd.
+
+手机：+86 138 0013 8000
+邮箱：zhangwei@smarttech.com
+地址：北京市海淀区中关村软件园8号楼B座 100094
+网址：www.smarttech.com
+
+提供领先的人工智能与数据分析解决方案。
+                        </textarea>
+</div>
+</div>
+</div>
+<!-- Right Column: Structured Data Editing -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_1px_3px_rgba(0,0,0,0.05)] border border-outline-variant/30 h-full">
+<div class="p-4 lg:p-6 border-b border-outline-variant/30 bg-surface-bright flex justify-between items-center sticky top-0 z-10">
+<h2 class="font-title-sm text-title-sm text-on-surface">结构化字段精细调整</h2>
+<span class="inline-flex items-center gap-1 px-2 py-1 bg-primary-container/10 text-primary rounded-full font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            识别置信度高
+                        </span>
+</div>
+<div class="p-4 lg:p-6 space-y-6">
+<!-- Personal Info Group -->
+<div class="space-y-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20 pb-2">个人信息</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Field: Name -->
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">姓名</label>
+<input class="w-full bg-surface px-3 py-2 rounded-DEFAULT border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 font-body-md text-body-md text-on-surface outline-none transition-all" type="text" value="张伟"/>
+</div>
+<!-- Field: Title -->
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">职位</label>
+<input class="w-full bg-surface px-3 py-2 rounded-DEFAULT border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 font-body-md text-body-md text-on-surface outline-none transition-all" type="text" value="技术总监"/>
+</div>
+</div>
+</div>
+<!-- Company Info Group -->
+<div class="space-y-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20 pb-2">公司信息</h3>
+<div class="grid grid-cols-1 gap-4">
+<!-- Field: Company -->
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">公司名称</label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 material-symbols-outlined text-outline-variant text-xl">business</span>
+<input class="w-full bg-surface pl-10 pr-3 py-2 rounded-DEFAULT border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 font-body-md text-body-md text-on-surface outline-none transition-all" type="text" value="智汇科技（北京）有限公司"/>
+</div>
+</div>
+<!-- Field: Address -->
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">公司地址</label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 material-symbols-outlined text-outline-variant text-xl">location_on</span>
+<input class="w-full bg-surface pl-10 pr-3 py-2 rounded-DEFAULT border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 font-body-md text-body-md text-on-surface outline-none transition-all" type="text" value="北京市海淀区中关村软件园8号楼B座"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact Info Group -->
+<div class="space-y-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20 pb-2">联系方式</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Field: Phone -->
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">手机号码</label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 material-symbols-outlined text-outline-variant text-xl">smartphone</span>
+<input class="w-full bg-surface pl-10 pr-3 py-2 rounded-DEFAULT border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 font-body-md text-body-md text-on-surface outline-none transition-all" type="tel" value="+86 138 0013 8000"/>
+</div>
+</div>
+<!-- Field: Email -->
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">电子邮箱</label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 material-symbols-outlined text-outline-variant text-xl">mail</span>
+<input class="w-full bg-surface pl-10 pr-3 py-2 rounded-DEFAULT border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 font-body-md text-body-md text-on-surface outline-none transition-all" type="email" value="zhangwei@smarttech.com"/>
+</div>
+</div>
+<!-- Field: Website -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">网站</label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 material-symbols-outlined text-outline-variant text-xl">language</span>
+<input class="w-full bg-surface pl-10 pr-3 py-2 rounded-DEFAULT border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 font-body-md text-body-md text-on-surface outline-none transition-all" type="url" value="www.smarttech.com"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar for Mobile/General visibility context -->
+<div class="md:hidden flex flex-col justify-center bg-surface border-t border-outline-variant p-4 shrink-0 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-50">
+<button class="w-full font-button text-button py-3 bg-primary text-on-primary rounded-xl hover:bg-primary/90 transition-colors shadow-md">
+            保存并返回
+        </button>
+</div>
+</body></html>

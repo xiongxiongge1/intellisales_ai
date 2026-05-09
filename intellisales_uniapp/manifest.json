@@ -1,0 +1,19 @@
+{
+  "name": "智捷销售",
+  "appid": "__UNI__INTELLISALES",
+  "description": "AI-powered CRM smart entry mini program.",
+  "versionName": "0.1.0",
+  "versionCode": "1",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "vueVersion": "3"
+}

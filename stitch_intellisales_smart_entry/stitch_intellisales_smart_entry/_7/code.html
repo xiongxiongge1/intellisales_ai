@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartOne - 关系图谱</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f1f3ff",
+                    "secondary-container": "#009bee",
+                    "on-primary-container": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "background": "#f9f9ff",
+                    "outline-variant": "#c0c7d5",
+                    "primary-fixed-dim": "#a3c9ff",
+                    "tertiary-fixed": "#d6e4ef",
+                    "on-surface-variant": "#404753",
+                    "on-secondary-fixed-variant": "#003fa3",
+                    "secondary-fixed-dim": "#b2c5ff",
+                    "outline": "#707785",
+                    "tertiary-container": "#697680",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#009bee",
+                    "surface-container": "#ebedf9",
+                    "on-surface": "#181c23",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#181c23",
+                    "inverse-surface": "#2c3039",
+                    "surface-container-highest": "#dfe2ed",
+                    "secondary-fixed": "#dae2ff",
+                    "on-tertiary-fixed-variant": "#3b4851",
+                    "on-tertiary-fixed": "#101d25",
+                    "on-primary-fixed-variant": "#004883",
+                    "surface-container-high": "#e5e8f3",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#001848",
+                    "on-secondary-container": "#ffffff",
+                    "tertiary": "#505e67",
+                    "surface-dim": "#d7dae5",
+                    "tertiary-fixed-dim": "#bac8d3",
+                    "surface-tint": "#009bee",
+                    "on-tertiary-container": "#fcfcff",
+                    "primary-fixed": "#d3e3ff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eef0fc",
+                    "on-primary-fixed": "#001c39",
+                    "inverse-primary": "#a3c9ff",
+                    "secondary": "#009bee",
+                    "primary": "#009bee",
+                    "surface": "#f9f9ff",
+                    "surface-bright": "#f9f9ff",
+                    "surface-variant": "#dfe2ed",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-lg": "24px",
+                    "gutter-card": "12px",
+                    "stack-sm": "4px",
+                    "margin-page": "16px",
+                    "padding-element": "8px",
+                    "stack-md": "12px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "22px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "11px",
+                            {
+                                    "lineHeight": "14px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        /* Custom styles for diagram nodes to ensure they stack above the SVG lines */
+        .diagram-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        
+        /* Specific positioning for nodes - using percentages for responsiveness */
+        .node-client { top: 50%; left: 50%; }
+        .node-contact-1 { top: 20%; left: 25%; }
+        .node-contact-2 { top: 30%; left: 75%; }
+        .node-opportunity { top: 80%; left: 35%; }
+        .node-sale { top: 75%; left: 80%; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased pb-[80px]"> <!-- Added pb for bottom nav -->
+<!-- TopAppBar from JSON -->
+<header class="bg-primary dark:bg-primary text-on-primary dark:text-on-primary shadow-md docked full-width top-0 flex justify-between items-center w-full px-margin-page h-[56px] z-50 sticky">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-display-lg text-display-lg font-bold text-on-primary dark:text-on-primary">
+            SmartOne
+        </div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<main class="w-full max-w-7xl mx-auto p-margin-page flex flex-col gap-stack-lg min-h-[calc(100vh-56px-80px)] relative">
+<!-- Header Context -->
+<div class="flex flex-col gap-stack-sm md:flex-row md:items-center md:justify-between w-full">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">关系图谱</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Acme Corp 业务生态网络</p>
+</div>
+<!-- Controls / Filters (Glassmorphism card) -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant rounded-xl p-2 flex items-center gap-2 shadow-sm self-start">
+<button class="px-3 py-1.5 rounded-lg bg-primary/10 text-primary font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> 筛选
+                </button>
+<div class="w-px h-6 bg-outline-variant"></div>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">zoom_in</span>
+</button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">zoom_out</span>
+</button>
+</div>
+</div>
+<!-- Diagram Canvas -->
+<div class="flex-grow bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant relative overflow-hidden h-[600px] w-full">
+<!-- Background Grid (subtle) -->
+<div class="absolute inset-0 pointer-events-none opacity-[0.03]" style="background-image: radial-gradient(circle at 1px 1px, currentColor 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- SVG Lines representing connections -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0" preserveaspectratio="none">
+<!-- Client to Contact 1 -->
+<line stroke="#c0c7d5" stroke-dasharray="4 4" stroke-width="2" x1="50%" x2="25%" y1="50%" y2="20%"></line>
+<!-- Client to Contact 2 -->
+<line stroke="#c0c7d5" stroke-width="2" x1="50%" x2="75%" y1="50%" y2="30%"></line>
+<!-- Client to Opportunity -->
+<line stroke="#c0c7d5" stroke-width="3" x1="50%" x2="35%" y1="50%" y2="80%"></line>
+<!-- Client to Sale -->
+<line stroke="#c0c7d5" stroke-width="2" x1="50%" x2="80%" y1="50%" y2="75%"></line>
+<!-- Opportunity to Contact 1 -->
+<line stroke="#e5e8f3" stroke-width="1" x1="35%" x2="25%" y1="80%" y2="20%"></line>
+</svg>
+<!-- Nodes -->
+<!-- Center Node: Client -->
+<div class="diagram-node node-client group cursor-pointer">
+<div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-lg border-4 border-surface-container-lowest relative transition-transform duration-200 group-hover:scale-110">
+<span class="material-symbols-outlined text-on-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">domain</span>
+<!-- Pulse effect -->
+<div class="absolute inset-0 rounded-full border border-primary animate-ping opacity-20"></div>
+</div>
+<div class="mt-2 text-center">
+<p class="font-headline-sm text-headline-sm text-on-surface">Acme Corp</p>
+<p class="font-label-sm text-label-sm text-primary">核心客户</p>
+</div>
+</div>
+<!-- Node: Contact 1 -->
+<div class="diagram-node node-contact-1 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center shadow-md border-2 border-surface-container-lowest transition-transform duration-200 group-hover:scale-110">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">person</span>
+</div>
+<div class="mt-1 text-center bg-surface-container-lowest/80 backdrop-blur-sm px-2 py-1 rounded-md">
+<p class="font-label-md text-label-md text-on-surface">Jane Doe</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">首席技术官</p>
+</div>
+</div>
+<!-- Node: Contact 2 -->
+<div class="diagram-node node-contact-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center shadow-md border-2 border-surface-container-lowest transition-transform duration-200 group-hover:scale-110">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">person</span>
+</div>
+<div class="mt-1 text-center bg-surface-container-lowest/80 backdrop-blur-sm px-2 py-1 rounded-md">
+<p class="font-label-md text-label-md text-on-surface">John Smith</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">采购负责人</p>
+</div>
+</div>
+<!-- Node: Opportunity -->
+<div class="diagram-node node-opportunity group cursor-pointer">
+<div class="w-20 h-20 rounded-2xl bg-secondary-container flex items-center justify-center shadow-md border-2 border-surface-container-lowest transition-transform duration-200 group-hover:-translate-y-2 rotate-3">
+<span class="material-symbols-outlined text-on-primary-container text-[28px]">lightbulb</span>
+</div>
+<div class="mt-2 text-center bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-outline-variant/30 shadow-sm">
+<p class="font-label-md text-label-md text-on-surface">云迁移</p>
+<p class="font-label-sm text-label-sm text-secondary font-medium">$120k</p>
+</div>
+</div>
+<!-- Node: Sale -->
+<div class="diagram-node node-sale group cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-surface-variant flex items-center justify-center shadow-sm border border-outline-variant transition-transform duration-200 group-hover:scale-105">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">monetization_on</span>
+</div>
+<div class="mt-1 text-center">
+<p class="font-label-md text-label-md text-on-surface">Q2 续约</p>
+<span class="inline-block px-1.5 py-0.5 mt-0.5 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-[10px]">已结单</span>
+</div>
+</div>
+<!-- Legend (Bottom Right) -->
+<div class="absolute bottom-4 right-4 bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant rounded-lg p-3 shadow-sm flex flex-col gap-2 z-20">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">图例</p>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-label-md text-label-md text-on-surface">客户节点</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<span class="font-label-md text-label-md text-on-surface">联系人节点</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-secondary-container"></div>
+<span class="font-label-md text-label-md text-on-surface">商机节点</span>
+</div>
+<div class="w-full h-px bg-outline-variant my-1"></div>
+<div class="flex items-center gap-2">
+<div class="w-4 h-0 border-t-2 border-outline-variant"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">强关联</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-4 h-0 border-t-2 border-dashed border-outline-variant"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">弱关联</span>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar from JSON - Active tab set to Statistics based on visualization intent -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-surface dark:bg-surface-container-lowest docked bottom-0 z-50 border-t-0 shadow-lg md:hidden">
+<!-- Inactive: Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-xl" href="#">
+<span class="material-symbols-outlined text-xl">home</span>
+<span class="font-label-sm text-label-sm mt-1">首页</span>
+</a>
+<!-- Inactive: Client -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-xl" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="font-label-sm text-label-sm mt-1">客户</span>
+</a>
+<!-- Active: Statistics (Matches visualization/graph intent) -->
+<a class="flex flex-col items-center justify-center bg-primary-container/10 dark:bg-primary-container text-primary dark:text-on-primary-container rounded-xl p-2 scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-label-sm text-label-sm mt-1 font-bold">统计</span>
+</a>
+<!-- Inactive: Me -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-xl" href="#">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="font-label-sm text-label-sm mt-1">我的</span>
+</a>
+</nav>
+</body></html>

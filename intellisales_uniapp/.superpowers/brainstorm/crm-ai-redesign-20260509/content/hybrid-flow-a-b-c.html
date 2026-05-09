@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IntelliSales Hybrid Redesign</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #eef3f8;
+      color: #172033;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 38px 28px 58px; }
+    .eyebrow { color: #2563eb; font-size: 13px; font-weight: 900; letter-spacing: .08em; }
+    h1 { margin: 10px 0 8px; font-size: 34px; letter-spacing: -0.02em; }
+    .sub { max-width: 840px; margin: 0 0 26px; color: #64748b; line-height: 1.7; }
+    .system {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .panel {
+      background: rgba(255,255,255,.82);
+      border: 1px solid #dbe6f0;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 16px 42px rgba(15, 23, 42, .07);
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 18px; }
+    .tokens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .token { border-radius: 18px; background:#f8fafc; border:1px solid #e2e8f0; padding: 14px; }
+    .swatch { height: 48px; border-radius: 14px; margin-bottom: 10px; }
+    .token b { display:block; font-size: 13px; }
+    .token span { color:#64748b; font-size: 12px; }
+    .flow { display:flex; flex-wrap:wrap; gap:10px; }
+    .step { padding: 10px 13px; border-radius: 999px; background:#eff6ff; color:#1d4ed8; font-weight:800; font-size:13px; }
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .screen-card {
+      border-radius: 28px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid #dbe6f0;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, .08);
+      padding: 22px 18px 20px;
+    }
+    .screen-card h2 { margin: 0 0 6px; font-size: 20px; }
+    .screen-card p { margin: 0 0 18px; color:#64748b; font-size: 14px; line-height: 1.6; }
+    .phone {
+      width: 316px;
+      height: 684px;
+      margin: 0 auto;
+      border: 8px solid #111827;
+      border-radius: 42px;
+      background: #f8fafc;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 20px 34px rgba(2, 6, 23, .15);
+      position: relative;
+    }
+    .top { height: 58px; padding: 14px 18px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-size: 20px; font-weight: 900; color:#0f172a; }
+    .mini { font-size: 11px; color:#1d4ed8; background:#dbeafe; border-radius: 999px; padding: 6px 10px; font-weight:900; }
+    .content { padding: 14px; }
+    .hero {
+      border-radius: 30px;
+      background: linear-gradient(145deg, #0f172a, #1d4ed8 64%, #38bdf8);
+      color: #fff;
+      padding: 22px;
+      min-height: 178px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero:after {
+      content:"";
+      position:absolute;
+      width:160px;
+      height:160px;
+      right:-48px;
+      top:-58px;
+      border-radius:50%;
+      background:rgba(255,255,255,.13);
+    }
+    .hero-title { font-size: 25px; font-weight: 900; line-height: 1.2; max-width: 190px; }
+    .hero-text { color:rgba(255,255,255,.82); font-size: 12px; line-height: 1.55; margin-top: 8px; max-width: 210px; }
+    .voice-row { display:flex; align-items:center; gap:14px; margin-top: 18px; }
+    .mic { width:70px; height:70px; border-radius:50%; background:#fff; color:#2563eb; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:24px; box-shadow:0 14px 28px rgba(2,6,23,.18); }
+    .voice-copy b { display:block; font-size:13px; }
+    .voice-copy span { color:rgba(255,255,255,.76); font-size:11px; }
+    .quick { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+    .quick div { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:14px 12px; font-size:13px; font-weight:900; color:#172033; }
+    .queue-title { display:flex; justify-content:space-between; margin:18px 2px 10px; font-weight:900; }
+    .count { background:#fee2e2; color:#b91c1c; border-radius:999px; padding:3px 8px; font-size:11px; }
+    .draft { background:#fff; border:1px solid #e2e8f0; border-radius:22px; padding:14px; margin-bottom:10px; }
+    .draft .meta { display:flex; justify-content:space-between; color:#64748b; font-size:11px; }
+    .draft b { display:block; margin-top:8px; font-size:15px; }
+    .chips { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+    .chip { border-radius:999px; padding:5px 8px; background:#eff6ff; color:#1d4ed8; font-size:10px; font-weight:800; }
+    .tab { position:absolute; bottom:0; left:0; right:0; height:62px; background:#fff; border-top:1px solid #e2e8f0; display:grid; grid-template-columns:repeat(4,1fr); padding-top:9px; text-align:center; font-size:11px; color:#64748b; }
+    .tab b { display:block; color:#2563eb; font-size:18px; margin-bottom:2px; }
+    .chat { padding: 14px; }
+    .bubble { border-radius: 21px; padding: 12px 14px; margin-bottom: 11px; font-size: 13px; line-height: 1.55; max-width: 88%; }
+    .ai { background:#fff; border:1px solid #e2e8f0; }
+    .user { background:#2563eb; color:#fff; margin-left:auto; }
+    .fields { background:#fff; border:1px solid #dbe6f0; border-radius:24px; padding: 12px 14px; }
+    .field { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid #eef2f7; font-size:12px; }
+    .field:last-child { border-bottom:0; }
+    .field label { color:#64748b; }
+    .field b { font-size:13px; }
+    .miss { color:#dc2626; }
+    .ask { border-radius:18px; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:11px 12px; margin-top:10px; font-size:12px; line-height:1.5; }
+    .confirmbar { position:absolute; left:14px; right:14px; bottom:16px; display:flex; gap:10px; }
+    .btn { flex:1; height:42px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:900; }
+    .primary { background:#2563eb; color:#fff; }
+    .secondary { background:#eef2f7; color:#334155; }
+    .metric-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+    .metric { background:#fff; border:1px solid #e2e8f0; border-radius:22px; padding:14px; min-height:108px; }
+    .metric span { color:#64748b; font-size:12px; }
+    .metric b { display:block; font-size:30px; margin-top:14px; }
+    .insight { border-radius:28px; background:linear-gradient(145deg,#0f172a,#2563eb); color:#fff; padding:20px; }
+    .insight b { display:block; font-size:20px; line-height:1.25; }
+    .insight span { display:block; margin-top:8px; color:rgba(255,255,255,.78); font-size:12px; line-height:1.5; }
+    .risk { background:#fff; border:1px solid #e2e8f0; border-radius:22px; padding:12px; margin-top:10px; display:flex; align-items:center; gap:10px; }
+    .avatar { width:38px; height:38px; border-radius:14px; background:#dbeafe; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-weight:900; }
+    .risk-copy b { font-size:13px; display:block; }
+    .risk-copy span { font-size:11px; color:#64748b; }
+    .ok { margin-top: 26px; background:#fff; border: 1px solid #dbe6f0; border-radius: 24px; padding: 20px; }
+    .ok h2 { margin:0 0 10px; font-size:20px; }
+    .ok ul { margin:0; padding-left:20px; color:#475569; line-height:1.8; }
+    @media (max-width: 1100px) {
+      .system, .screens { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">SELECTED: A 首页 + B 确认页 + C 统计风格</div>
+    <h1>智捷销售小程序重设计：AI 录入工作流</h1>
+    <p class="sub">这版把入口、确认、统计拆成三种不同的使用心智：销售打开首页马上录入；确认页像一个会追问的助手；统计页给主管/销售看“下一步该跟谁”。</p>
+
+    <div class="system">
+      <div class="panel">
+        <h2>设计系统</h2>
+        <div class="tokens">
+          <div class="token"><div class="swatch" style="background:#2563eb"></div><b>Primary</b><span>#2563EB</span></div>
+          <div class="token"><div class="swatch" style="background:#0f172a"></div><b>Ink</b><span>#0F172A</span></div>
+          <div class="token"><div class="swatch" style="background:#f8fafc;border:1px solid #e2e8f0"></div><b>Surface</b><span>#F8FAFC</span></div>
+          <div class="token"><div class="swatch" style="background:#f97316"></div><b>Attention</b><span>#F97316</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>核心流程</h2>
+        <div class="flow">
+          <span class="step">语音 / 图片 / 手动</span>
+          <span class="step">AI 抽取草稿</span>
+          <span class="step">缺字段追问</span>
+          <span class="step">用户确认</span>
+          <span class="step">保存到 CRM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="screens">
+      <div class="screen-card">
+        <h2>首页：任务工作台</h2>
+        <p>保留 A 的效率感，但减少蓝色顶栏压迫，把“说话录入”作为第一视觉焦点。</p>
+        <div class="phone">
+          <div class="top"><span class="brand">IntelliSales</span><span class="mini">AI 助手</span></div>
+          <div class="content">
+            <div class="hero">
+              <div class="hero-title">今天要录入什么？</div>
+              <div class="hero-text">说一句话、拍一张名片，先生成草稿，确认后再写入 CRM。</div>
+              <div class="voice-row">
+                <div class="mic">录</div>
+                <div class="voice-copy"><b>按住说话</b><span>支持客户、联系人、跟进、提醒</span></div>
+              </div>
+            </div>
+            <div class="quick"><div>图片识别</div><div>手动补录</div></div>
+            <div class="queue-title">待确认草稿 <span class="count">3</span></div>
+            <div class="draft"><div class="meta"><span>语音转写</span><span>2分钟前</span></div><b>新增客户与联系人</b><div class="chips"><span class="chip">客户已识别</span><span class="chip">缺电话</span></div></div>
+            <div class="draft"><div class="meta"><span>名片识别</span><span>15分钟前</span></div><b>王明 · 采购经理</b><div class="chips"><span class="chip">可确认</span><span class="chip">疑似重复</span></div></div>
+          </div>
+          <div class="tab"><span><b>⌂</b>首页</span><span>客户</span><span>统计</span><span>我的</span></div>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <h2>确认页：对话式补全</h2>
+        <p>采用 B 的 Copilot 体验。字段不是冷冰冰表单，而是“AI 已理解 + 还需要你补什么”。</p>
+        <div class="phone">
+          <div class="top"><span class="brand">确认草稿</span><span class="mini">缺 1 项</span></div>
+          <div class="chat">
+            <div class="bubble ai">我已整理出客户与联系人信息。保存前还缺“职位”，你可以补充，也可以先保存为待完善。</div>
+            <div class="bubble user">今天见了华峰矿业张总，他负责采购，电话 13800138000。</div>
+            <div class="fields">
+              <div class="field"><label>客户</label><b>华峰矿业</b></div>
+              <div class="field"><label>联系人</label><b>张总</b></div>
+              <div class="field"><label>手机</label><b>13800138000</b></div>
+              <div class="field"><label>职位</label><b class="miss">待补充</b></div>
+            </div>
+            <div class="ask">建议追问：张总在客户公司里是采购经理、采购总监，还是其他职位？</div>
+          </div>
+          <div class="confirmbar"><div class="btn secondary">继续补充</div><div class="btn primary">确认保存</div></div>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <h2>统计页：销售驾驶舱</h2>
+        <p>采用 C 的管理感，但不堆卡片。重点突出“风险客户”和“关系覆盖率”。</p>
+        <div class="phone">
+          <div class="top"><span class="brand">数据概览</span><span class="mini">本周</span></div>
+          <div class="content">
+            <div class="metric-grid">
+              <div class="metric"><span>我的客户</span><b>1,482</b></div>
+              <div class="metric"><span>待跟进</span><b>18</b></div>
+            </div>
+            <div class="insight"><b>关键联系人覆盖率 86%</b><span>3 个高价值客户缺少决策人或采购负责人，需要优先补齐。</span></div>
+            <div class="risk"><div class="avatar">TC</div><div class="risk-copy"><b>TechCorp Industries</b><span>最后联系 62 天前</span></div></div>
+            <div class="risk"><div class="avatar">GL</div><div class="risk-copy"><b>Global Logistics</b><span>最后联系 45 天前</span></div></div>
+            <div class="risk"><div class="avatar">NW</div><div class="risk-copy"><b>New Wave Partners</b><span>缺少关键联系人</span></div></div>
+          </div>
+          <div class="tab"><span>首页</span><span>客户</span><span><b>▥</b>统计</span><span>我的</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ok">
+      <h2>如果你确认这版方向，我会这样重构 uni-app</h2>
+      <ul>
+        <li>重做视觉系统：去掉沉重蓝顶栏，改成轻导航 + 深蓝主操作区。</li>
+        <li>首页聚焦语音录入、图片识别、待确认草稿，不再做杂乱信息堆叠。</li>
+        <li>确认页改为 AI 对话 + 结构化字段卡 + 缺失字段追问。</li>
+        <li>统计页改为销售驾驶舱，突出关系覆盖率、待跟进客户和风险提醒。</li>
+        <li>仍然保持 uni-app 微信小程序限制：不用 div/span/img/a，不用浏览器 API，只用 uni.request。</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

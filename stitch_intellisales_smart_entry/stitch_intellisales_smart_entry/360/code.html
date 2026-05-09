@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>智捷销售 - 客户详情</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f1f3ff",
+                      "secondary-container": "#2e6cee",
+                      "on-primary-container": "#fdfcff",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "background": "#f9f9ff",
+                      "outline-variant": "#c0c7d5",
+                      "primary-fixed-dim": "#a3c9ff",
+                      "tertiary-fixed": "#d6e4ef",
+                      "on-surface-variant": "#404753",
+                      "on-secondary-fixed-variant": "#003fa3",
+                      "secondary-fixed-dim": "#b2c5ff",
+                      "outline": "#707785",
+                      "tertiary-container": "#697680",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#0076d1",
+                      "surface-container": "#ebedf9",
+                      "on-surface": "#181c23",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#181c23",
+                      "inverse-surface": "#2c3039",
+                      "surface-container-highest": "#dfe2ed",
+                      "secondary-fixed": "#dae2ff",
+                      "on-tertiary-fixed-variant": "#3b4851",
+                      "on-tertiary-fixed": "#101d25",
+                      "on-primary-fixed-variant": "#004883",
+                      "surface-container-high": "#e5e8f3",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#001848",
+                      "on-secondary-container": "#fefcff",
+                      "tertiary": "#505e67",
+                      "surface-dim": "#d7dae5",
+                      "tertiary-fixed-dim": "#bac8d3",
+                      "surface-tint": "#0060ab",
+                      "on-tertiary-container": "#fcfcff",
+                      "primary-fixed": "#d3e3ff",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#eef0fc",
+                      "on-primary-fixed": "#001c39",
+                      "inverse-primary": "#a3c9ff",
+                      "secondary": "#0053cf",
+                      "primary": "#009bee",
+                      "surface": "#f9f9ff",
+                      "surface-bright": "#f9f9ff",
+                      "surface-variant": "#dfe2ed",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "stack-lg": "24px",
+                      "gutter-card": "12px",
+                      "stack-sm": "4px",
+                      "margin-page": "16px",
+                      "padding-element": "8px",
+                      "stack-md": "12px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "22px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-20 font-body-md">
+<!-- TopAppBar -->
+<header class="bg-primary dark:bg-primary text-on-primary dark:text-on-primary font-headline-md text-headline-md shadow-md fixed top-0 w-full z-50 flex justify-between items-center px-margin-page h-[56px]">
+<button class="flex items-center justify-center w-10 h-10 hover:bg-white/20 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-display-lg text-display-lg font-bold text-on-primary dark:text-on-primary">
+            智捷销售
+        </div>
+<button class="flex items-center justify-center w-10 h-10 hover:bg-white/20 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<main class="pt-[72px] px-margin-page space-y-stack-lg max-w-4xl mx-auto">
+<!-- Header: Basic Client Info -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-gutter-card border border-outline-variant/30 flex items-start gap-4">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="domain">domain</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Acme Corporation</h1>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="factory">factory</span> 制造业
+                        </p>
+</div>
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm px-2 py-1 rounded-full">核心客户</span>
+</div>
+<div class="flex gap-4 mt-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">年营收</span>
+<span class="font-headline-sm text-headline-sm text-primary">$50M+</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant/30 pl-4">
+<span class="font-label-sm text-label-sm text-outline">所在地</span>
+<span class="font-body-md text-body-md text-on-surface">Seattle, WA</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout for Details -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-stack-lg">
+<!-- Left Column: Contacts & Team Owner -->
+<div class="col-span-1 md:col-span-4 space-y-stack-lg">
+<!-- Contacts List -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-gutter-card border border-outline-variant/30">
+<div class="flex justify-between items-center mb-4 pb-2 border-b border-outline-variant/30">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="contacts">contacts</span> 关键联系人
+                        </h2>
+<button class="text-primary hover:bg-surface-container-low rounded-full p-1"><span class="material-symbols-outlined" data-icon="add">add</span></button>
+</div>
+<ul class="space-y-0">
+<li class="flex items-center gap-3 py-3 border-b border-outline-variant/10 last:border-0">
+<img alt="Contact 1" class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a confident businessman in a modern corporate setting. He is wearing a sharp, tailored blue suit with a crisp white shirt. The background is slightly blurred, showing a bright, well-lit office environment with glass partitions. The lighting is soft and flattering, creating a polished, corporate aesthetic suitable for a CRM contact profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl6detkrjXjbQlDILIQSeVqMZxXPgiw0xzCdImnoRxkG4Fs26dvMpaijs4PgcV63KLop6XtY_EBJCDOIhQMxsJFBDbZxuzN87VWLRXWV9buntEg8GcHg55oXLb23P6LAKSS02nF3UrWD_iVLfuAAg9eKXKXp9lbTtg8m4Mjt2JikzzrMUedNBvcAbsjmy_E1y3oZpA1ITfbJlfFCH-gGyfJsoUfUOh1YGPIedkTY04DeKRUlRluYUT8SCi1sqcRdksqd_fRj78yHs"/>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Robert Chen</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">采购副总裁</p>
+</div>
+<button class="text-primary"><span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span></button>
+</li>
+<li class="flex items-center gap-3 py-3 border-b border-outline-variant/10 last:border-0">
+<img alt="Contact 2" class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a smiling businesswoman in a bright, modern office space. She wears a professional grey blazer. The lighting is bright and natural, highlighting a clean, contemporary corporate aesthetic. The image conveys approachability and competence, perfect for a professional directory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-Slx1JdhBZ5nBSejDTAeTiS1M647pzYuQiG6CCQQihwJTslSGZV6-FgL9gltaE9RGS3j-efKS7RYaCynUMytw7WmSXb9hr_2IQEF8kgf-ijJUHHRP2pH9HBunxXgoOKiQnP3bmgDD8eMgsxM2sVgAOjHXqSarHxGRJzrRd1VQPiWXyVovnvAx5cC7VVkeZ0HBAUX2KbXr9j7ziF646DCniAzTv8waIyiD5YhncjdWftNfG7s5h4m4yRWn18BA06CI9NVBwUODTm0"/>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Sarah Jenkins</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">运营总监</p>
+</div>
+<button class="text-primary"><span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span></button>
+</li>
+</ul>
+</section>
+<!-- Sales/Team Owner -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-gutter-card border border-outline-variant/30">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="badge">badge</span> 负责人
+                    </h2>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-lg">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm">
+                            JD
+                        </div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Jane Doe</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">高级企业客户经理</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Notes & Timeline -->
+<div class="col-span-1 md:col-span-8 space-y-stack-lg">
+<!-- Relationship Notes -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-gutter-card border border-outline-variant/30">
+<div class="flex justify-between items-center mb-3 pb-2 border-b border-outline-variant/30">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="edit_note">edit_note</span> 关系备注
+                        </h2>
+<button class="text-primary font-label-md text-label-md hover:underline">编辑</button>
+</div>
+<div class="bg-surface-container-low/50 p-4 rounded-lg">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                            Acme目前正在评估其第三季度的供应链需求。Robert表示他们希望整合供应商。我们需要在下个月前提交综合物流方案。如果我们达到即将到来的SLA目标，这是一个具有强大扩展潜力的高优先级客户。
+                        </p>
+<div class="mt-3 flex gap-2">
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="sell">sell</span> 追加销售机会</span>
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span> Q3 审查</span>
+</div>
+</div>
+</section>
+<!-- Follow-up History Timeline -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-gutter-card border border-outline-variant/30">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4 flex items-center gap-2 pb-2 border-b border-outline-variant/30">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span> 活动时间线
+                    </h2>
+<div class="relative border-l-2 border-surface-variant ml-4 space-y-6 pb-4">
+<!-- Timeline Item 1 -->
+<div class="relative pl-6">
+<div class="absolute w-4 h-4 bg-primary rounded-full -left-[9px] top-1 border-4 border-surface-container-lowest"></div>
+<div class="mb-1">
+<span class="font-label-sm text-label-sm text-outline">2023年10月24日 - 下午2:00</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">初步沟通电话与采购部</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">讨论了整合方案的初步要求。Sarah要求提供技术简报。</p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-6">
+<div class="absolute w-4 h-4 bg-surface-variant rounded-full -left-[9px] top-1 border-4 border-surface-container-lowest"></div>
+<div class="mb-1">
+<span class="font-label-sm text-label-sm text-outline">2023年10月15日 - 上午10:30</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">邮件已发送</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">发送了第二季度绩效报告，并提议了第三季度同步会议的时间。</p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-6">
+<div class="absolute w-4 h-4 bg-surface-variant rounded-full -left-[9px] top-1 border-4 border-surface-container-lowest"></div>
+<div class="mb-1">
+<span class="font-label-sm text-label-sm text-outline">2023年9月28日</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">合同续约</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">基础合同续约12个月。</p>
+</div>
+</div>
+<button class="w-full mt-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-primary hover:bg-surface-container-low transition-colors">
+                        查看完整历史记录
+                    </button>
+</section>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Hidden on desktop, shown on mobile if this were a top-level dest, but Client Details is usually a sub-page. Including as requested by typical app shell, but normally suppressed on detail views. We will render it to satisfy the shell requirement if it's considered a primary flow, though standard practice would hide it.) -->
+<!-- Suppressed BottomNavBar due to Contextual State & Identity rule: "Task-Focused: Any sub-page featuring a 'Close' or 'Back' action that implies a temporary departure from the main navigation flow." - A Details page is a sub-page. -->
+</body></html>

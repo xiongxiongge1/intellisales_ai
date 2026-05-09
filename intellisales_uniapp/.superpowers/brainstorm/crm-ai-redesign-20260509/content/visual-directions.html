@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IntelliSales CRM AI 助手重设计方向</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #eef3f8;
+      color: #172033;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 42px 28px 56px; }
+    .eyebrow { color: #2563eb; font-weight: 800; letter-spacing: .08em; font-size: 13px; }
+    h1 { margin: 10px 0 8px; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 28px; color: #64748b; font-size: 16px; max-width: 780px; line-height: 1.7; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .option {
+      border: 1px solid #d7e0ea;
+      border-radius: 28px;
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 18px 46px rgba(15, 23, 42, .08);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .option:hover { transform: translateY(-4px); border-color: #2563eb; box-shadow: 0 24px 56px rgba(37, 99, 235, .16); }
+    .option.selected { outline: 4px solid rgba(37,99,235,.18); border-color: #2563eb; }
+    .phone {
+      width: 314px;
+      height: 680px;
+      margin: 28px auto 0;
+      border: 8px solid #111827;
+      border-radius: 42px;
+      background: #f8fafc;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 22px 36px rgba(2, 6, 23, .16);
+      position: relative;
+    }
+    .bar { height: 54px; padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; color: #0f172a; }
+    .brand { font-weight: 900; font-size: 20px; }
+    .pill { border-radius: 999px; padding: 6px 10px; background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 800; }
+    .screen { padding: 16px; }
+    .hero {
+      border-radius: 28px;
+      background: linear-gradient(145deg, #0f172a, #1d4ed8 62%, #38bdf8);
+      color: #fff;
+      padding: 22px;
+      min-height: 170px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -60px;
+      top: -50px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.13);
+    }
+    .hero-title { font-size: 25px; line-height: 1.2; font-weight: 900; margin-bottom: 8px; }
+    .hero-text { font-size: 12px; line-height: 1.55; color: rgba(255,255,255,.82); }
+    .mic {
+      width: 82px; height: 82px; border-radius: 50%;
+      margin: 18px auto 6px;
+      background: #fff; color: #2563eb; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 26px; box-shadow: 0 16px 30px rgba(2, 6, 23, .18);
+    }
+    .quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .quick { height: 58px; border-radius: 18px; background: #fff; border: 1px solid #e2e8f0; padding: 10px; font-weight: 800; font-size: 13px; }
+    .queue { margin-top: 16px; }
+    .queue-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 900; }
+    .badge { background: #fee2e2; color: #b91c1c; border-radius: 999px; padding: 4px 8px; font-size: 11px; }
+    .draft { border-radius: 20px; background: #fff; border: 1px solid #e2e8f0; padding: 14px; margin-bottom: 10px; }
+    .draft-top { display: flex; justify-content: space-between; font-size: 11px; color: #64748b; }
+    .draft strong { display:block; margin: 8px 0 6px; font-size: 15px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { padding: 5px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: 10px; font-weight: 700; }
+    .bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; background: #fff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(4,1fr); text-align: center; padding-top: 9px; color: #64748b; font-size: 11px; }
+    .bottom b { display: block; color: #2563eb; font-size: 18px; margin-bottom: 2px; }
+    .chat-pane { padding: 14px; }
+    .msg { max-width: 86%; border-radius: 20px; padding: 12px 14px; margin-bottom: 12px; font-size: 13px; line-height: 1.55; }
+    .msg.ai { background: #fff; border: 1px solid #e2e8f0; }
+    .msg.user { margin-left: auto; background: #2563eb; color: #fff; }
+    .extracted { border-radius: 22px; background: #fff; border: 1px solid #dbe6f0; padding: 14px; margin-top: 10px; }
+    .field { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #eef2f7; font-size: 12px; }
+    .field:last-child { border-bottom: 0; }
+    .missing { color: #dc2626; font-weight: 900; }
+    .confirmbar { position:absolute; left: 14px; right: 14px; bottom: 16px; display:flex; gap:10px; }
+    .btn { flex: 1; height: 42px; border-radius: 14px; display:flex; align-items:center; justify-content:center; font-size: 13px; font-weight: 900; }
+    .btn.primary { background:#2563eb; color:#fff; }
+    .btn.secondary { background:#eef2f7; color:#334155; }
+    .metric-row { display: grid; grid-template-columns: 1.1fr .9fr; gap: 10px; margin: 14px 0; }
+    .metric { background: #fff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 14px; min-height: 104px; }
+    .metric .num { font-size: 30px; font-weight: 900; margin-top: 12px; }
+    .list-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 13px; margin-top: 10px; display:flex; gap:12px; align-items:center; }
+    .avatar { width:38px; height:38px; border-radius: 14px; background:#dbeafe; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-weight:900; }
+    .copy b { display:block; font-size: 14px; }
+    .copy span { color:#64748b; font-size: 11px; }
+    .body { padding: 24px 26px 28px; border-top: 1px solid #edf2f7; }
+    .name { margin: 0 0 8px; font-size: 21px; font-weight: 900; }
+    .desc { margin: 0; color: #64748b; font-size: 14px; line-height: 1.65; }
+    .best { color: #2563eb; font-weight: 900; font-size: 12px; margin-bottom: 10px; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">CRM AI MINI PROGRAM REDESIGN</div>
+    <h1>请选择小程序的核心视觉方向</h1>
+    <p class="sub">这不是最终代码，而是三种产品气质。目标是让销售人员打开后立刻知道：可以说话、可以传图、可以核对、可以确认入库。点击你更喜欢的方向，也可以告诉我想混合哪些元素。</p>
+
+    <div class="grid">
+      <div class="option" data-choice="a-command-center" onclick="toggleSelect(this)">
+        <div class="phone">
+          <div class="bar"><span class="brand">IntelliSales</span><span class="pill">AI 助手</span></div>
+          <div class="screen">
+            <div class="hero">
+              <div class="hero-title">今天要录入什么？</div>
+              <div class="hero-text">语音、名片、聊天截图都可以。系统先生成草稿，确认后再写入 CRM。</div>
+              <div class="mic">录</div>
+            </div>
+            <div class="quick-row">
+              <div class="quick">图片识别</div>
+              <div class="quick">手动补录</div>
+            </div>
+            <div class="queue">
+              <div class="queue-title">待确认草稿 <span class="badge">3</span></div>
+              <div class="draft">
+                <div class="draft-top"><span>语音转写</span><span>2分钟前</span></div>
+                <strong>新增客户与联系人</strong>
+                <div class="chips"><span class="chip">客户已识别</span><span class="chip">缺电话</span></div>
+              </div>
+              <div class="draft">
+                <div class="draft-top"><span>名片识别</span><span>15分钟前</span></div>
+                <strong>王明 · 采购经理</strong>
+                <div class="chips"><span class="chip">可确认</span><span class="chip">疑似重复</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bottom"><span><b>⌂</b>首页</span><span>客户</span><span>统计</span><span>我的</span></div>
+        </div>
+        <div class="body">
+          <div class="best">推荐方向</div>
+          <div class="name">A. 任务工作台</div>
+          <p class="desc">最适合销售日常使用。首页就是录入入口和待确认队列，层级清楚、轻量、效率高。</p>
+        </div>
+      </div>
+
+      <div class="option" data-choice="b-conversation" onclick="toggleSelect(this)">
+        <div class="phone">
+          <div class="bar"><span class="brand">销售助手</span><span class="pill">对话中</span></div>
+          <div class="chat-pane">
+            <div class="msg ai">你可以直接说：“把今天和华峰矿业张总的沟通记一下，下周三提醒报价。”</div>
+            <div class="msg user">今天见了华峰矿业张总，他负责采购，电话 13800138000。</div>
+            <div class="msg ai">我识别到了这些信息，请核对后保存。</div>
+            <div class="extracted">
+              <div class="field"><span>客户</span><b>华峰矿业</b></div>
+              <div class="field"><span>联系人</span><b>张总</b></div>
+              <div class="field"><span>手机</span><b>13800138000</b></div>
+              <div class="field"><span>职位</span><b class="missing">待补充</b></div>
+            </div>
+          </div>
+          <div class="confirmbar"><div class="btn secondary">继续补充</div><div class="btn primary">确认保存</div></div>
+        </div>
+        <div class="body">
+          <div class="name">B. 对话助手</div>
+          <p class="desc">AI 感最强，适合强调智能交互。但如果销售每天高频操作，纯对话会牺牲扫描效率。</p>
+        </div>
+      </div>
+
+      <div class="option" data-choice="c-sales-cockpit" onclick="toggleSelect(this)">
+        <div class="phone">
+          <div class="bar"><span class="brand">CRM Copilot</span><span class="pill">今日</span></div>
+          <div class="screen">
+            <div class="metric-row">
+              <div class="metric"><span>待确认</span><div class="num">8</div></div>
+              <div class="metric"><span>今日跟进</span><div class="num">12</div></div>
+            </div>
+            <div class="hero">
+              <div class="hero-title">客户关系健康度</div>
+              <div class="hero-text">3 个核心客户超过 30 天未联系，建议优先跟进。</div>
+            </div>
+            <div class="list-item"><div class="avatar">HF</div><div class="copy"><b>华峰矿业</b><span>缺少关键联系人电话</span></div></div>
+            <div class="list-item"><div class="avatar">AC</div><div class="copy"><b>Acme Corp</b><span>商机关系待确认</span></div></div>
+            <div class="list-item"><div class="avatar">TN</div><div class="copy"><b>TechNova</b><span>4 项字段缺失</span></div></div>
+          </div>
+          <div class="bottom"><span>首页</span><span>客户</span><span><b>▥</b>统计</span><span>我的</span></div>
+        </div>
+        <div class="body">
+          <div class="name">C. 销售驾驶舱</div>
+          <p class="desc">更像管理看板，适合主管视角。视觉更商务，但对“随手录入”的核心目标弱一些。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

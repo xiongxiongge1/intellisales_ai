@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>手动录入信息</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface": "#0b1c30",
+                        "tertiary-container": "#dd7b07",
+                        "secondary-container": "#2eaafe",
+                        "on-primary-fixed-variant": "#004a75",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-bright": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "primary-fixed": "#cee5ff",
+                        "on-secondary-fixed-variant": "#004a75",
+                        "on-surface-variant": "#3f4851",
+                        "on-primary-fixed": "#001d32",
+                        "secondary-fixed": "#cee5ff",
+                        "on-secondary-container": "#003c61",
+                        "error": "#ba1a1a",
+                        "primary-container": "#009bee",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed-dim": "#96ccff",
+                        "tertiary-fixed-dim": "#ffb77b",
+                        "background": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed": "#ffdcc2",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#904d00",
+                        "on-tertiary-container": "#472400",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001d32",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#6d3900",
+                        "secondary": "#009bee",
+                        "outline-variant": "#bec7d3",
+                        "primary-fixed-dim": "#96ccff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#009bee",
+                        "outline": "#6f7883",
+                        "on-primary-container": "#002f4d",
+                        "inverse-primary": "#96ccff",
+                        "surface-tint": "#009bee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "button": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "button": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-[80px] md:pb-0 pt-[56px]">
+<!-- TopAppBar -->
+<header class="bg-primary text-on-primary fixed w-full top-0 shadow-md flex justify-between items-center px-margin-page h-[56px] z-50">
+<button class="p-2 hover:bg-primary-container/20 rounded-full transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-display-lg text-display-lg font-bold text-on-primary text-center flex-1">SmartOne</div>
+<button class="p-2 hover:bg-primary-container/20 rounded-full transition-all">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop py-lg">
+<div class="mb-lg flex items-center justify-between">
+<h1 class="font-headline-md text-headline-md text-on-background">手动录入信息</h1>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">close</span>
+<span class="font-button text-button">取消</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-lg">
+<form class="space-y-lg">
+<!-- 客户名称 -->
+<div>
+<label class="block font-title-sm text-title-sm text-on-surface mb-sm" for="customerName">客户名称</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">domain</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all font-body-md text-body-md placeholder:text-on-surface-variant/60" id="customerName" placeholder="请输入完整公司或客户名称" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- 联系人 -->
+<div>
+<label class="block font-title-sm text-title-sm text-on-surface mb-sm" for="contactPerson">联系人</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">person</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all font-body-md text-body-md placeholder:text-on-surface-variant/60" id="contactPerson" placeholder="请输入联系人姓名" type="text"/>
+</div>
+</div>
+<!-- 联系电话 -->
+<div>
+<label class="block font-title-sm text-title-sm text-on-surface mb-sm" for="phoneNumber">联系电话</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">call</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all font-body-md text-body-md placeholder:text-on-surface-variant/60" id="phoneNumber" placeholder="请输入手机或座机号码" type="tel"/>
+</div>
+</div>
+</div>
+<!-- 客户意向 (Optional Select for CRM feel) -->
+<div>
+<label class="block font-title-sm text-title-sm text-on-surface mb-sm" for="intent">初步意向</label>
+<div class="relative">
+<select class="w-full pl-4 pr-10 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface appearance-none focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all font-body-md text-body-md" id="intent">
+<option disabled="" selected="" value="">请选择初步意向</option>
+<option value="high">高意向 - 需立即跟进</option>
+<option value="medium">中意向 - 保持沟通</option>
+<option value="low">低意向 - 长期培育</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- 沟通内容 -->
+<div>
+<label class="block font-title-sm text-title-sm text-on-surface mb-sm" for="communicationDetails">沟通内容记录</label>
+<textarea class="w-full p-4 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all font-body-md text-body-md placeholder:text-on-surface-variant/60 resize-y" id="communicationDetails" placeholder="请详细记录本次沟通的核心内容、客户痛点及下一步计划..." rows="6"></textarea>
+<p class="text-on-surface-variant font-body-sm text-body-sm mt-xs text-right">尽量详尽描述，有助于后续跟进分析</p>
+</div>
+<!-- 附件上传 (Optional CRM feature) -->
+<div>
+<label class="block font-title-sm text-title-sm text-on-surface mb-sm">附件 (可选)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-lg text-center hover:bg-surface-container-low transition-colors cursor-pointer flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant mb-2">cloud_upload</span>
+<p class="font-body-md text-body-md text-on-surface">点击或拖拽文件上传</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">支持名片扫描件、合同草稿等 (最大 10MB)</p>
+</div>
+</div>
+</form>
+</div>
+<!-- Sticky Bottom Action Area for Mobile / Standard for Desktop -->
+<div class="fixed bottom-0 left-0 w-full md:static md:w-auto bg-surface-container-lowest md:bg-transparent border-t border-outline-variant/30 md:border-none p-4 md:p-0 mt-lg flex justify-end gap-md shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] md:shadow-none z-40">
+<button class="px-6 py-2 rounded-lg border border-outline text-on-surface font-button text-button hover:bg-surface-container-high transition-colors" type="button">
+                重置
+            </button>
+<button class="px-6 py-2 rounded-lg bg-primary text-on-primary font-button text-button hover:bg-primary/90 shadow-sm hover:shadow-md transition-all flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                提交录入
+            </button>
+</div>
+</main>
+</body></html>

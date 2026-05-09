@@ -1,0 +1,73 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
+      "path": "pages/manual-entry/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
+      "path": "pages/image-recognition/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
+      "path": "pages/draft-detail/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
+      "path": "pages/review/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
+      "path": "pages/customer-detail/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
+      "path": "pages/relation-map/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
+      "path": "pages/statistics/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "智捷销售",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f4f6fb"
+  }
+}

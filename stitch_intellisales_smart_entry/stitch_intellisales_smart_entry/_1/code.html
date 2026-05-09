@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>草稿详情 - SmartOne CRM</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface": "#0b1c30",
+                        "tertiary-container": "#dd7b07",
+                        "secondary-container": "#2eaafe",
+                        "on-primary-fixed-variant": "#004a75",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-bright": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "primary-fixed": "#cee5ff",
+                        "on-secondary-fixed-variant": "#004a75",
+                        "on-surface-variant": "#3f4851",
+                        "on-primary-fixed": "#001d32",
+                        "secondary-fixed": "#cee5ff",
+                        "on-secondary-container": "#003c61",
+                        "error": "#ba1a1a",
+                        "primary-container": "#009bee",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed-dim": "#96ccff",
+                        "tertiary-fixed-dim": "#ffb77b",
+                        "background": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed": "#ffdcc2",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#904d00",
+                        "on-tertiary-container": "#472400",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001d32",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#6d3900",
+                        "secondary": "#009bee",
+                        "outline-variant": "#bec7d3",
+                        "primary-fixed-dim": "#96ccff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#009bee",
+                        "outline": "#6f7883",
+                        "on-primary-container": "#002f4d",
+                        "inverse-primary": "#96ccff",
+                        "surface-tint": "#009bee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "button": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "button": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- Contextual Header (Sub-page, suppresses global nav shell) -->
+<header class="bg-surface-container-lowest border-b border-outline-variant px-margin-mobile md:px-margin-desktop h-[56px] flex items-center justify-between z-40 sticky top-0 shadow-sm">
+<div class="flex items-center gap-sm">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-container text-on-surface transition-colors cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-title-sm text-title-sm text-on-surface">草稿详情</h1>
+</div>
+<div>
+<!-- Status Soft Tag -->
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded-full bg-surface-container-highest text-primary font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]">edit_document</span>
+                待完善
+            </span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop pb-[100px]">
+<div class="max-w-4xl mx-auto space-y-gutter">
+<!-- Meta Data Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">document_scanner</span>
+</div>
+<div>
+<h2 class="font-body-md text-body-md font-medium text-on-surface">智能名片解析</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">识别于 2023-10-27 14:30</p>
+</div>
+</div>
+<div class="flex flex-col items-start sm:items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">识别置信度</span>
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] rounded-full"></div>
+</div>
+<span class="font-body-sm text-body-sm text-primary font-medium">85%</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Source & Parsed Data -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Source Image Preview (Left Col on Desktop) -->
+<div class="md:col-span-4 flex flex-col gap-sm">
+<h3 class="font-title-sm text-title-sm text-on-surface px-1">原始影像</h3>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm relative group aspect-[3/2] md:aspect-auto md:h-full min-h-[200px]">
+<img alt="Scanned Business Card" class="w-full h-full object-cover opacity-90 transition-opacity group-hover:opacity-100" data-alt="A macro, slightly angled shot of a modern, minimalist business card lying on a clean white desk surface. The card features crisp, dark typography on a stark white background, illuminated by bright, diffused daylight creating soft shadows. The overall aesthetic perfectly matches a pristine, professional light-mode corporate environment, emphasizing clarity and modern design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjSdVGBYeTJUfPvZP_UTwCcRy3i9DpVE-ZmY7e-THf3tmC0zK58TMb7lwPa_T03gc63nPyWUEVU-qdLTK2DWBTW2NE0JuGE6Djd4WDDIu0mMGFoVsaArV2L9Crbt1XFzRW8pk8cgpNlDgmHPPh5M1Q1mqbpIsiQ5f-VgFzECaUJeJrA-GVwIPkO_XSMRSsEBdSu2bLPtAHFCy2lXRaPJ_zI2e59thXV-znxZutluFyNoS2MZrKH9u7fxwPxQkMGBeUub3jRfEHWE0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent flex items-end p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-full py-1.5 bg-surface/90 backdrop-blur-sm rounded text-on-surface font-body-sm text-body-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">zoom_in</span> 点击查看大图
+                            </button>
+</div>
+</div>
+</div>
+<!-- Parsed Content Forms (Right Col on Desktop) -->
+<div class="md:col-span-8 flex flex-col gap-sm">
+<h3 class="font-title-sm text-title-sm text-on-surface px-1">识别内容核对</h3>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg space-y-6 relative overflow-hidden">
+<!-- Decorative top accent -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+<!-- Basic Info Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter gap-y-4">
+<!-- Field: Name -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-1">
+                                    姓名 <span class="w-1.5 h-1.5 rounded-full bg-error inline-block" title="需核对"></span>
+</label>
+<div class="px-3 py-2 bg-surface border border-primary ring-1 ring-primary/20 rounded-lg font-body-md text-body-md text-on-surface transition-colors">
+                                    张三
+                                </div>
+</div>
+<!-- Field: Title -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">职位</label>
+<div class="px-3 py-2 bg-surface-bright border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface">
+                                    高级市场总监
+                                </div>
+</div>
+<!-- Field: Company (Full Width) -->
+<div class="flex flex-col gap-1 sm:col-span-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">公司名称</label>
+<div class="px-3 py-2 bg-surface-bright border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface">
+                                    未来视界科技有限公司
+                                </div>
+</div>
+</div>
+<hr class="border-outline-variant/50"/>
+<!-- Contact Info Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter gap-y-4">
+<!-- Field: Phone -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">手机号码</label>
+<div class="px-3 py-2 bg-surface-bright border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface flex items-center justify-between">
+<span>138-0013-8000</span>
+<span class="material-symbols-outlined text-[16px] text-primary">content_copy</span>
+</div>
+</div>
+<!-- Field: Email -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">电子邮箱</label>
+<div class="px-3 py-2 bg-surface-bright border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface">
+                                    zhangsan@future-vision.com
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Fixed) -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-50 px-margin-mobile md:px-margin-desktop py-4">
+<div class="max-w-4xl mx-auto flex items-center gap-4">
+<!-- Destructive Action -->
+<button class="flex-1 md:flex-none md:w-32 py-2.5 px-4 border border-outline text-error rounded-xl font-button text-button flex items-center justify-center gap-2 hover:bg-error-container/20 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                删除草稿
+            </button>
+<!-- Primary Action -->
+<button class="flex-[2] md:flex-1 py-2.5 px-6 bg-primary text-on-primary rounded-xl font-button text-button flex items-center justify-center gap-2 hover:bg-primary/90 shadow-md hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">edit_square</span>
+                继续完成并保存
+            </button>
+</div>
+</div>
+</body></html>

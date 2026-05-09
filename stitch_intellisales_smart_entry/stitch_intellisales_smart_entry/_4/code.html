@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>图片识别确认</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface": "#0b1c30",
+                        "tertiary-container": "#dd7b07",
+                        "secondary-container": "#2eaafe",
+                        "on-primary-fixed-variant": "#004a75",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-bright": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "primary-fixed": "#cee5ff",
+                        "on-secondary-fixed-variant": "#004a75",
+                        "on-surface-variant": "#3f4851",
+                        "on-primary-fixed": "#001d32",
+                        "secondary-fixed": "#cee5ff",
+                        "on-secondary-container": "#003c61",
+                        "error": "#ba1a1a",
+                        "primary-container": "#009bee",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed-dim": "#96ccff",
+                        "tertiary-fixed-dim": "#ffb77b",
+                        "background": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed": "#ffdcc2",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#904d00",
+                        "on-tertiary-container": "#472400",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001d32",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#6d3900",
+                        "secondary": "#00639a",
+                        "outline-variant": "#bec7d3",
+                        "primary-fixed-dim": "#96ccff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#009bee",
+                        "outline": "#6f7883",
+                        "on-primary-container": "#002f4d",
+                        "inverse-primary": "#96ccff",
+                        "surface-tint": "#009bee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "button": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "button": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-primary dark:bg-primary docked full-width top-0 shadow-md flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-[56px] z-50">
+<div class="flex items-center gap-4">
+<button aria-label="返回" class="text-on-primary/70 hover:bg-primary-container/20 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-primary dark:text-on-primary">图片识别</h1>
+</div>
+<div class="flex items-center">
+<!-- Placeholder for trailing icon if needed, currently empty for this specific page intent -->
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center p-margin-mobile md:p-margin-desktop gap-lg max-w-3xl mx-auto w-full">
+<!-- Image Preview Card -->
+<div class="w-full bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col relative group">
+<div class="p-4 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h2 class="font-title-sm text-title-sm text-on-surface">上传预览</h2>
+<span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full font-label-caps text-label-caps">待识别</span>
+</div>
+<div class="relative w-full aspect-[4/3] bg-surface-container-low flex items-center justify-center p-md">
+<!-- Image Container with mock image -->
+<div class="relative w-full h-full rounded-lg overflow-hidden border border-outline-variant shadow-sm bg-white">
+<img alt="Preview" class="w-full h-full object-contain" data-alt="A clean, brightly lit close-up of a modern corporate business card lying flat on a pristine white desk. The card features a minimalist design with a subtle geometric logo in brand blue and clear, sharp dark typography displaying a name and contact details. Soft, diffused natural light creates gentle shadows, emphasizing a professional, trustworthy, and systematic aesthetic suitable for a high-end CRM application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACwWYy9z0kTAnF6dS55_qYWr11Gg1aSh_uL89XHpvQmiCd2G4-F8NQfJUfuswBrW3q5QUc-oApaoX0S4dXhemOV38XG-ucVHWGLF4QYx_RZtFIGO1bsoA7car5ay15-5rogE10Rg555Jm156VbHPc1DjlTrlmIu7Q3lA7YCdoTahAuz-rMMAAaiwCXgnDhAbCmay5ceH-Bb9TZ13JgGigCYpvL3bFrTiPDe_Zq3baeTzRgDW0oItokADlO_PIRYg-o3fJsfOODlGY"/>
+</div>
+<!-- Scanning Overlay Effect (Subtle, CSS only) -->
+<div class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center items-center">
+<div class="w-full h-1 bg-primary/50 shadow-[0_0_15px_rgba(0,155,238,0.8)] absolute top-1/2 -translate-y-1/2"></div>
+</div>
+</div>
+<div class="p-md bg-surface-bright text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">请确认图片清晰可见，以确保识别准确率。</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex flex-col sm:flex-row gap-md justify-center mt-sm">
+<button class="flex-1 flex items-center justify-center gap-2 py-3 px-6 rounded-lg border border-outline text-on-surface hover:bg-surface-container-high transition-colors font-button text-button">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+                重新上传
+            </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-3 px-6 rounded-lg bg-primary text-on-primary hover:bg-primary/90 shadow-sm transition-all font-button text-button">
+<span class="material-symbols-outlined text-[20px]">document_scanner</span>
+                开始识别
+            </button>
+</div>
+</main>
+</body></html>
