@@ -1,1 +1,1 @@
-"""Database repository package."""
+"""数据库仓储包。"""

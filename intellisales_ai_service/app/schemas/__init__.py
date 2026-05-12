@@ -1,1 +1,1 @@
-"""Pydantic schema package."""
+"""接口数据结构包。"""

@@ -84,8 +84,9 @@
     </scroll-view>
 
     <view class="tabbar">
-      <button class="tab-item" @click="goHome"><text class="tab-icon">⌂</text><text class="tab-text">首页</text></button>
-      <button class="tab-item active-tab" @click="openCustomer"><text class="tab-icon">◇</text><text class="tab-text">客户</text></button>
+      <button class="tab-item" @click="openAssistant"><text class="tab-icon">AI</text><text class="tab-text">首页</text></button>
+      <button class="tab-item" @click="goHome"><text class="tab-icon">⌂</text><text class="tab-text">工作台</text></button>
+      <button class="tab-item active-tab" @click="openCustomers"><text class="tab-icon">◇</text><text class="tab-text">客户</text></button>
       <button class="tab-item" @click="openStatistics"><text class="tab-icon">▥</text><text class="tab-text">统计</text></button>
       <button class="tab-item" @click="openMine"><text class="tab-icon">○</text><text class="tab-text">我的</text></button>
     </view>
@@ -94,7 +95,8 @@
 
 <script setup>
 function goHome() { uni.navigateTo({ url: '/pages/home/index' }) }
-function openCustomer() { uni.redirectTo({ url: '/pages/customer-detail/index' }) }
+function openAssistant() { uni.redirectTo({ url: '/pages/assistant/index' }) }
+function openCustomers() { uni.redirectTo({ url: '/pages/customers/index' }) }
 function openStatistics() { uni.navigateTo({ url: '/pages/statistics/index' }) }
 function openMine() { uni.navigateTo({ url: '/pages/mine/index' }) }
 function openRelationMap() { uni.navigateTo({ url: '/pages/relation-map/index' }) }
@@ -136,9 +138,9 @@ function openRelationMap() { uni.navigateTo({ url: '/pages/relation-map/index' }
 .time { color:#64748b; font-size:21rpx; }
 .event { display:block; color:#0f172a; font-size:26rpx; font-weight:900; margin-top:8rpx; }
 .event-desc { display:block; color:#475569; font-size:23rpx; line-height:1.5; margin-top:8rpx; }
-.tabbar { height:114rpx; padding:10rpx 24rpx 16rpx; box-sizing:border-box; background:rgba(255,255,255,.96); border-top:1rpx solid #dbe6f0; display:flex; justify-content:space-between; }
-.tab-item { width:128rpx; height:88rpx; border-radius:26rpx; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#64748b; }
+.tabbar { height:114rpx; padding:10rpx 14rpx 16rpx; box-sizing:border-box; background:rgba(255,255,255,.96); border-top:1rpx solid #dbe6f0; display:flex; justify-content:space-between; }
+.tab-item { width:136rpx; height:88rpx; border-radius:26rpx; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#64748b; }
 .active-tab { background:#dbeafe; color:#2563eb; }
-.tab-icon { font-size:30rpx; font-weight:900; }
-.tab-text { font-size:21rpx; font-weight:800; margin-top:6rpx; }
+.tab-icon { font-size:26rpx; font-weight:900; }
+.tab-text { font-size:20rpx; font-weight:800; margin-top:6rpx; }
 </style>

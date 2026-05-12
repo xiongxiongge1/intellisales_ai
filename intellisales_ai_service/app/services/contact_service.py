@@ -1,2 +1,2 @@
 class ContactService:
-    """Future contact business service for sys_customer_contacts."""
+    """后续用于 sys_customer_contacts 的联系人业务服务。"""

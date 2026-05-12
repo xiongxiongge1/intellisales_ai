@@ -1,0 +1,2 @@
+INFO:     127.0.0.1:60778 - "POST /api/v1/assistant/messages/text HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60799 - "POST /api/v1/assistant/messages/text HTTP/1.1" 200 OK

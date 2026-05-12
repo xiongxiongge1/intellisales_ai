@@ -32,8 +32,66 @@
       </view>
 
       <view class="section-title-row">
+        <text class="section-title">销售推进</text>
+        <button class="link-text" @click="openCustomers">客户池</button>
+      </view>
+
+      <view class="funnel-card">
+        <view class="funnel-row">
+          <text class="funnel-name">新建客户</text>
+          <view class="funnel-track"><view class="funnel-fill stage-one"></view></view>
+          <text class="funnel-value">42</text>
+        </view>
+        <view class="funnel-row">
+          <text class="funnel-name">已建关系</text>
+          <view class="funnel-track"><view class="funnel-fill stage-two"></view></view>
+          <text class="funnel-value">31</text>
+        </view>
+        <view class="funnel-row">
+          <text class="funnel-name">有效跟进</text>
+          <view class="funnel-track"><view class="funnel-fill stage-three"></view></view>
+          <text class="funnel-value">19</text>
+        </view>
+        <view class="funnel-row">
+          <text class="funnel-name">待确认商机</text>
+          <view class="funnel-track"><view class="funnel-fill stage-four"></view></view>
+          <text class="funnel-value">8</text>
+        </view>
+      </view>
+
+      <view class="section-title-row">
+        <text class="section-title">销售人员关系</text>
+        <button class="link-text" @click="openRelationMap">图谱</button>
+      </view>
+
+      <view class="owner-card">
+        <view class="owner-head">
+          <view class="owner-avatar"><text>LC</text></view>
+          <view class="owner-copy">
+            <text class="owner-name">罗经理</text>
+            <text class="owner-sub">负责 128 个客户 · 28 个重点联系人</text>
+          </view>
+          <text class="owner-score">92</text>
+        </view>
+        <view class="owner-metrics">
+          <view class="owner-metric">
+            <text class="owner-number">16</text>
+            <text class="owner-label">本周跟进</text>
+          </view>
+          <view class="owner-metric">
+            <text class="owner-number">7</text>
+            <text class="owner-label">待确认</text>
+          </view>
+          <view class="owner-metric">
+            <text class="owner-number">3</text>
+            <text class="owner-label">关系缺口</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-title-row">
         <text class="section-title">风险客户</text>
-        <text class="link-text">查看全部</text>
+        <button class="link-text" @click="openCustomers">查看全部</button>
       </view>
 
       <button class="risk-item" @click="openCustomer">
@@ -63,8 +121,9 @@
     </scroll-view>
 
     <view class="tabbar">
-      <button class="tab-item" @click="goHome"><text class="tab-icon">⌂</text><text class="tab-text">首页</text></button>
-      <button class="tab-item" @click="openCustomer"><text class="tab-icon">◇</text><text class="tab-text">客户</text></button>
+      <button class="tab-item" @click="openAssistant"><text class="tab-icon">AI</text><text class="tab-text">首页</text></button>
+      <button class="tab-item" @click="goHome"><text class="tab-icon">⌂</text><text class="tab-text">工作台</text></button>
+      <button class="tab-item" @click="openCustomers"><text class="tab-icon">◇</text><text class="tab-text">客户</text></button>
       <button class="tab-item active-tab" @click="openStatistics"><text class="tab-icon">▥</text><text class="tab-text">统计</text></button>
       <button class="tab-item" @click="openMine"><text class="tab-icon">○</text><text class="tab-text">我的</text></button>
     </view>
@@ -73,7 +132,9 @@
 
 <script setup>
 function goHome() { uni.navigateTo({ url: '/pages/home/index' }) }
+function openAssistant() { uni.redirectTo({ url: '/pages/assistant/index' }) }
 function openCustomer() { uni.navigateTo({ url: '/pages/customer-detail/index' }) }
+function openCustomers() { uni.navigateTo({ url: '/pages/customers/index' }) }
 function openStatistics() { uni.redirectTo({ url: '/pages/statistics/index' }) }
 function openMine() { uni.navigateTo({ url: '/pages/mine/index' }) }
 function openRelationMap() { uni.navigateTo({ url: '/pages/relation-map/index' }) }
@@ -100,7 +161,28 @@ function openRelationMap() { uni.navigateTo({ url: '/pages/relation-map/index' }
 .progress-fill { width:86%; height:100%; background:#ffffff; border-radius:999rpx; }
 .section-title-row { margin:38rpx 4rpx 18rpx; display:flex; align-items:center; justify-content:space-between; }
 .section-title { color:#0f172a; font-size:34rpx; font-weight:900; }
-.link-text { color:#2563eb; font-size:24rpx; font-weight:800; }
+.link-text { color:#2563eb; font-size:24rpx; font-weight:800; background:transparent; padding:0; margin:0; line-height:1; }
+.link-text::after { border:0; }
+.funnel-card, .owner-card { background:#ffffff; border:1rpx solid #dbe6f0; border-radius:34rpx; padding:26rpx; box-sizing:border-box; box-shadow:0 14rpx 34rpx rgba(15,23,42,.06); }
+.funnel-row { min-height:72rpx; display:flex; align-items:center; gap:16rpx; }
+.funnel-name { width:150rpx; color:#334155; font-size:23rpx; font-weight:800; }
+.funnel-track { flex:1; height:18rpx; border-radius:999rpx; background:#e2e8f0; overflow:hidden; }
+.funnel-fill { height:100%; border-radius:999rpx; background:#2563eb; }
+.stage-one { width:92%; }
+.stage-two { width:74%; }
+.stage-three { width:48%; }
+.stage-four { width:28%; background:#f97316; }
+.funnel-value { width:54rpx; text-align:right; color:#0f172a; font-size:24rpx; font-weight:900; }
+.owner-head { display:flex; align-items:center; }
+.owner-avatar { width:76rpx; height:76rpx; border-radius:26rpx; background:#dbeafe; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:25rpx; font-weight:900; }
+.owner-copy { flex:1; margin-left:20rpx; }
+.owner-name { display:block; color:#0f172a; font-size:29rpx; font-weight:900; }
+.owner-sub { display:block; color:#64748b; font-size:22rpx; margin-top:8rpx; }
+.owner-score { width:70rpx; height:70rpx; border-radius:50%; background:#dcfce7; color:#15803d; display:flex; align-items:center; justify-content:center; font-size:28rpx; font-weight:900; }
+.owner-metrics { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12rpx; margin-top:24rpx; }
+.owner-metric { min-height:96rpx; border-radius:24rpx; background:#f8fafc; padding:16rpx; box-sizing:border-box; }
+.owner-number { display:block; color:#0f172a; font-size:32rpx; font-weight:900; }
+.owner-label { display:block; color:#64748b; font-size:20rpx; margin-top:6rpx; }
 .risk-item { width:100%; min-height:120rpx; border-radius:30rpx; background:#ffffff; border:1rpx solid #dbe6f0; padding:22rpx; margin-bottom:16rpx; box-sizing:border-box; display:flex; align-items:center; text-align:left; box-shadow:0 12rpx 30rpx rgba(15,23,42,.05); }
 .risk-avatar { width:70rpx; height:70rpx; border-radius:24rpx; display:flex; align-items:center; justify-content:center; font-weight:900; }
 .risk-avatar.red { background:#fee2e2; color:#b91c1c; }
@@ -111,9 +193,9 @@ function openRelationMap() { uni.navigateTo({ url: '/pages/relation-map/index' }
 .risk-sub { display:block; color:#64748b; font-size:22rpx; margin-top:8rpx; }
 .risk-sub.danger { color:#dc2626; }
 .risk-action { color:#2563eb; font-size:23rpx; font-weight:900; }
-.tabbar { height:114rpx; padding:10rpx 24rpx 16rpx; box-sizing:border-box; background:rgba(255,255,255,.96); border-top:1rpx solid #dbe6f0; display:flex; justify-content:space-between; }
-.tab-item { width:128rpx; height:88rpx; border-radius:26rpx; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#64748b; }
+.tabbar { height:114rpx; padding:10rpx 14rpx 16rpx; box-sizing:border-box; background:rgba(255,255,255,.96); border-top:1rpx solid #dbe6f0; display:flex; justify-content:space-between; }
+.tab-item { width:136rpx; height:88rpx; border-radius:26rpx; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#64748b; }
 .active-tab { background:#dbeafe; color:#2563eb; }
-.tab-icon { font-size:30rpx; font-weight:900; }
-.tab-text { font-size:21rpx; font-weight:800; margin-top:6rpx; }
+.tab-icon { font-size:26rpx; font-weight:900; }
+.tab-text { font-size:20rpx; font-weight:800; margin-top:6rpx; }
 </style>

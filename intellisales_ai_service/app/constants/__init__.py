@@ -1,1 +1,1 @@
-"""Application constants package."""
+"""应用常量包。"""

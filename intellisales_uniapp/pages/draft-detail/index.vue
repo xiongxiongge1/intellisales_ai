@@ -2,69 +2,64 @@
   <view class="page">
     <view class="topbar">
       <button class="back-btn" @click="goHome">‹</button>
-      <text class="title">草稿详情</text>
+      <view class="title-block">
+        <text class="title">识别草稿</text>
+        <text class="subtitle">核对 OCR 和结构化字段</text>
+      </view>
       <text class="status">待完善</text>
     </view>
 
     <scroll-view class="content" scroll-y>
-      <view class="summary-card">
-        <view class="summary-icon">
-          <text class="summary-symbol">▣</text>
+      <view class="source-card">
+        <view class="source-head">
+          <text class="source-title">名片图像参考</text>
+          <text class="source-action">放大</text>
         </view>
-        <view class="summary-copy">
-          <text class="summary-title">智能名片解析</text>
-          <text class="summary-time">识别于 2023-10-27 14:30</text>
-        </view>
-        <view class="confidence">
-          <text class="confidence-label">识别置信度</text>
-          <view class="bar-track">
-            <view class="bar-fill"></view>
-          </view>
-          <text class="confidence-value">85%</text>
-        </view>
+        <image class="source-image" mode="aspectFill" src="/static/images/screen___4_1.png" />
       </view>
 
-      <text class="section-title">原始影像</text>
-      <image class="source-image" mode="aspectFill" src="/static/images/screen___1_1.png" />
+      <view class="ocr-card">
+        <view class="card-head">
+          <text class="card-title">原始识别文本</text>
+          <text class="confidence">85%</text>
+        </view>
+        <textarea class="ocr-text" :value="ocrText" />
+      </view>
 
-      <text class="section-title">识别内容核对</text>
-      <view class="form-card">
-        <view class="top-line"></view>
+      <view class="field-card">
+        <view class="card-head">
+          <text class="card-title">字段精修</text>
+          <text class="hint">可编辑</text>
+        </view>
         <view class="field">
-          <text class="label required">姓名</text>
-          <input class="input active" value="张三" />
+          <text class="label">姓名</text>
+          <input class="input" value="张伟" />
         </view>
         <view class="field">
           <text class="label">职位</text>
-          <input class="input" value="高级市场总监" />
+          <input class="input" value="技术总监" />
         </view>
         <view class="field">
-          <text class="label">公司名称</text>
-          <input class="input" value="未来视界科技有限公司" />
-        </view>
-        <view class="divider"></view>
-        <view class="field">
-          <text class="label">手机号码</text>
-          <view class="input-with-action">
-            <input class="inner-input" value="138-0013-8000" />
-            <text class="copy-icon">□</text>
-          </view>
+          <text class="label">公司</text>
+          <input class="input" value="智汇科技（北京）有限公司" />
         </view>
         <view class="field">
-          <text class="label">电子邮箱</text>
-          <input class="input" value="zhangsan@future-vision.com" />
+          <text class="label">手机</text>
+          <input class="input" value="+86 138 0013 8000" />
         </view>
       </view>
     </scroll-view>
 
     <view class="bottom-actions">
-      <button class="danger-btn">删除草稿</button>
-      <button class="primary-btn" @click="openReview">继续完成并保存</button>
+      <button class="secondary-btn">保存草稿</button>
+      <button class="primary-btn" @click="openReview">去确认</button>
     </view>
   </view>
 </template>
 
 <script setup>
+const ocrText = '张伟\n技术总监\n智汇科技（北京）有限公司\n手机：+86 138 0013 8000\n邮箱：zhangwei@smarttech.com'
+
 function goHome() {
   uni.navigateTo({ url: '/pages/home/index' })
 }
@@ -75,245 +70,25 @@ function openReview() {
 </script>
 
 <style>
-.page {
-  min-height: 100vh;
-  background: #f4f6fb;
-}
-
-.topbar {
-  height: 108rpx;
-  padding: 0 30rpx;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  border-bottom: 1rpx solid #cbd4e0;
-}
-
-.back-btn {
-  width: 70rpx;
-  text-align: left;
-  color: #071225;
-  font-size: 60rpx;
-}
-
-.title {
-  flex: 1;
-  color: #071225;
-  font-size: 38rpx;
-  font-weight: 900;
-}
-
-.status {
-  background: #dff2ff;
-  color: #079ee8;
-  border-radius: 30rpx;
-  padding: 14rpx 24rpx;
-  font-size: 24rpx;
-  font-weight: 800;
-}
-
-.content {
-  height: calc(100vh - 220rpx);
-  padding: 32rpx 28rpx;
-  box-sizing: border-box;
-}
-
-.summary-card {
-  background: #ffffff;
-  border: 2rpx solid #b9c5d5;
-  border-radius: 14rpx;
-  padding: 32rpx;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.summary-icon {
-  width: 78rpx;
-  height: 78rpx;
-  border-radius: 20rpx;
-  background: #e2f3ff;
-  color: #079ee8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.summary-symbol {
-  font-size: 36rpx;
-}
-
-.summary-copy {
-  flex: 1;
-  margin-left: 24rpx;
-}
-
-.summary-title {
-  display: block;
-  color: #111a2b;
-  font-size: 28rpx;
-  font-weight: 800;
-}
-
-.summary-time {
-  display: block;
-  color: #333d4d;
-  font-size: 24rpx;
-  margin-top: 10rpx;
-}
-
-.confidence {
-  width: 100%;
-  margin-top: 30rpx;
-  display: flex;
-  align-items: center;
-  gap: 18rpx;
-}
-
-.confidence-label {
-  width: 150rpx;
-  font-size: 24rpx;
-  color: #263140;
-  font-weight: 700;
-}
-
-.bar-track {
-  flex: 1;
-  height: 12rpx;
-  border-radius: 999rpx;
-  background: #d9ecfb;
-  overflow: hidden;
-}
-
-.bar-fill {
-  width: 85%;
-  height: 100%;
-  background: #079ee8;
-}
-
-.confidence-value {
-  width: 70rpx;
-  color: #079ee8;
-  font-size: 24rpx;
-}
-
-.section-title {
-  display: block;
-  margin: 40rpx 8rpx 20rpx;
-  color: #071225;
-  font-size: 38rpx;
-  font-weight: 900;
-}
-
-.source-image {
-  width: 100%;
-  height: 430rpx;
-  border-radius: 12rpx;
-  border: 2rpx solid #aeb9c9;
-}
-
-.form-card {
-  background: #ffffff;
-  border: 2rpx solid #b9c5d5;
-  border-radius: 14rpx;
-  padding: 46rpx;
-  position: relative;
-  overflow: hidden;
-}
-
-.top-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 8rpx;
-  background: #079ee8;
-}
-
-.field {
-  margin-bottom: 28rpx;
-}
-
-.label {
-  display: block;
-  color: #273142;
-  font-size: 24rpx;
-  font-weight: 700;
-  margin-bottom: 12rpx;
-}
-
-.required::after {
-  content: " ●";
-  color: #c81924;
-}
-
-.input,
-.input-with-action {
-  height: 72rpx;
-  border: 2rpx solid #b8c4d3;
-  border-radius: 8rpx;
-  background: #f4f6fb;
-  padding: 0 22rpx;
-  box-sizing: border-box;
-  font-size: 26rpx;
-}
-
-.active {
-  border-color: #079ee8;
-}
-
-.divider {
-  height: 2rpx;
-  background: #e0e6ef;
-  margin: 36rpx 0;
-}
-
-.input-with-action {
-  display: flex;
-  align-items: center;
-}
-
-.inner-input {
-  flex: 1;
-  height: 68rpx;
-  font-size: 26rpx;
-}
-
-.copy-icon {
-  color: #079ee8;
-  font-size: 30rpx;
-}
-
-.bottom-actions {
-  height: 112rpx;
-  padding: 18rpx 28rpx;
-  box-sizing: border-box;
-  background: #ffffff;
-  border-top: 1rpx solid #cbd4e0;
-  display: flex;
-  gap: 28rpx;
-}
-
-.danger-btn,
-.primary-btn {
-  height: 76rpx;
-  border-radius: 12rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 27rpx;
-}
-
-.danger-btn {
-  width: 210rpx;
-  border: 2rpx solid #293445;
-  color: #cf1d27;
-}
-
-.primary-btn {
-  flex: 1;
-  background: #079ee8;
-  color: #ffffff;
-  box-shadow: 0 8rpx 16rpx rgba(7, 158, 232, 0.22);
-}
+.page { min-height: 100vh; background: #eef3f8; }
+.topbar { min-height: 120rpx; padding: 24rpx 28rpx 18rpx; box-sizing: border-box; display: flex; align-items: center; }
+.back-btn { width: 70rpx; height: 70rpx; border-radius: 22rpx; background: #ffffff; border: 1rpx solid #dbe6f0; color: #0f172a; font-size: 58rpx; line-height: 1; display:flex; align-items:center; justify-content:center; }
+.title-block { flex: 1; margin-left: 18rpx; }
+.title { display:block; color:#0f172a; font-size:38rpx; font-weight:900; }
+.subtitle { display:block; color:#64748b; font-size:22rpx; margin-top:8rpx; }
+.status, .confidence, .hint { background:#eff6ff; color:#2563eb; border-radius:999rpx; padding:10rpx 16rpx; font-size:21rpx; font-weight:900; }
+.content { height: calc(100vh - 236rpx); padding: 8rpx 28rpx 34rpx; box-sizing: border-box; }
+.source-card, .ocr-card, .field-card { background:#ffffff; border:1rpx solid #dbe6f0; border-radius:32rpx; padding:26rpx; box-sizing:border-box; margin-bottom:22rpx; box-shadow:0 14rpx 34rpx rgba(15,23,42,.06); }
+.source-head, .card-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18rpx; }
+.source-title, .card-title { color:#0f172a; font-size:30rpx; font-weight:900; }
+.source-action { color:#2563eb; font-size:24rpx; font-weight:800; }
+.source-image { width:100%; height:420rpx; border-radius:26rpx; }
+.ocr-text { width:100%; min-height:220rpx; background:#f8fafc; border:1rpx solid #dbe6f0; border-radius:24rpx; padding:22rpx; box-sizing:border-box; color:#0f172a; font-size:25rpx; line-height:1.7; }
+.field { margin-top:20rpx; }
+.label { display:block; color:#64748b; font-size:23rpx; margin-bottom:10rpx; }
+.input { height:72rpx; background:#f8fafc; border:1rpx solid #dbe6f0; border-radius:20rpx; padding:0 20rpx; box-sizing:border-box; color:#0f172a; font-size:25rpx; }
+.bottom-actions { height:116rpx; padding:18rpx 28rpx; box-sizing:border-box; background:rgba(255,255,255,.96); border-top:1rpx solid #dbe6f0; display:flex; gap:18rpx; }
+.secondary-btn, .primary-btn { flex:1; height:78rpx; border-radius:24rpx; display:flex; align-items:center; justify-content:center; font-size:26rpx; font-weight:900; }
+.secondary-btn { background:#eef2f7; color:#334155; }
+.primary-btn { background:#2563eb; color:#ffffff; box-shadow:0 14rpx 30rpx rgba(37,99,235,.22); }
 </style>

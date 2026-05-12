@@ -11,8 +11,8 @@ onLaunch(() => {
 
 <style>
 page {
-  background: #f4f6fb;
-  color: #071225;
+  background: #eef3f8;
+  color: #0f172a;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
@@ -25,5 +25,9 @@ button {
 
 button::after {
   border: 0;
+}
+
+image {
+  display: block;
 }
 </style>

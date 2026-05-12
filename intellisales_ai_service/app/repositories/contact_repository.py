@@ -1,2 +1,2 @@
 class ContactRepository:
-    """Persistence boundary for sys_customer_contacts."""
+    """sys_customer_contacts 表的持久化边界。"""

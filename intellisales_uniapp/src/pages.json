@@ -1,6 +1,13 @@
 {
   "pages": [
     {
+      "path": "pages/assistant/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
       "path": "pages/home/index",
       "style": {
         "navigationStyle": "custom",
@@ -30,6 +37,13 @@
     },
     {
       "path": "pages/review/index",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f4f6fb"
+      }
+    },
+    {
+      "path": "pages/customers/index",
       "style": {
         "navigationStyle": "custom",
         "backgroundColor": "#f4f6fb"

@@ -1,413 +1,103 @@
 <template>
   <view class="page">
     <view class="topbar">
-      <text class="top-icon">☰</text>
-      <text class="brand">SmartOne</text>
-      <text class="top-icon">⌕</text>
+      <button class="back-btn" @click="goCustomer">‹</button>
+      <view class="title-block">
+        <text class="title">关系图谱</text>
+        <text class="subtitle">Acme Corp 业务生态网络</text>
+      </view>
+      <text class="status">核心客户</text>
     </view>
 
     <scroll-view class="content" scroll-y>
-      <text class="page-title">关系图谱</text>
-      <text class="page-sub">Acme Corp 业务生态网络</text>
-
-      <view class="toolbox">
-        <button class="filter-btn">
-          <text class="filter-icon">≡</text>
-          <text class="filter-text">筛选</text>
-        </button>
-        <text class="tool-split"></text>
-        <button class="tool-btn">⌕</button>
-        <button class="tool-btn">⊖</button>
+      <view class="toolbar">
+        <button class="tool active">筛选</button>
+        <button class="tool">放大</button>
+        <button class="tool">缩小</button>
       </view>
 
       <view class="map-board">
-        <view class="line line-a"></view>
-        <view class="line line-b"></view>
-        <view class="line line-c strong"></view>
-        <view class="line line-d weak"></view>
+        <view class="line line-one"></view>
+        <view class="line line-two weak"></view>
+        <view class="line line-three"></view>
 
-        <view class="node contact jane">
-          <text class="node-icon">♙</text>
-        </view>
-        <text class="label jane-label">Jane Doe</text>
-        <text class="sub-label jane-sub">首席技术官</text>
+        <view class="node customer-node"><text>AC</text></view>
+        <text class="node-title customer-title">Acme Corp</text>
+        <text class="node-sub customer-sub">核心客户</text>
 
-        <view class="node contact john">
-          <text class="node-icon">♙</text>
-        </view>
-        <text class="label john-label">John Smith</text>
-        <text class="sub-label john-sub">采购负责人</text>
+        <view class="node contact-a"><text>JD</text></view>
+        <text class="node-title jd-title">Jane Doe</text>
+        <text class="node-sub jd-sub">首席技术官</text>
 
-        <view class="node customer">
-          <text class="customer-icon">▦</text>
-        </view>
-        <text class="label customer-label">Acme Corp</text>
-        <text class="sub-label customer-sub">核心客户</text>
+        <view class="node contact-b"><text>JS</text></view>
+        <text class="node-title js-title">John Smith</text>
+        <text class="node-sub js-sub">采购负责人</text>
 
-        <view class="node chance">
-          <text class="chance-icon">○</text>
-        </view>
-        <view class="chance-caption">
-          <text class="caption-title">云迁移</text>
-          <text class="caption-money">$120k</text>
+        <view class="node chance-node"><text>云</text></view>
+        <view class="chance-label">
+          <text class="chance-title">云迁移</text>
+          <text class="chance-money">$120k</text>
         </view>
 
         <view class="legend">
           <text class="legend-title">图例</text>
-          <view class="legend-row"><text class="dot blue"></text><text class="legend-text">客户节点</text></view>
-          <view class="legend-row"><text class="dot gray"></text><text class="legend-text">联系人节点</text></view>
-          <view class="legend-row"><text class="dot square"></text><text class="legend-text">商机节点</text></view>
-          <view class="legend-line"></view>
-          <view class="legend-row"><text class="solid-sample"></text><text class="legend-text">强关联</text></view>
-          <view class="legend-row"><text class="dash-sample"></text><text class="legend-text">弱关联</text></view>
+          <view class="legend-row"><text class="dot blue"></text><text>客户</text></view>
+          <view class="legend-row"><text class="dot gray"></text><text>联系人</text></view>
+          <view class="legend-row"><text class="dot square"></text><text>商机</text></view>
         </view>
       </view>
     </scroll-view>
   </view>
 </template>
 
+<script setup>
+function goCustomer() {
+  uni.navigateTo({ url: '/pages/customer-detail/index' })
+}
+</script>
+
 <style>
-.page {
-  min-height: 100vh;
-  background: #f4f6fb;
-}
-
-.topbar {
-  height: 104rpx;
-  padding: 0 36rpx;
-  background: #079ee8;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 8rpx 18rpx rgba(15, 35, 70, 0.18);
-}
-
-.brand {
-  font-size: 46rpx;
-  font-weight: 900;
-}
-
-.top-icon {
-  font-size: 42rpx;
-}
-
-.content {
-  height: calc(100vh - 104rpx);
-  padding: 36rpx 30rpx;
-  box-sizing: border-box;
-}
-
-.page-title {
-  display: block;
-  font-size: 38rpx;
-  font-weight: 900;
-}
-
-.page-sub {
-  display: block;
-  color: #303949;
-  font-size: 27rpx;
-  margin-top: 10rpx;
-}
-
-.toolbox {
-  margin-top: 18rpx;
-  width: 330rpx;
-  height: 92rpx;
-  border: 2rpx solid #b9c5d5;
-  border-radius: 24rpx;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-}
-
-.filter-btn {
-  width: 140rpx;
-  height: 58rpx;
-  border-radius: 14rpx;
-  background: #dff2ff;
-  color: #079ee8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10rpx;
-}
-
-.filter-text {
-  font-size: 25rpx;
-}
-
-.tool-split {
-  width: 2rpx;
-  height: 54rpx;
-  background: #bdc7d6;
-}
-
-.tool-btn {
-  color: #303949;
-  font-size: 34rpx;
-}
-
-.map-board {
-  margin-top: 44rpx;
-  height: 980rpx;
-  background: #ffffff;
-  border: 2rpx solid #b9c5d5;
-  border-radius: 24rpx;
-  position: relative;
-  overflow: hidden;
-}
-
-.map-board::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#eef1f7 2rpx, transparent 2rpx);
-  background-size: 38rpx 38rpx;
-}
-
-.node {
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8rpx 18rpx rgba(9, 18, 34, 0.16);
-}
-
-.contact {
-  width: 116rpx;
-  height: 116rpx;
-  border-radius: 50%;
-  background: #d9deeb;
-  color: #303949;
-  border: 6rpx solid #ffffff;
-}
-
-.jane {
-  left: 110rpx;
-  top: 150rpx;
-}
-
-.john {
-  right: 110rpx;
-  top: 260rpx;
-}
-
-.customer {
-  left: 50%;
-  top: 440rpx;
-  width: 172rpx;
-  height: 172rpx;
-  margin-left: -86rpx;
-  border-radius: 50%;
-  background: #079ee8;
-  color: #ffffff;
-  border: 8rpx solid #ffffff;
-}
-
-.chance {
-  left: 165rpx;
-  top: 750rpx;
-  width: 150rpx;
-  height: 150rpx;
-  border-radius: 18rpx;
-  background: #079ee8;
-  color: #ffffff;
-  transform: rotate(3deg);
-}
-
-.node-icon,
-.customer-icon,
-.chance-icon {
-  font-size: 58rpx;
-}
-
-.label,
-.sub-label {
-  position: absolute;
-  z-index: 3;
-  color: #111a2b;
-  text-align: center;
-}
-
-.label {
-  font-size: 29rpx;
-  font-weight: 700;
-}
-
-.sub-label {
-  font-size: 23rpx;
-}
-
-.jane-label {
-  left: 110rpx;
-  top: 282rpx;
-}
-
-.jane-sub {
-  left: 122rpx;
-  top: 322rpx;
-}
-
-.john-label {
-  right: 90rpx;
-  top: 390rpx;
-}
-
-.john-sub {
-  right: 112rpx;
-  top: 430rpx;
-}
-
-.customer-label {
-  left: 250rpx;
-  top: 625rpx;
-  font-size: 34rpx;
-  font-weight: 900;
-}
-
-.customer-sub {
-  left: 286rpx;
-  top: 672rpx;
-  color: #079ee8;
-}
-
-.chance-caption {
-  position: absolute;
-  left: 166rpx;
-  top: 895rpx;
-  width: 148rpx;
-  height: 70rpx;
-  background: #ffffff;
-  border-radius: 14rpx;
-  box-shadow: 0 6rpx 16rpx rgba(9, 18, 34, 0.12);
-  z-index: 3;
-  text-align: center;
-  padding-top: 8rpx;
-}
-
-.caption-title {
-  display: block;
-  font-size: 24rpx;
-}
-
-.caption-money {
-  display: block;
-  color: #079ee8;
-  font-size: 24rpx;
-  font-weight: 800;
-}
-
-.line {
-  position: absolute;
-  z-index: 1;
-  height: 4rpx;
-  background: #c7cfdd;
-  transform-origin: left center;
-}
-
-.line-a {
-  width: 210rpx;
-  left: 222rpx;
-  top: 360rpx;
-  transform: rotate(67deg);
-}
-
-.line-b {
-  width: 130rpx;
-  left: 435rpx;
-  top: 395rpx;
-  transform: rotate(-50deg);
-}
-
-.line-c {
-  width: 250rpx;
-  left: 332rpx;
-  top: 610rpx;
-  transform: rotate(66deg);
-}
-
-.line-d {
-  width: 260rpx;
-  left: 226rpx;
-  top: 285rpx;
-  transform: rotate(68deg);
-}
-
-.strong {
-  height: 8rpx;
-}
-
-.weak {
-  background: transparent;
-  border-top: 5rpx dashed #b9c5d5;
-}
-
-.legend {
-  position: absolute;
-  right: 34rpx;
-  bottom: 34rpx;
-  width: 200rpx;
-  background: #ffffff;
-  border: 2rpx solid #b9c5d5;
-  border-radius: 14rpx;
-  padding: 22rpx;
-  z-index: 5;
-}
-
-.legend-title {
-  display: block;
-  font-size: 24rpx;
-  margin-bottom: 14rpx;
-}
-
-.legend-row {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-  margin-top: 12rpx;
-}
-
-.legend-text {
-  font-size: 23rpx;
-}
-
-.dot {
-  width: 24rpx;
-  height: 24rpx;
-  border-radius: 50%;
-}
-
-.blue,
-.square {
-  background: #079ee8;
-}
-
-.gray {
-  background: #d9deeb;
-}
-
-.square {
-  border-radius: 6rpx;
-}
-
-.legend-line {
-  height: 1rpx;
-  background: #b9c5d5;
-  margin-top: 20rpx;
-}
-
-.solid-sample,
-.dash-sample {
-  width: 36rpx;
-  height: 0;
-  border-top: 4rpx solid #b9c5d5;
-}
-
-.dash-sample {
-  border-top-style: dashed;
-}
+.page { min-height:100vh; background:#eef3f8; }
+.topbar { min-height:120rpx; padding:24rpx 28rpx 18rpx; box-sizing:border-box; display:flex; align-items:center; }
+.back-btn { width:70rpx; height:70rpx; border-radius:22rpx; background:#ffffff; border:1rpx solid #dbe6f0; color:#0f172a; font-size:58rpx; line-height:1; display:flex; align-items:center; justify-content:center; }
+.title-block { flex:1; margin-left:18rpx; }
+.title { display:block; color:#0f172a; font-size:38rpx; font-weight:900; }
+.subtitle { display:block; color:#64748b; font-size:22rpx; margin-top:8rpx; }
+.status { color:#2563eb; background:#eff6ff; border-radius:999rpx; padding:10rpx 16rpx; font-size:21rpx; font-weight:900; }
+.content { height:calc(100vh - 120rpx); padding:8rpx 28rpx 40rpx; box-sizing:border-box; }
+.toolbar { height:82rpx; border-radius:28rpx; background:#ffffff; border:1rpx solid #dbe6f0; display:flex; align-items:center; padding:10rpx; gap:10rpx; box-shadow:0 14rpx 34rpx rgba(15,23,42,.06); }
+.tool { flex:1; height:60rpx; border-radius:20rpx; color:#64748b; font-size:24rpx; font-weight:900; display:flex; align-items:center; justify-content:center; }
+.tool.active { background:#dbeafe; color:#2563eb; }
+.map-board { margin-top:22rpx; height:920rpx; border-radius:36rpx; background:#ffffff; border:1rpx solid #dbe6f0; position:relative; overflow:hidden; box-shadow:0 14rpx 34rpx rgba(15,23,42,.06); }
+.map-board::before { content:""; position:absolute; inset:0; background-image:radial-gradient(#edf2f7 2rpx, transparent 2rpx); background-size:38rpx 38rpx; }
+.node { position:absolute; z-index:2; display:flex; align-items:center; justify-content:center; font-weight:900; box-shadow:0 12rpx 28rpx rgba(15,23,42,.14); }
+.customer-node { left:50%; top:370rpx; width:170rpx; height:170rpx; margin-left:-85rpx; border-radius:50%; background:#2563eb; color:#ffffff; border:8rpx solid #ffffff; font-size:38rpx; }
+.contact-a, .contact-b { width:118rpx; height:118rpx; border-radius:50%; background:#e2e8f0; color:#334155; border:6rpx solid #ffffff; }
+.contact-a { left:105rpx; top:150rpx; }
+.contact-b { right:90rpx; top:230rpx; }
+.chance-node { left:150rpx; top:660rpx; width:146rpx; height:146rpx; border-radius:28rpx; background:#0f172a; color:#ffffff; transform:rotate(-4deg); font-size:36rpx; }
+.node-title, .node-sub { position:absolute; z-index:3; text-align:center; }
+.node-title { color:#0f172a; font-size:28rpx; font-weight:900; }
+.node-sub { color:#64748b; font-size:22rpx; }
+.customer-title { left:0; right:0; top:560rpx; }
+.customer-sub { left:0; right:0; top:600rpx; color:#2563eb; }
+.jd-title { left:96rpx; top:288rpx; }
+.jd-sub { left:102rpx; top:326rpx; }
+.js-title { right:82rpx; top:368rpx; }
+.js-sub { right:92rpx; top:406rpx; }
+.chance-label { position:absolute; left:156rpx; top:820rpx; width:140rpx; height:72rpx; border-radius:18rpx; background:#ffffff; border:1rpx solid #dbe6f0; text-align:center; padding-top:8rpx; z-index:3; box-shadow:0 10rpx 22rpx rgba(15,23,42,.12); }
+.chance-title { display:block; font-size:23rpx; color:#0f172a; }
+.chance-money { display:block; font-size:23rpx; color:#2563eb; font-weight:900; }
+.line { position:absolute; z-index:1; height:6rpx; background:#cbd5e1; transform-origin:left center; }
+.line-one { width:250rpx; left:220rpx; top:280rpx; transform:rotate(58deg); }
+.line-two { width:230rpx; left:220rpx; top:286rpx; transform:rotate(72deg); }
+.line-three { width:250rpx; left:340rpx; top:540rpx; transform:rotate(66deg); }
+.line.weak { background:transparent; border-top:5rpx dashed #cbd5e1; }
+.legend { position:absolute; right:26rpx; bottom:26rpx; width:190rpx; border-radius:24rpx; background:#ffffff; border:1rpx solid #dbe6f0; padding:20rpx; z-index:4; }
+.legend-title { display:block; color:#0f172a; font-size:24rpx; font-weight:900; margin-bottom:12rpx; }
+.legend-row { display:flex; align-items:center; gap:12rpx; color:#334155; font-size:22rpx; margin-top:10rpx; }
+.dot { width:22rpx; height:22rpx; border-radius:50%; }
+.dot.blue { background:#2563eb; }
+.dot.gray { background:#e2e8f0; }
+.dot.square { border-radius:6rpx; background:#0f172a; }
 </style>

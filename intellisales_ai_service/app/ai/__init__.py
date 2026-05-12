@@ -1,1 +1,1 @@
-"""AI provider abstraction package."""
+"""AI 服务提供商抽象包。"""

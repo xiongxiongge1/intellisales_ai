@@ -1,1 +1,1 @@
-"""IntelliSales AI Service application package."""
+"""IntelliSales AI 服务应用包。"""

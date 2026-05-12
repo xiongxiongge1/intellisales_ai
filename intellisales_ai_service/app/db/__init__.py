@@ -1,1 +1,1 @@
-"""Database infrastructure package."""
+"""数据库基础设施包。"""

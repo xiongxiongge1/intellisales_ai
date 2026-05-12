@@ -1,0 +1,10 @@
+INFO:     Started server process [44852]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+2026-05-09 15:48:46,115 INFO [intellisales.request] 接口调用开始 user_id=debug-user user_name=debug-user method=POST path=/api/v1/assistant/messages/text client=127.0.0.1
+2026-05-09 15:48:46,119 INFO [intellisales.assistant] 文字消息处理完成 client_message_id=manual_text_log text=你是谁
+2026-05-09 15:48:46,120 INFO [intellisales.request] 接口调用完成 user_id=debug-user user_name=debug-user method=POST path=/api/v1/assistant/messages/text status=200 duration_ms=4
+2026-05-09 15:49:14,950 INFO [intellisales.request] 接口调用开始 user_id=debug-user user_name=debug-user method=POST path=/api/v1/assistant/messages/text client=127.0.0.1
+2026-05-09 15:49:14,952 INFO [intellisales.assistant] 文字消息处理完成 client_message_id=manual_text_log text=abc
+2026-05-09 15:49:14,953 INFO [intellisales.request] 接口调用完成 user_id=debug-user user_name=debug-user method=POST path=/api/v1/assistant/messages/text status=200 duration_ms=2

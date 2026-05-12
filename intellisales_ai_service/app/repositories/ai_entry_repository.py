@@ -1,2 +1,2 @@
 class AiEntryRepository:
-    """Persistence boundary for future ai_entry_* tables."""
+    """后续 ai_entry_* 相关表的持久化边界。"""

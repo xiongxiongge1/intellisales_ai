@@ -1,2 +1,2 @@
 class StatisticsService:
-    """Future read-only CRM statistics service."""
+    """后续只读 CRM 统计业务服务。"""

@@ -23,7 +23,7 @@
           <text class="card-title">原始识别文本</text>
           <text class="confidence">85%</text>
         </view>
-        <textarea class="ocr-text" value="张伟&#10;技术总监&#10;智汇科技（北京）有限公司&#10;手机：+86 138 0013 8000&#10;邮箱：zhangwei@smarttech.com" />
+        <textarea class="ocr-text" :value="ocrText" />
       </view>
 
       <view class="field-card">
@@ -58,6 +58,8 @@
 </template>
 
 <script setup>
+const ocrText = '张伟\n技术总监\n智汇科技（北京）有限公司\n手机：+86 138 0013 8000\n邮箱：zhangwei@smarttech.com'
+
 function goHome() {
   uni.navigateTo({ url: '/pages/home/index' })
 }

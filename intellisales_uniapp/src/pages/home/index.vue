@@ -2,10 +2,10 @@
   <view class="page">
     <view class="topbar">
       <view class="brand-block">
-        <text class="brand">IntelliSales</text>
-        <text class="brand-sub">CRM 智能录入助手</text>
+        <text class="brand">工作台</text>
+        <text class="brand-sub">草稿、任务与最近保存</text>
       </view>
-      <button class="search-btn" @click="openCustomer">
+      <button class="search-btn" @click="openCustomers">
         <text class="search-mark">⌕</text>
       </button>
     </view>
@@ -76,11 +76,11 @@
 
       <view class="section-title-row recent-title">
         <text class="section-title">最近保存</text>
-        <text class="link-text">查看全部</text>
+        <button class="link-text" @click="openCustomers">查看全部</button>
       </view>
 
       <view class="saved-list">
-        <button class="saved-item" @click="openCustomer">
+        <button class="saved-item" @click="openCustomerDetail">
           <view class="saved-avatar">
             <text class="saved-initial">HF</text>
           </view>
@@ -90,7 +90,7 @@
           </view>
           <text class="saved-arrow">›</text>
         </button>
-        <button class="saved-item" @click="openCustomer">
+        <button class="saved-item" @click="openCustomerDetail">
           <view class="saved-avatar muted">
             <text class="saved-initial">AC</text>
           </view>
@@ -104,11 +104,15 @@
     </scroll-view>
 
     <view class="tabbar">
-      <button class="tab-item active-tab" @click="goHome">
-        <text class="tab-icon">⌂</text>
+      <button class="tab-item" @click="openAssistant">
+        <text class="tab-icon">AI</text>
         <text class="tab-text">首页</text>
       </button>
-      <button class="tab-item" @click="openCustomer">
+      <button class="tab-item active-tab" @click="goHome">
+        <text class="tab-icon">⌂</text>
+        <text class="tab-text">工作台</text>
+      </button>
+      <button class="tab-item" @click="openCustomers">
         <text class="tab-icon">◇</text>
         <text class="tab-text">客户</text>
       </button>
@@ -143,7 +147,15 @@ function openReview() {
   uni.navigateTo({ url: '/pages/review/index' })
 }
 
-function openCustomer() {
+function openCustomers() {
+  uni.navigateTo({ url: '/pages/customers/index' })
+}
+
+function openAssistant() {
+  uni.redirectTo({ url: '/pages/assistant/index' })
+}
+
+function openCustomerDetail() {
   uni.navigateTo({ url: '/pages/customer-detail/index' })
 }
 
@@ -481,6 +493,14 @@ function startVoiceEntry() {
   color: #2563eb;
   font-size: 24rpx;
   font-weight: 800;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.link-text::after {
+  border: 0;
 }
 
 .saved-list {
@@ -554,7 +574,7 @@ function startVoiceEntry() {
 
 .tabbar {
   height: 114rpx;
-  padding: 10rpx 24rpx 16rpx;
+  padding: 10rpx 14rpx 16rpx;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.96);
   border-top: 1rpx solid #dbe6f0;
@@ -563,7 +583,7 @@ function startVoiceEntry() {
 }
 
 .tab-item {
-  width: 128rpx;
+  width: 136rpx;
   height: 88rpx;
   border-radius: 26rpx;
   display: flex;
@@ -579,12 +599,12 @@ function startVoiceEntry() {
 }
 
 .tab-icon {
-  font-size: 30rpx;
+  font-size: 26rpx;
   font-weight: 900;
 }
 
 .tab-text {
-  font-size: 21rpx;
+  font-size: 20rpx;
   font-weight: 800;
   margin-top: 6rpx;
 }

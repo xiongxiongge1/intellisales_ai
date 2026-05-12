@@ -1,1 +1,1 @@
-"""Core infrastructure package."""
+"""核心基础设施包。"""

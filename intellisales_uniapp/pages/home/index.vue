@@ -1,100 +1,119 @@
 <template>
   <view class="page">
     <view class="topbar">
-      <text class="top-icon">☰</text>
-      <text class="brand">智捷销售</text>
-      <text class="top-icon">⌕</text>
+      <view class="brand-block">
+        <text class="brand">工作台</text>
+        <text class="brand-sub">草稿、任务与最近保存</text>
+      </view>
+      <button class="search-btn" @click="openCustomers">
+        <text class="search-mark">⌕</text>
+      </button>
     </view>
 
     <scroll-view class="content" scroll-y>
-      <view class="quick-panel">
-        <text class="quick-title">快速记录</text>
-        <button class="mic-button" @click="startVoiceEntry">
-          <text class="mic-symbol">录</text>
+      <view class="hero-card">
+        <view class="hero-copy">
+          <text class="hero-title">今天要录入什么？</text>
+          <text class="hero-text">说一句话、拍一张名片，系统先生成草稿，确认后再写入 CRM。</text>
+        </view>
+        <button class="voice-action" @click="startVoiceEntry">
+          <text class="voice-main">录</text>
         </button>
-        <text class="mic-caption">点击语音输入</text>
-
-        <view class="action-row">
-          <button class="outline-action" @click="openImageRecognition">
-            <text class="action-icon">▧</text>
-            <text class="action-text">图片上传</text>
-          </button>
-          <button class="outline-action" @click="openManualEntry">
-            <text class="action-icon">✎</text>
-            <text class="action-text">手动录入</text>
-          </button>
+        <view class="voice-meta">
+          <text class="voice-title">开始语音录入</text>
+          <text class="voice-sub">客户、联系人、关系、跟进都可以说</text>
         </view>
       </view>
 
-      <view class="section-head">
-        <text class="section-title">待确认</text>
-        <text class="count-badge">2</text>
-      </view>
-
-      <view class="confirm-card active-card">
-        <view class="card-meta">
-          <text class="soft-tag">语音转写</text>
-          <text class="time-text">10分钟前</text>
-        </view>
-        <text class="card-title">核对联系人数据</text>
-        <view class="quote-box">
-          <text class="quote-text">“将Acme公司的John Smith添加到我的线索中。他的号码是555-0192。”</text>
-        </view>
-        <view class="button-row">
-          <button class="primary-btn" @click="openReview">确认</button>
-          <button class="ghost-btn" @click="openDraftDetail">编辑详情</button>
-        </view>
-      </view>
-
-      <view class="confirm-card compact-card">
-        <view class="card-meta">
-          <text class="soft-tag">名片扫描</text>
-          <text class="time-text">2小时前</text>
-        </view>
-        <text class="person-name">Sarah Jenkins</text>
-        <view class="line-info">
-          <text class="small-icon">▦</text>
-          <text class="line-text">TechGlobal Solutions</text>
-        </view>
-        <button class="wide-btn" @click="openReview">确认</button>
-      </view>
-
-      <view class="section-head draft-head">
-        <text class="section-title">最近草稿</text>
-        <text class="link-text">查看全部</text>
-      </view>
-
-      <view class="draft-list">
-        <button class="draft-item" @click="openDraftDetail">
-          <view class="file-dot">
-            <text class="file-icon">□</text>
+      <view class="quick-grid">
+        <button class="quick-action" @click="openImageRecognition">
+          <text class="quick-icon">▧</text>
+          <view class="quick-copy">
+            <text class="quick-title">图片识别</text>
+            <text class="quick-sub">名片 / 截图 / 资料</text>
           </view>
-          <view class="draft-copy">
-            <text class="draft-title">第三季度战略会议纪要</text>
-            <text class="draft-sub">今天保存 · 420字</text>
-          </view>
-          <text class="chevron">›</text>
         </button>
-        <button class="draft-item" @click="openDraftDetail">
-          <view class="file-dot">
-            <text class="file-icon">□</text>
+        <button class="quick-action" @click="openManualEntry">
+          <text class="quick-icon">✎</text>
+          <view class="quick-copy">
+            <text class="quick-title">手动补录</text>
+            <text class="quick-sub">字段化录入</text>
           </view>
-          <view class="draft-copy">
-            <text class="draft-title">跟进邮件：项目X</text>
-            <text class="draft-sub">昨天 · 待审核</text>
+        </button>
+      </view>
+
+      <view class="section-title-row">
+        <text class="section-title">待确认草稿</text>
+        <text class="section-count">3</text>
+      </view>
+
+      <button class="draft-card urgent" @click="openReview">
+        <view class="draft-head">
+          <text class="draft-source">语音转写</text>
+          <text class="draft-time">2分钟前</text>
+        </view>
+        <text class="draft-title">新增客户与联系人</text>
+        <text class="draft-desc">“今天见了华峰矿业张总，他负责采购，电话 13800138000。”</text>
+        <view class="chip-row">
+          <text class="chip ok">客户已识别</text>
+          <text class="chip warn">缺职位</text>
+          <text class="chip">待确认</text>
+        </view>
+      </button>
+
+      <button class="draft-card" @click="openDraftDetail">
+        <view class="draft-head">
+          <text class="draft-source">名片识别</text>
+          <text class="draft-time">15分钟前</text>
+        </view>
+        <text class="draft-title">王明 · 采购经理</text>
+        <text class="draft-desc">识别到公司、电话、邮箱，系统发现一个疑似重复联系人。</text>
+        <view class="chip-row">
+          <text class="chip ok">可确认</text>
+          <text class="chip warn">疑似重复</text>
+        </view>
+      </button>
+
+      <view class="section-title-row recent-title">
+        <text class="section-title">最近保存</text>
+        <button class="link-text" @click="openCustomers">查看全部</button>
+      </view>
+
+      <view class="saved-list">
+        <button class="saved-item" @click="openCustomerDetail">
+          <view class="saved-avatar">
+            <text class="saved-initial">HF</text>
           </view>
-          <text class="chevron">›</text>
+          <view class="saved-copy">
+            <text class="saved-title">华峰矿业</text>
+            <text class="saved-sub">新增联系人张总 · 今天</text>
+          </view>
+          <text class="saved-arrow">›</text>
+        </button>
+        <button class="saved-item" @click="openCustomerDetail">
+          <view class="saved-avatar muted">
+            <text class="saved-initial">AC</text>
+          </view>
+          <view class="saved-copy">
+            <text class="saved-title">Acme Corporation</text>
+            <text class="saved-sub">补充关系备注 · 昨天</text>
+          </view>
+          <text class="saved-arrow">›</text>
         </button>
       </view>
     </scroll-view>
 
     <view class="tabbar">
-      <button class="tab-item active-tab" @click="goHome">
-        <text class="tab-icon">⌂</text>
+      <button class="tab-item" @click="openAssistant">
+        <text class="tab-icon">AI</text>
         <text class="tab-text">首页</text>
       </button>
-      <button class="tab-item" @click="openCustomer">
-        <text class="tab-icon">♙</text>
+      <button class="tab-item active-tab" @click="goHome">
+        <text class="tab-icon">⌂</text>
+        <text class="tab-text">工作台</text>
+      </button>
+      <button class="tab-item" @click="openCustomers">
+        <text class="tab-icon">◇</text>
         <text class="tab-text">客户</text>
       </button>
       <button class="tab-item" @click="openStatistics">
@@ -102,7 +121,7 @@
         <text class="tab-text">统计</text>
       </button>
       <button class="tab-item" @click="openMine">
-        <text class="tab-icon">♙</text>
+        <text class="tab-icon">○</text>
         <text class="tab-text">我的</text>
       </button>
     </view>
@@ -128,7 +147,15 @@ function openReview() {
   uni.navigateTo({ url: '/pages/review/index' })
 }
 
-function openCustomer() {
+function openCustomers() {
+  uni.navigateTo({ url: '/pages/customers/index' })
+}
+
+function openAssistant() {
+  uni.redirectTo({ url: '/pages/assistant/index' })
+}
+
+function openCustomerDetail() {
   uni.navigateTo({ url: '/pages/customer-detail/index' })
 }
 
@@ -163,346 +190,422 @@ function startVoiceEntry() {
 <style>
 .page {
   min-height: 100vh;
-  background: #f4f6fb;
+  background: #eef3f8;
 }
 
 .topbar {
-  height: 104rpx;
-  padding: 0 36rpx;
-  background: #079ee8;
-  color: #ffffff;
+  height: 112rpx;
+  padding: 26rpx 30rpx 16rpx;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 8rpx 18rpx rgba(15, 35, 70, 0.18);
+}
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
 }
 
 .brand {
-  font-size: 42rpx;
-  font-weight: 800;
+  color: #0f172a;
+  font-size: 38rpx;
+  font-weight: 900;
+  line-height: 1;
 }
 
-.top-icon {
-  font-size: 46rpx;
-  font-weight: 600;
+.brand-sub {
+  color: #64748b;
+  font-size: 22rpx;
+  margin-top: 10rpx;
+}
+
+.search-btn {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  border: 1rpx solid #dbe6f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 32rpx rgba(15, 23, 42, 0.08);
+}
+
+.search-mark {
+  color: #2563eb;
+  font-size: 38rpx;
+  font-weight: 900;
 }
 
 .content {
-  height: calc(100vh - 214rpx);
+  height: calc(100vh - 226rpx);
+  padding: 10rpx 28rpx 34rpx;
   box-sizing: border-box;
-  padding: 48rpx 28rpx 30rpx;
 }
 
-.quick-panel {
-  background: #ffffff;
-  border-radius: 24rpx;
-  padding: 46rpx 42rpx 42rpx;
-  text-align: center;
-  overflow: hidden;
+.hero-card {
+  min-height: 328rpx;
+  border-radius: 38rpx;
+  background: linear-gradient(145deg, #0f172a 0%, #1d4ed8 66%, #38bdf8 100%);
+  padding: 34rpx;
+  box-sizing: border-box;
+  color: #ffffff;
   position: relative;
+  overflow: hidden;
+  box-shadow: 0 24rpx 54rpx rgba(37, 99, 235, 0.24);
 }
 
-.quick-panel::after {
+.hero-card::after {
   content: "";
   position: absolute;
-  right: -80rpx;
-  top: -80rpx;
-  width: 280rpx;
-  height: 280rpx;
+  width: 260rpx;
+  height: 260rpx;
+  right: -72rpx;
+  top: -82rpx;
   border-radius: 50%;
-  background: #eef9fc;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 440rpx;
+}
+
+.hero-title {
+  display: block;
+  font-size: 48rpx;
+  line-height: 1.18;
+  font-weight: 900;
+}
+
+.hero-text {
+  display: block;
+  margin-top: 18rpx;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+
+.voice-action {
+  position: relative;
+  z-index: 1;
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #2563eb;
+  margin-top: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18rpx 36rpx rgba(2, 6, 23, 0.2);
+}
+
+.voice-main {
+  font-size: 42rpx;
+  font-weight: 900;
+}
+
+.voice-meta {
+  position: absolute;
+  left: 190rpx;
+  bottom: 48rpx;
+  z-index: 1;
+}
+
+.voice-title {
+  display: block;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.voice-sub {
+  display: block;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 21rpx;
+  margin-top: 8rpx;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.quick-action {
+  min-height: 128rpx;
+  border-radius: 26rpx;
+  background: #ffffff;
+  border: 1rpx solid #dbe6f0;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  box-shadow: 0 14rpx 34rpx rgba(15, 23, 42, 0.06);
+}
+
+.quick-icon {
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 18rpx;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.quick-copy {
+  flex: 1;
+  margin-left: 16rpx;
 }
 
 .quick-title {
   display: block;
-  font-size: 30rpx;
-  font-weight: 800;
-  margin-bottom: 44rpx;
-}
-
-.mic-button {
-  width: 158rpx;
-  height: 158rpx;
-  border-radius: 50%;
-  background: #0b9fe8;
-  color: #ffffff;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 22rpx 42rpx rgba(9, 159, 232, 0.25);
-}
-
-.mic-symbol {
-  font-size: 62rpx;
-}
-
-.mic-caption {
-  display: block;
-  margin-top: 24rpx;
-  color: #687384;
-  font-size: 24rpx;
-}
-
-.action-row {
-  display: flex;
-  gap: 24rpx;
-  margin-top: 42rpx;
-}
-
-.outline-action {
-  flex: 1;
-  height: 78rpx;
-  border: 2rpx solid #bdc7d6;
-  border-radius: 14rpx;
-  color: #079ee8;
-  background: #f8faff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14rpx;
-}
-
-.action-icon,
-.action-text {
-  font-size: 28rpx;
-  font-weight: 700;
-}
-
-.section-head {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-  margin: 48rpx 0 24rpx;
-}
-
-.section-title {
-  font-size: 32rpx;
+  color: #0f172a;
+  font-size: 27rpx;
   font-weight: 900;
 }
 
-.count-badge {
-  min-width: 54rpx;
-  height: 54rpx;
-  padding: 0 10rpx;
-  border-radius: 50%;
-  background: #c81924;
-  color: #ffffff;
+.quick-sub {
+  display: block;
+  color: #64748b;
+  font-size: 20rpx;
+  margin-top: 8rpx;
+}
+
+.section-title-row {
+  margin: 36rpx 4rpx 18rpx;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-weight: 800;
-}
-
-.confirm-card {
-  background: #ffffff;
-  border-radius: 20rpx;
-  padding: 28rpx;
-  box-shadow: 0 10rpx 28rpx rgba(10, 24, 45, 0.06);
-  margin-bottom: 24rpx;
-}
-
-.active-card {
-  border-left: 8rpx solid #079ee8;
-}
-
-.card-meta {
-  display: flex;
   justify-content: space-between;
-  align-items: center;
 }
 
-.soft-tag {
-  background: #e5f4fc;
-  color: #5f7080;
-  padding: 10rpx 18rpx;
-  border-radius: 12rpx;
-  font-size: 22rpx;
+.section-title {
+  color: #0f172a;
+  font-size: 34rpx;
+  font-weight: 900;
 }
 
-.time-text {
-  color: #303949;
+.section-count {
+  min-width: 48rpx;
+  height: 48rpx;
+  padding: 0 12rpx;
+  border-radius: 999rpx;
+  background: #fee2e2;
+  color: #b91c1c;
   font-size: 24rpx;
-}
-
-.card-title {
-  display: block;
-  margin-top: 22rpx;
-  font-size: 30rpx;
-  font-weight: 800;
-}
-
-.quote-box {
-  margin-top: 18rpx;
-  background: #f6f7fc;
-  border-radius: 12rpx;
-  padding: 24rpx;
-}
-
-.quote-text {
-  font-size: 27rpx;
-  color: #172033;
-  line-height: 1.7;
-  font-style: italic;
-}
-
-.button-row {
-  display: flex;
-  gap: 18rpx;
-  margin-top: 26rpx;
-}
-
-.primary-btn,
-.ghost-btn,
-.wide-btn {
-  height: 76rpx;
-  border-radius: 14rpx;
+  font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 27rpx;
 }
 
-.primary-btn,
-.wide-btn {
-  background: #079ee8;
-  color: #ffffff;
-}
-
-.primary-btn,
-.ghost-btn {
-  flex: 1;
-}
-
-.ghost-btn {
-  background: #e9ecf6;
-  color: #222a38;
-}
-
-.person-name {
-  display: block;
-  margin-top: 22rpx;
-  font-size: 34rpx;
-  font-weight: 800;
-}
-
-.line-info {
-  display: flex;
-  align-items: center;
-  gap: 14rpx;
-  margin-top: 14rpx;
-}
-
-.small-icon,
-.line-text {
-  color: #354052;
-  font-size: 26rpx;
-}
-
-.wide-btn {
+.draft-card {
   width: 100%;
-  margin-top: 28rpx;
+  border-radius: 30rpx;
+  background: #ffffff;
+  border: 1rpx solid #dbe6f0;
+  padding: 26rpx;
+  box-sizing: border-box;
+  margin-bottom: 18rpx;
+  text-align: left;
+  box-shadow: 0 14rpx 34rpx rgba(15, 23, 42, 0.06);
+}
+
+.urgent {
+  border-color: rgba(37, 99, 235, 0.42);
 }
 
 .draft-head {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
 }
 
-.link-text {
-  color: #079ee8;
-  font-size: 24rpx;
+.draft-source {
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 999rpx;
+  padding: 8rpx 16rpx;
+  font-size: 21rpx;
+  font-weight: 800;
 }
 
-.draft-list {
-  background: #ffffff;
-  border-radius: 18rpx;
-  overflow: hidden;
-  border: 1rpx solid #dfe5ef;
-}
-
-.draft-item {
-  min-height: 110rpx;
-  padding: 20rpx 26rpx;
-  display: flex;
-  align-items: center;
-  background: #ffffff;
-  border-bottom: 1rpx solid #e8edf5;
-}
-
-.draft-item:last-child {
-  border-bottom: 0;
-}
-
-.file-dot {
-  width: 64rpx;
-  height: 64rpx;
-  border-radius: 50%;
-  background: #f2f4fb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.file-icon {
-  color: #7b8497;
-  font-size: 30rpx;
-}
-
-.draft-copy {
-  flex: 1;
-  margin-left: 22rpx;
-  text-align: left;
+.draft-time {
+  color: #64748b;
+  font-size: 22rpx;
 }
 
 .draft-title {
   display: block;
-  color: #192234;
-  font-size: 28rpx;
+  color: #0f172a;
+  font-size: 31rpx;
+  font-weight: 900;
+  margin-top: 20rpx;
 }
 
-.draft-sub {
+.draft-desc {
   display: block;
-  color: #7d8796;
+  color: #475569;
+  font-size: 24rpx;
+  line-height: 1.6;
+  margin-top: 12rpx;
+}
+
+.chip-row {
+  display: flex;
+  gap: 10rpx;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.chip {
+  border-radius: 999rpx;
+  padding: 8rpx 14rpx;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 20rpx;
+  font-weight: 800;
+}
+
+.chip.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.chip.warn {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.recent-title {
+  margin-top: 42rpx;
+}
+
+.link-text {
+  color: #2563eb;
+  font-size: 24rpx;
+  font-weight: 800;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.link-text::after {
+  border: 0;
+}
+
+.saved-list {
+  border-radius: 30rpx;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1rpx solid #dbe6f0;
+  box-shadow: 0 14rpx 34rpx rgba(15, 23, 42, 0.05);
+}
+
+.saved-item {
+  width: 100%;
+  min-height: 116rpx;
+  padding: 22rpx 24rpx;
+  box-sizing: border-box;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  border-bottom: 1rpx solid #edf2f7;
+}
+
+.saved-item:last-child {
+  border-bottom: 0;
+}
+
+.saved-avatar {
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 22rpx;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saved-avatar.muted {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.saved-initial {
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.saved-copy {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.saved-title {
+  display: block;
+  color: #0f172a;
+  font-size: 27rpx;
+  font-weight: 800;
+}
+
+.saved-sub {
+  display: block;
+  color: #64748b;
   font-size: 22rpx;
   margin-top: 8rpx;
 }
 
-.chevron {
-  color: #bac2d0;
-  font-size: 58rpx;
+.saved-arrow {
+  color: #94a3b8;
+  font-size: 48rpx;
 }
 
 .tabbar {
-  height: 110rpx;
-  background: #ffffff;
-  border-top: 1rpx solid #c8d0dd;
+  height: 114rpx;
+  padding: 10rpx 14rpx 16rpx;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1rpx solid #dbe6f0;
   display: flex;
-  align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
 }
 
 .tab-item {
-  width: 120rpx;
+  width: 136rpx;
   height: 88rpx;
-  border-radius: 18rpx;
+  border-radius: 26rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #293242;
+  color: #64748b;
 }
 
 .active-tab {
-  background: #dff2ff;
-  color: #079ee8;
+  background: #dbeafe;
+  color: #2563eb;
 }
 
 .tab-icon {
-  font-size: 30rpx;
+  font-size: 26rpx;
+  font-weight: 900;
 }
 
 .tab-text {
-  font-size: 22rpx;
+  font-size: 20rpx;
+  font-weight: 800;
   margin-top: 6rpx;
 }
 </style>

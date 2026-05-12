@@ -1,2 +1,2 @@
 class FollowupService:
-    """Future follow-up business service for crm_followup_records."""
+    """后续用于 crm_followup_records 的跟进记录业务服务。"""

@@ -1,2 +1,2 @@
 class CustomerRepository:
-    """Persistence boundary for sys_customer and crm_customer."""
+    """sys_customer 和 crm_customer 表的持久化边界。"""

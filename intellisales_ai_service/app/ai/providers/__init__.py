@@ -1,1 +1,1 @@
-"""Concrete AI provider clients."""
+"""具体 AI 服务提供商客户端。"""

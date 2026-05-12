@@ -1,1 +1,1 @@
-"""SQLAlchemy model package."""
+"""数据库模型包。"""
