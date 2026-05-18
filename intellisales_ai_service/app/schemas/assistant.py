@@ -14,7 +14,15 @@ class AssistantVoiceMessageCreate(BaseModel):
     voice_id: str = Field(alias="voiceId")
     file_url: str = Field(alias="fileUrl")
     client_message_id: str | None = Field(default=None, alias="clientMessageId")
+    conversation_id: str | None = Field(default=None, alias="conversationId")
     scene: str = "crm_assistant"
+
+    model_config = ConfigDict(populate_by_name=True)
+
+
+class AssistantWorkflowCancelRequest(BaseModel):
+    conversation_id: str = Field(alias="conversationId", min_length=1)
+    reason: str | None = None
 
     model_config = ConfigDict(populate_by_name=True)
 

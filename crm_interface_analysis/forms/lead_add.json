@@ -1,0 +1,96 @@
+{
+  "key": "lead_add",
+  "kind": "popup",
+  "id": "1042820245698048000",
+  "unitId": "2f955c61fbb8d2e8c92c4bd4e24e00e0",
+  "popup": {
+    "url": "/admin/ui/popup/1042820245698048000?objectId=",
+    "status": 200,
+    "json": {
+      "meta": {
+        "success": false,
+        "message": "路由对应页面不存在",
+        "code": 0,
+        "detail": null
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":false,\"message\":\"路由对应页面不存在\",\"code\":0,\"detail\":null},\"data\":null,\"id\":null}"
+  },
+  "editRoute": {
+    "url": "/admin/ui/edit/route/1042820245698048000?objectId=",
+    "status": 500,
+    "json": {
+      "meta": {
+        "success": false,
+        "message": "数据发生异常",
+        "code": 0,
+        "detail": "Cannot invoke \"com.sipingsoft.sone.platform.bean.basedata.router.entity.SysRoute.getIsDdp()\" because \"route\" is null"
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":false,\"message\":\"数据发生异常\",\"code\":0,\"detail\":\"Cannot invoke \\\"com.sipingsoft.sone.platform.bean.basedata.router.entity.SysRoute.getIsDdp()\\\" because \\\"route\\\" is null\"},\"data\":null,\"id\":null}"
+  },
+  "published": {
+    "url": "/admin/ui/edit/published/1042820245698048000",
+    "status": 200,
+    "json": {
+      "meta": {
+        "success": true,
+        "message": "ok",
+        "code": 0,
+        "detail": null
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":true,\"message\":\"ok\",\"code\":0,\"detail\":null},\"data\":null,\"id\":null}"
+  },
+  "field": {
+    "url": "/admin/ui/field/2f955c61fbb8d2e8c92c4bd4e24e00e0",
+    "status": 200,
+    "json": {
+      "meta": {
+        "success": false,
+        "message": "数据不存在",
+        "code": 0,
+        "detail": null
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":false,\"message\":\"数据不存在\",\"code\":0,\"detail\":null},\"data\":null,\"id\":null}"
+  },
+  "formDataPost": {
+    "url": "/admin/ui/edit/get/form/data/1042820245698048000/",
+    "status": 404,
+    "json": {
+      "meta": {
+        "success": false,
+        "message": "No static resource ui/edit/get/form/data/1042820245698048000.",
+        "code": 0,
+        "detail": "No static resource ui/edit/get/form/data/1042820245698048000."
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":false,\"message\":\"No static resource ui/edit/get/form/data/1042820245698048000.\",\"code\":0,\"detail\":\"No static resource ui/edit/get/form/data/1042820245698048000.\"},\"data\":null,\"id\":null}"
+  },
+  "formDataGet": {
+    "url": "/admin/ui/edit/get/form/data/1042820245698048000/?routeType=1",
+    "status": 404,
+    "json": {
+      "meta": {
+        "success": false,
+        "message": "No static resource ui/edit/get/form/data/1042820245698048000.",
+        "code": 0,
+        "detail": "No static resource ui/edit/get/form/data/1042820245698048000."
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":false,\"message\":\"No static resource ui/edit/get/form/data/1042820245698048000.\",\"code\":0,\"detail\":\"No static resource ui/edit/get/form/data/1042820245698048000.\"},\"data\":null,\"id\":null}"
+  }
+}

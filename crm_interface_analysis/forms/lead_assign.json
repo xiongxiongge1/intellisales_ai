@@ -1,0 +1,122 @@
+{
+  "key": "lead_assign",
+  "kind": "route",
+  "id": "1043170650305540096",
+  "unitId": "2f955c61fbb8d2e8c92c4bd4e24e00e0",
+  "popup": {
+    "url": "/admin/ui/popup/1043170650305540096?objectId=",
+    "status": 200,
+    "json": {
+      "meta": {
+        "success": true,
+        "message": "ok",
+        "code": 0,
+        "detail": null
+      },
+      "data": {
+        "id": "1043170650305540096",
+        "name": "线索分配弹窗",
+        "unitId": "2f955c61fbb8d2e8c92c4bd4e24e00e0",
+        "template": "",
+        "isPublish": 1,
+        "isStandard": 1,
+        "remark": "",
+        "hasUpdate": 0,
+        "jsonConfig": "{\"id\":\"\",\"type\":\"dialogPage\",\"name\":\"弹窗页面\",\"category\":\"container\",\"elementId\":\"c4884ea32b5d4089b88e1bdb8d46cace\",\"interaction\":[],\"props\":{\"title\":\"弹窗页面\",\"modal\":true,\"closeOnClickModal\":false,\"width\":30,\"widthUnit\":\"%\",\"heightUnit\":\"px\"},\"body\":[{\"name\":\"弹窗内容区\",\"category\":\"layout\",\"categoryName\":\"基础组件\",\"type\":\"dialogBody\",\"comName\":\"LayoutDialogBody\",\"elementId\":\"f72cd401c06e42b78fb209df7e9394dc\",\"parentId\":\"c4884ea32b5d4089b88e1bdb8d46cace\",\"props\":{\"label\":\"弹窗内容区\"},\"body\":[{\"name\":\"普通表单\",\"category\":\"container\",\"categoryName\":\"容器\",\"type\":\"baseform\",\"comName\":\"LayoutBaseForm\",\"props\":{\"label\":\"\",\"clearable\":true,\"editable\":true,\"required\":false,\"isUnique\":false,\"defaultValue\":\"\",\"defaultValueType\":\"none\",\"placeholder\":\"\",\"helpText\":\"\",\"isVisibleForNew\":true,\"bindEntityField\":\"\",\"bindEntityFieldName\":\"\",\"bindEntityFieldKey\":\"\",\"isHidden\":false,\"title\":\"普通表单\",\"dataSource\":\"52c3d101ce6af07ce990118851dda059\",\"dataSourceName\":\"线索公海池\",\"primaryTableAssociatedField\":\"\",\"primaryTableAssociatedFieldName\":\"\"},\"interaction\":[],\"elementId\":\"c8954c77f179437f8c8e1f473cdba4fe\",\"parentId\":\"f72cd401c06e42b78fb209df7e9394dc\",\"body\":[{\"name\":\"栅格\",\"category\":\"layout\",\"categoryName\":\"布局\",\"type\":\"grid\",\"comName\":\"LayoutGrid\",\"props\":{\"label\":\"\",\"clearable\":true,\"editable\":true,\"required\":false,\"isUnique\":false,\"defaultValue\":\"\",\"defaultValueType\":\"none\",\"placeholder\":\"\",\"helpText\":\"\",\"isVisibleForNew\":true,\"bindEntityField\":\"\",\"bindEntityFieldName\":\"\",\"bindEntityFieldKey\":\"\",\"isHidden\":false,\"title\":\"栅格\",\"gutter\":20,\"column\":1},\"interaction\":[],\"elementId\":\"da3b9d9081d44b24ab93b05cd665d46e\",\"parentId\":\"c8954c77f179437f8c8e1f473cdba4fe\",\"body\":[{\"name\":\"引用字段\",\"category\":\"basic\",\"categoryName\":\"基础组件\",\"type\":\"referenceField\",\"comName\":\"LayoutReferenceField\",\"props\":{\"label\":\"所有人\",\"clearable\":true,\"editable\":true,\"required\":true,\"isUnique\":false,\"defaultValue\":\"\",\"defaultValueType\":\"none\",\"placeholder\":\"\",\"helpText\":\"\",\"isVisibleForNew\":true,\"bindEntityField\":\"609648ab4309641e003fa520135ab8aa\",\"bindEntityFieldName\":\"所有人\",\"bindEntityFieldKey\":\"owner\",\"isHidden\":false,\"storageMode\":\"normal\",\"isAdvanced\":true,\"api\":\"/admin/crmgroupleads/listMember\",\"apiId\":\"b0c17990523b0c20fada5e8ef5f97cc1\",\"apiParams\":[{\"paramName\":\"keyword\",\"paramType\":\"java.lang.String\",\"paramDesc\":\"关键字查询：通过名称模糊查询\",\"isRequired\":0,\"paramValue\":\"\",\"type\":0,\"buttonShow\":[{\"id\":\"add\",\"isShow\":true},{\"id\":\"delete\",\"isShow\":false}]},{\"paramName\":\"groupId\",\"paramType\":\"java.lang.String\",\"paramDesc\":\"分组id\",\"isRequired\":1,\"paramValue\":\"9293908e1abb4d6eb7b9f729fb857f4d\",\"type\":2,\"buttonShow\":[{\"id\":\"add\",\"isShow\":true},{\"id\":\"delete\",\"isShow\":false}]}],\"apiMethod\":\"POST\",\"apiPage\":false,\"apiRequestBody\":1,\"viewDialog\":[{\"prop\":\"all\",\"label\":\"组员\",\"popup\":true}],\"viewField\":\"7fea559e6a1daf17feac64e8f8d77792\",\"viewFieldName\":\"用户身份对应的名称\",\"viewFieldKey\":\"identityName\",\"fieldBusiUnitId\":\"3dc41e1304b333d9737e8470ad821d0c\",\"fieldReferFuncId\":\"c2ce21fe2746d95aaf30672e261de2ec\",\"fieldRefFuncTable\":\"sys_user\",\"defaultValueTypeVal\":\"oneData\",\"defaultViewField\":\"\",\"refApiType\":\"1\",\"customDialogId\":\"\",\"multiple\":false,\"multipleValue\":false,\"isCustomBlock\":false,\"customBlockId\":\"\",\"isDataPermission\":false,\"isStorageField\":true,\"dialogRowKey\":\"id\",\"otherTableStorage\":false,\"showWaterMark\":true,\"isAllowCreate\":false,\"createPermission\":\"\",\"createPathId\":\"\",\"createPathUnitId\":\"\",\"labelI18nKey\":null,\"labelI18nZh\":null,\"fieldDataType\":0,\"isMultiValue\":0,\"viewFieldDataSource\":0,\"viewFieldDataType\":0,\"storageField\":\"id\",\"showField\":\"all\"},\"interaction\":[{\"eventType\":\"change\",\"name\":\"值变更时\",\"children\":[{\"ruleType\":\"all\",\"name\":\"\",\"ruleSet\":[],\"children\":[{\"name\":\"返回数据\",\"actionType\":\"returnData\",\"description\":\"{所有成员id[allId]}{作为值}于{所有人}\",\"content\":{\"linkTo\":\"\",\"linkToLabel\":\"\",\"linkParams\":\"\",\"linkOpenType\":\"currentTab\",\"linkWidth\":\"\",\"linkHeight\":\"\",\"target\":\"2229f4ea73b44d39a19f071c874641e4\",\"targetLabel\":\"\",\"state\":\"\",\"stateLabel\":\"\",\"setValueType\":\"\",\"setValueTypeLabel\":\"\",\"setValueTarget\":\"\",\"setValueTargetLabel\":\"\",\"setValueFormula\":\"\",\"setValueFormulaLabel\":\"\",\"setRelatedProperty\":\"\",\"setRelatedPropertyLabel\":\"\",\"setOption\":\"\",\"setOptionLabel\":\"\",\"queryTable\":\"\",\"candidate\":[],\"api\":\"\",\"method\":\"get\",\"params\":\"\",\"callbackObject\":\"page\",\"functionId\":\"\",\"functionName\":\"\",\"getDataKey\":\"allId\",\"getDataKeyLabel\":\"所有成员id[allId]\",\"getDataType\":2,\"getDataTypeLabel\":\"作为值\",\"getDataViewKey\":\"all\",\"getDataViewLabel\":\"所有成员[all]\",\"dialogId\":\"\",\"dialogName\":\"\",\"dialogPath\":\"\",\"dialogType\":\"new\",\"dialogTypeLabel\":\"新建\",\"successCallback\":\"\",\"successRefresh\":true},\"id\":\"bc15f1f050c84191a2b0411847861234\"}],\"id\":\"db9802fc8389475b95492af5b937ec84\"}],\"id\":\"d6b10ed99cd04f6a89c3f2b9f3d66fd0\"}],\"elementId\":\"2229f4ea73b44d39a19f071c874641e4\",\"parentId\":\"da3b9d9081d44b24ab93b05cd665d46e\",\"body\":[],\"parentType\":\"grid\",\"index\":0},{\"name\":\"引用字段\",\"category\":\"basic\",\"categoryName\":\"基础组件\",\"type\":\"referenceField\",\"comName\":\"LayoutReferenceField\",\"props\":{\"label\":\"所属分组\",\"clearable\":true,\"editable\":false,\"required\":false,\"isUnique\":false,\"defaultValue\":\"\",\"defaultValueType\":\"none\",\"placeholder\":\"\",\"helpText\":\"\",\"isVisibleForNew\":true,\"bindEntityField\":\"e7127df572ea73d0b2d6efbdfafba05e\",\"bindEntityFieldName\":\"所属公海\",\"bindEntityFieldKey\":\"theirPool\",\"isHidden\":true,\"storageMode\":\"normal\",\"isAdvanced\":true,\"api\":\"\",\"apiId\":\"\",\"apiParams\":\"\",\"apiMethod\":\"\",\"apiPage\":true,\"apiRequestBody\":0,\"viewDialog\":[],\"viewField\":\"fdf63e5d2cebcc57a0cdd6929b83885e\",\"viewFieldName\":\"名称\",\"viewFieldKey\":\"name\",\"fieldBusiUnitId\":\"c86daa6569f12219de462f620b54ecb9\",\"fieldReferFuncId\":\"0dfe6530337e078fc5f96513b0e0d609\",\"fieldRefFuncTable\":\"crm_group_leads\",\"defaultValueTypeVal\":\"oneData\",\"defaultViewField\":\"\",\"refApiType\":\"1\",\"customDialogId\":\"\",\"multiple\":false,\"multipleValue\":false,\"isCustomBlock\":false,\"customBlockId\":\"\",\"isDataPermission\":false,\"isStorageField\":false,\"dialogRowKey\":\"id\",\"otherTableStorage\":false,\"showWaterMark\":true,\"isAllowCreate\":false,\"createPermission\":\"\",\"createPathId\":\"\",\"createPathUnitId\":\"\",\"labelI18nKey\":null,\"labelI18nZh\":null,\"fieldDataType\":0,\"isMultiValue\":0,\"viewFieldDataSource\":0,\"viewFieldDataType\":0},\"interaction\":[],\"elementId\":\"9293908e1abb4d6eb7b9f729fb857f4d\",\"parentId\":\"da3b9d9081d44b24ab93b05cd665d46e\",\"body\":[],\"parentType\":\"grid\",\"index\":1}],\"parentType\":\"baseform\",\"index\":0}],\"parentType\":\"dialogBody\",\"index\":0}],\"interaction\":[]},{\"name\":\"弹窗按钮区\",\"category\":\"layout\",\"categoryName\":\"基础组件\",\"type\":\"dialogFooter\",\"comName\":\"LayoutDialogFooter\",\"elementId\":\"9d6de8d7a331415586a1fbc004c02805\",\"parentId\":\"c4884ea32b5d4089b88e1bdb8d46cace\",\"props\":{\"label\":\"弹窗按钮区\",\"align\":\"right\"},\"body\":[{\"name\":\"线框按钮\",\"type\":\"button\",\"comName\":\"LayoutButton\",\"category\":\"button\",\"categoryName\":\"按钮\",\"props\":{\"label\":\"保存\",\"buttonGroupType\":\"normal\",\"clickable\":true,\"icon\":\"icon-confirm\",\"isPrimary\":true,\"editable\":false,\"isHidden\":false,\"closeAfterFunc\":true,\"showContent\":\"icon\",\"executeTiming\":\"directExecute\",\"tipContent\":{\"title\":\"标题\",\"contentLabel\":\"\",\"contentValue\":\"\"},\"permission\":\"crm_leads_pool_allot_save\",\"isStartProcess\":false,\"btnType\":1,\"labelI18nKey\":null,\"labelI18nZh\":null},\"interaction\":[{\"eventType\":\"click\",\"name\":\"单击时\",\"children\":[{\"ruleType\":\"all\",\"name\":\"\",\"ruleSet\":[],\"children\":[{\"name\":\"执行功能\",\"actionType\":\"callFunction\",\"description\":\"执行功能 {分配保存}\",\"content\":{\"linkTo\":\"\",\"linkToLabel\":\"\",\"linkParams\":\"\",\"linkOpenType\":\"currentTab\",\"linkWidth\":\"\",\"linkHeight\":\"\",\"target\":\"c31f183001e84099b703e3ca66b53d93\",\"targetLabel\":\"\",\"state\":\"\",\"stateLabel\":\"\",\"setValueType\":\"\",\"setValueTypeLabel\":\"\",\"setValueTarget\":\"\",\"setValueTargetLabel\":\"\",\"setValueFormula\":\"\",\"setValueFormulaLabel\":\"\",\"setRelatedProperty\":\"\",\"setRelatedPropertyLabel\":\"\",\"setOption\":\"\",\"setOptionLabel\":\"\",\"queryTable\":\"\",\"candidate\":[],\"api\":\"\",\"method\":\"get\",\"params\":\"\",\"callbackObject\":\"page\",\"functionId\":\"1043206904084668416\",\"functionName\":\"分配保存\",\"getDataKey\":\"\",\"getDataKeyLabel\":\"\",\"getDataType\":1,\"getDataTypeLabel\":\"作为数据源\",\"getDataViewKey\":\"\",\"getDataViewLabel\":\"\",\"dialogId\":\"\",\"dialogName\":\"\",\"dialogPath\":\"\",\"dialogType\":\"new\",\"dialogTypeLabel\":\"新建\",\"successCallback\":\"\",\"successRefresh\":true},\"id\":\"aa2880d5e5ec464985193bf424dcb138\"}],\"id\":\"4be3048de6dd4fe9afe661f3d3175721\"}],\"id\":\"4bd6f06288404f1d80dc998d4546fdb6\"}],\"elementId\":\"c31f183001e84099b703e3ca66b53d93\",\"parentId\":\"9d6de8d7a331415586a1fbc004c02805\",\"body\":[],\"parentType\":\"dialogFooter\",\"index\":1}],\"interaction\":[]}]}",
+        "routeNew": null,
+        "routeEdit": null,
+        "routeDetail": null,
+        "defineDetail": null,
+        "saveBtnId": null,
+        "saveBtnNewId": null,
+        "saveBtnSubmitId": null,
+        "lock": {
+          "uiFuncIds": "52c3d101ce6af07ce990118851dda059",
+          "lockType": 1,
+          "createTime": null,
+          "createByName": null
+        },
+        "typeRES": null,
+        "ddpUserLayout": null,
+        "editListQueryConfigMap": {}
+      },
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":true,\"message\":\"ok\",\"code\":0,\"detail\":null},\"data\":{\"id\":\"1043170650305540096\",\"name\":\"线索分配弹窗\",\"unitId\":\"2f955c61fbb8d2e8c92c4bd4e24e00e0\",\"template\":\"\",\"isPublish\":1,\"isStandard\":1,\"remark\":\"\",\"hasUpdate\":0,\"jsonConfig\":\"{\\\"id\\\":\\\"\\\",\\\"type\\\":\\\"dialogPage\\\",\\\"name\\\":\\\"弹窗页面\\\",\\\"category\\\":\\\"container\\\",\\\"elementId\\\":\\\"c4884ea32b5d4089b88e1bdb8d46cace\\\",\\\"interaction\\\":[],\\\"props\\\":{\\\"title\\\":\\\"弹窗页面\\\",\\\"modal\\\":true,\\\"closeOnClickModal\\\":false,\\\"width\\\":30,\\\"widthUnit\\\":\\\"%\\\",\\\"heightUnit\\\":\\\"px\\\"},\\\"body\\\":[{\\\"name\\\":\\\"弹窗内容区\\\",\\\"category\\\":\\\"layout\\\",\\\"categoryName\\\":\\\"基础组件\\\",\\\"type\\\":\\\"dialogBody\\\",\\\"comName\\\":\\\"LayoutDialogBody\\\",\\\"elementId\\\":\\\"f72cd401c06e42b78fb209df7e9394dc\\\",\\\"parentId\\\":\\\"c4884ea32b5d4089b88e1bdb8d46cace\\\",\\\"props\\\":{\\\"label\\\":\\\"弹窗内容区\\\"},\\\"body\\\":[{\\\"name\\\":\\\"普通表单\\\",\\\"category\\\":\\\"container\\\",\\\"categoryName\\\":\\\"容器\\\",\\\"type\\\":\\\"baseform\\\",\\\"comName\\\":\\\"LayoutBaseForm\\\",\\\"props\\\":{\\\"label\\\":\\\"\\\",\\\"clearable\\\":true,\\\"editable\\\":true,\\\"required\\\":false,\\\"isUnique\\\":false,\\\"defaultValue\\\":\\\"\\\",\\\"defaultValueType\\\":\\\"none\\\",\\\"placeholder\\\":\\\"\\\",\\\"helpText\\\":\\\"\\\",\\\"isVisibleForNew\\\":true,\\\"bindEntityField\\\":\\\"\\\",\\\"bindEntityFieldName\\\":\\\"\\\",\\\"bindEntityFieldKey\\\":\\\"\\\",\\\"isHidden\\\":false,\\\"title\\\":\\\"普通表单\\\",\\\"dataSource\\\":\\\"52c3d101ce6af07ce990118851dda059\\\",\\\"dataSourceName\\\":\\\"线索公海池\\\",\\\"primaryTableAssociatedField\\\":\\\"\\\",\\\"primaryTableAssociatedFieldName\\\":\\\"\\\"},\\\"interaction\\\":[],\\\"elementId\\\":\\\"c8954c77f179437f8c8e1f473cdba4fe\\\",\\\"parentId\\\":\\\"f72cd401c06e42b78fb209df7e9394dc\\\",\\\"body\\\":[{\\\"name\\\":\\\"栅格\\\",\\\"category\\\":\\\"layout\\\",\\\"categoryName\\\":\\\"布局\\\",\\\"type\\\":\\\"grid\\\",\\\"comName\\\":\\\"LayoutGrid\\\",\\\"props\\\":{\\\"label\\\":\\\"\\\",\\\"clearable\\\":true,\\\"editable\\\":true,\\\"required\\\":false,\\\"isUnique\\\":false,\\\"defaultValue\\\":\\\"\\\",\\\"defaultValueType\\\":\\\"none\\\",\\\"placeholder\\\":\\\"\\\",\\\"helpText\\\":\\\"\\\",\\\"isVisibleForNew\\\":true,\\\"bindEntityField\\\":\\\"\\\",\\\"bindEntityFieldName\\\":\\\"\\\",\\\"bindEntityFieldKey\\\":\\\"\\\",\\\"isHidden\\\":false,\\\"title\\\":\\\"栅格\\\",\\\"gutter\\\":20,\\\"column\\\":1},\\\"interaction\\\":[],\\\"elementId\\\":\\\"da3b9d9081d44b24ab93b05cd665d46e\\\",\\\"parentId\\\":\\\"c8954c77f179437f8c8e1f473cdba4fe\\\",\\\"body\\\":[{\\\"name\\\":\\\"引用字段\\\",\\\"category\\\":\\\"basic\\\",\\\"categoryName\\\":\\\"基础组件\\\",\\\"type\\\":\\\"referenceField\\\",\\\"comName\\\":\\\"LayoutReferenceField\\\",\\\"props\\\":{\\\"label\\\":\\\"所有人\\\",\\\"clearable\\\":true,\\\"editable\\\":true,\\\"required\\\":true,\\\"isUnique\\\":false,\\\"defaultValue\\\":\\\"\\\",\\\"defaultValueType\\\":\\\"none\\\",\\\"placeholder\\\":\\\"\\\",\\\"helpText\\\":\\\"\\\",\\\"isVisibleForNew\\\":true,\\\"bindEntityField\\\":\\\"609648ab4309641e003fa520135ab8aa\\\",\\\"bindEntityFieldName\\\":\\\"所有人\\\",\\\"bindEntityFieldKey\\\":\\\"owner\\\",\\\"isHidden\\\":false,\\\"storageMode\\\":\\\"normal\\\",\\\"isAdvanced\\\":true,\\\"api\\\":\\\"/admin/crmgroupleads/listMember\\\",\\\"apiId\\\":\\\"b0c17990523b0c20fada5e8ef5f97cc1\\\",\\\"apiParams\\\":[{\\\"paramName\\\":\\\"keyword\\\",\\\"paramType\\\":\\\"java.lang.String\\\",\\\"paramDesc\\\":\\\"关键字查询：通过名称模糊查询\\\",\\\"isRequired\\\":0,\\\"paramValue\\\":\\\"\\\",\\\"type\\\":0,\\\"buttonShow\\\":[{\\\"id\\\":\\\"add\\\",\\\"isShow\\\":true},{\\\"id\\\":\\\"delete\\\",\\\"isShow\\\":false}]},{\\\"paramName\\\":\\\"groupId\\\",\\\"paramType\\\":\\\"java.lang.String\\\",\\\"paramDesc\\\":\\\"分组id\\\",\\\"isRequired\\\":1,\\\"paramValue\\\":\\\"9293908e1abb4d6eb7b9f729fb857f4d\\\",\\\"type\\\":2,\\\"buttonShow\\\":[{\\\"id\\\":\\\"add\\\",\\\"isShow\\\":true},{\\\"id\\\":\\\"delete\\\",\\\"isShow\\\":false}]}],\\\"apiMethod\\\":\\\"POST\\\",\\\"apiPage\\\":false,\\\"apiRequestBody\\\":1,\\\"viewDialog\\\":[{\\\"prop\\\":\\\"all\\\",\\\"label\\\":\\\"组员\\\",\\\"popup\\\":true}],\\\"viewField\\\":\\\"7fea559e6a1daf17feac64e8f8d77792\\\",\\\"viewFieldName\\\":\\\"用户身份对应的名称\\\",\\\"viewFieldKey\\\":\\\"identityName\\\",\\\"fieldBusiUnitId\\\":\\\"3dc41e1304b333d9737e8470ad821d0c\\\",\\\"fieldReferFuncId\\\":\\\"c2ce21fe2746d95aaf30672e261de2ec\\\",\\\"fieldRefFuncTable\\\":\\\"sys_user\\\",\\\"defaultValueTypeVal\\\":\\\"oneData\\\",\\\"defaultViewField\\\":\\\"\\\",\\\"refApiType\\\":\\\"1\\\",\\\"customDialogId\\\":\\\"\\\",\\\"multiple\\\":false,\\\"multipleValue\\\":false,\\\"isCustomBlock\\\":false,\\\"customBlockId\\\":\\\"\\\",\\\"isDataPermission\\\":false,\\\"isStorageField\\\":true,\\\"dialogRowKey\\\":\\\"id\\\",\\\"otherTableStorage\\\":false,\\\"showWaterMark\\\":true,\\\"isAllowCreate\\\":false,\\\"createPermission\\\":\\\"\\\",\\\"createPathId\\\":\\\"\\\",\\\"createPathUnitId\\\":\\\"\\\",\\\"labelI18nKey\\\":null,\\\"labelI18nZh\\\":null,\\\"fieldDataType\\\":0,\\\"isMultiValue\\\":0,\\\"viewFieldDataSource\\\":0,\\\"viewFieldDataType\\\":0,\\\"storageField\\\":\\\"id\\\",\\\"showField\\\":\\\"all\\\"},\\\"interaction\\\":[{\\\"eventType\\\":\\\"change\\\",\\\"name\\\":\\\"值变更时\\\",\\\"children\\\":[{\\\"ruleType\\\":\\\"all\\\",\\\"name\\\":\\\"\\\",\\\"ruleSet\\\":[],\\\"children\\\":[{\\\"name\\\":\\\"返回数据\\\",\\\"actionType\\\":\\\"returnData\\\",\\\"description\\\":\\\"{所有成员id[allId]}{作为值}于{所有人}\\\",\\\"content\\\":{\\\"linkTo\\\":\\\"\\\",\\\"linkToLabel\\\":\\\"\\\",\\\"linkParams\\\":\\\"\\\",\\\"linkOpenType\\\":\\\"currentTab\\\",\\\"linkWidth\\\":\\\"\\\",\\\"linkHeight\\\":\\\"\\\",\\\"target\\\":\\\"2229f4ea73b44d39a19f071c874641e4\\\",\\\"targetLabel\\\":\\\"\\\",\\\"state\\\":\\\"\\\",\\\"stateLabel\\\":\\\"\\\",\\\"setValueType\\\":\\\"\\\",\\\"setValueTypeLabel\\\":\\\"\\\",\\\"setValueTarget\\\":\\\"\\\",\\\"setValueTargetLabel\\\":\\\"\\\",\\\"setValueFormula\\\":\\\"\\\",\\\"setValueFormulaLabel\\\":\\\"\\\",\\\"setRelatedProperty\\\":\\\"\\\",\\\"setRelatedPropertyLabel\\\":\\\"\\\",\\\"setOption\\\":\\\"\\\""
+  },
+  "editRoute": {
+    "url": "/admin/ui/edit/route/1043170650305540096?objectId=",
+    "status": 500,
+    "json": {
+      "meta": {
+        "success": false,
+        "message": "数据发生异常",
+        "code": 0,
+        "detail": "Cannot invoke \"com.sipingsoft.sone.platform.bean.basedata.router.entity.SysRoute.getIsDdp()\" because \"route\" is null"
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":false,\"message\":\"数据发生异常\",\"code\":0,\"detail\":\"Cannot invoke \\\"com.sipingsoft.sone.platform.bean.basedata.router.entity.SysRoute.getIsDdp()\\\" because \\\"route\\\" is null\"},\"data\":null,\"id\":null}"
+  },
+  "published": {
+    "url": "/admin/ui/edit/published/1043170650305540096",
+    "status": 200,
+    "json": {
+      "meta": {
+        "success": true,
+        "message": "ok",
+        "code": 0,
+        "detail": null
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":true,\"message\":\"ok\",\"code\":0,\"detail\":null},\"data\":null,\"id\":null}"
+  },
+  "field": {
+    "url": "/admin/ui/field/2f955c61fbb8d2e8c92c4bd4e24e00e0",
+    "status": 200,
+    "json": {
+      "meta": {
+        "success": false,
+        "message": "数据不存在",
+        "code": 0,
+        "detail": null
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":false,\"message\":\"数据不存在\",\"code\":0,\"detail\":null},\"data\":null,\"id\":null}"
+  },
+  "formDataPost": {
+    "url": "/admin/ui/edit/get/form/data/1043170650305540096/",
+    "status": 404,
+    "json": {
+      "meta": {
+        "success": false,
+        "message": "No static resource ui/edit/get/form/data/1043170650305540096.",
+        "code": 0,
+        "detail": "No static resource ui/edit/get/form/data/1043170650305540096."
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":false,\"message\":\"No static resource ui/edit/get/form/data/1043170650305540096.\",\"code\":0,\"detail\":\"No static resource ui/edit/get/form/data/1043170650305540096.\"},\"data\":null,\"id\":null}"
+  },
+  "formDataGet": {
+    "url": "/admin/ui/edit/get/form/data/1043170650305540096/?routeType=1",
+    "status": 404,
+    "json": {
+      "meta": {
+        "success": false,
+        "message": "No static resource ui/edit/get/form/data/1043170650305540096.",
+        "code": 0,
+        "detail": "No static resource ui/edit/get/form/data/1043170650305540096."
+      },
+      "data": null,
+      "id": null
+    },
+    "text": "{\"meta\":{\"success\":false,\"message\":\"No static resource ui/edit/get/form/data/1043170650305540096.\",\"code\":0,\"detail\":\"No static resource ui/edit/get/form/data/1043170650305540096.\"},\"data\":null,\"id\":null}"
+  }
+}

@@ -81,7 +81,7 @@ class CrmResolutionRepository:
         limit: int = 10,
     ) -> list[dict[str, object]]:
         """根据联系人姓名、客户 id、电话查找候选联系人。"""
-        if not name and not phone:
+        if not name and not phone and not customer_id:
             return []
 
         where_parts = ["1=1"]

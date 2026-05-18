@@ -36,6 +36,37 @@
             <text class="intent-chip">{{ message.intent }}</text>
             <text class="intent-note">{{ message.intentNote }}</text>
           </view>
+          <view v-if="message.submittedDraft" class="submitted-card">
+            <button class="submitted-head" @click="toggleSubmittedDraft(message.id)">
+              <view>
+                <text class="submitted-title">{{ message.submittedDraft.title }}</text>
+                <text class="submitted-sub">{{ message.submittedDraft.subtitle }}</text>
+              </view>
+              <text class="submitted-toggle">
+                {{ message.submittedDraft.expanded ? '收起' : '查看' }}
+              </text>
+            </button>
+            <view class="submitted-summary">
+              <view
+                v-for="item in message.submittedDraft.summary"
+                :key="item.label"
+                class="submitted-summary-item"
+              >
+                <text class="submitted-summary-label">{{ item.label }}</text>
+                <text class="submitted-summary-value">{{ item.value }}</text>
+              </view>
+            </view>
+            <view v-if="message.submittedDraft.expanded" class="submitted-detail">
+              <view
+                v-for="item in message.submittedDraft.details"
+                :key="item.label"
+                class="submitted-detail-row"
+              >
+                <text class="submitted-detail-label">{{ item.label }}</text>
+                <text class="submitted-detail-value">{{ item.value }}</text>
+              </view>
+            </view>
+          </view>
           <view v-if="message.images && message.images.length" class="image-row">
             <image
               v-for="image in message.images"
@@ -69,8 +100,28 @@
             <text v-if="field.required" class="required-star">*</text>
             <text class="field-label">{{ field.label }}</text>
           </view>
+          <view v-if="field.type === 'datetime'" class="datetime-row">
+            <picker
+              mode="date"
+              :value="getDatePart(field.value)"
+              @change="onDraftDateChange(field.key, $event)"
+            >
+              <view :class="['datetime-trigger', getDatePart(field.value) ? '' : 'select-placeholder']">
+                {{ getDatePart(field.value) || '请选择日期' }}
+              </view>
+            </picker>
+            <picker
+              mode="time"
+              :value="getTimePart(field.value)"
+              @change="onDraftTimeChange(field.key, $event)"
+            >
+              <view :class="['datetime-trigger', getTimePart(field.value) ? '' : 'select-placeholder']">
+                {{ getTimePart(field.value) || '请选择时间' }}
+              </view>
+            </picker>
+          </view>
           <button
-            v-if="field.options && field.options.length"
+            v-else-if="isSelectField(field)"
             class="select-trigger"
             @click="toggleDraftDropdown(field.key)"
           >
@@ -87,13 +138,13 @@
             @input="onDraftFieldInput(field.key, $event)"
           />
           <scroll-view
-            v-if="field.options && field.options.length && openedSelectKey === field.key"
+            v-if="isSelectField(field) && openedSelectKey === field.key"
             class="select-menu"
             scroll-y
           >
             <view class="select-option-list">
               <button
-                v-for="option in field.options"
+                v-for="option in getSelectOptions(field)"
                 :key="option.id"
                 :class="['select-option', field.value === option.id ? 'select-option-active' : '']"
                 @click="selectDraftOption(field.key, option)"
@@ -197,8 +248,12 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
 import {
+  clearAssistantWorkflow,
+  confirmContactCreate,
   confirmCustomerCreate,
+  confirmFollowupCreate,
   confirmLeadCreate,
+  confirmLeadTransition,
   sendTextMessage,
   sendVoiceTranscribeFileMessage
 } from '../../utils/request'
@@ -225,9 +280,45 @@ let recordingStartedAt = 0
 let stoppingVoiceRecord = false
 let voiceAudioContext = null
 
+function resetDraftState() {
+  openedSelectKey.value = ''
+  draftVisible.value = false
+  draftTitle.value = ''
+  draftSubtitle.value = ''
+  draftState.value = ''
+  draftStateClass.value = ''
+  draftFields.value = []
+  missingFields.value = []
+  pendingAction.value = ''
+  pendingConfirmPayload.value = null
+}
+
+async function clearBackendWorkflow(reason) {
+  try {
+    await clearAssistantWorkflow(conversationId.value, reason)
+    return true
+  } catch (error) {
+    console.warn('clear assistant workflow failed', error)
+    return false
+  }
+}
+
 // 确认提交需要幂等键，避免用户连点按钮导致 Java CRM 重复新增。
 function createIdempotencyKey(action) {
   return `${action}_${Date.now()}_${Math.floor(Math.random() * 100000)}`
+}
+
+function toggleSubmittedDraft(messageId) {
+  messages.value = messages.value.map((message) => {
+    if (message.id !== messageId || !message.submittedDraft) return message
+    return {
+      ...message,
+      submittedDraft: {
+        ...message.submittedDraft,
+        expanded: !message.submittedDraft.expanded
+      }
+    }
+  })
 }
 
 // 微信小程序录音由 RecorderManager 负责，当前统一按 mp3 格式录制后上传后端。
@@ -281,11 +372,36 @@ function onDraftFieldInput(key, event) {
   refreshMissingFields()
 }
 
+function onDraftDateChange(key, event) {
+  updateDraftDateTimeField(key, event.detail.value, null)
+}
+
+function onDraftTimeChange(key, event) {
+  updateDraftDateTimeField(key, null, event.detail.value)
+}
+
+function updateDraftDateTimeField(key, dateValue, timeValue) {
+  openedSelectKey.value = ''
+  draftFields.value = draftFields.value.map((field) => {
+    if (field.key !== key) return field
+    const currentDate = getDatePart(field.value) || getTodayDateText()
+    const currentTime = getTimePart(field.value) || '09:00'
+    const nextValue = `${dateValue || currentDate} ${timeValue || currentTime}:00`
+    return {
+      ...field,
+      value: nextValue,
+      displayValue: nextValue
+    }
+  })
+  refreshMissingFields()
+}
+
 function toggleDraftDropdown(key) {
   openedSelectKey.value = openedSelectKey.value === key ? '' : key
 }
 
 function selectDraftOption(key, option) {
+  if (option.id === '__empty__') return
   draftFields.value = draftFields.value.map((field) => {
     if (field.key !== key) return field
     return {
@@ -294,9 +410,52 @@ function selectDraftOption(key, option) {
       displayValue: option.label
     }
   })
+  syncDependentDraftFields(key, option)
   openedSelectKey.value = ''
   updateLeadConditionalRequirements(key, option)
+  updateLeadTransitionConditionalRequirements(key, option)
   refreshMissingFields()
+}
+
+function syncDependentDraftFields(key, option) {
+  if (pendingAction.value === 'create_followup') {
+    syncFollowupDependentDraftFields(key, option)
+    return
+  }
+  if (pendingAction.value !== 'create_contact' || key !== 'customerId') return
+  draftFields.value = draftFields.value.map((field) => {
+    if (field.key !== 'customerName') return field
+    return {
+      ...field,
+      value: option.label,
+      displayValue: option.label
+    }
+  })
+}
+
+function syncFollowupDependentDraftFields(key, option) {
+  const nameKeyMap = {
+    contactsId: 'contactsName',
+    followupWay: 'followupWayName',
+    relatedType: 'relatedTypeName',
+    businessType: 'businessTypeName',
+    principal: 'principalName',
+    participant: 'participantName',
+    priority: 'priorityName',
+    state: 'stateName',
+    area: 'areaName'
+  }
+  const nameKey = nameKeyMap[key]
+  if (!nameKey) return
+  const syncedKeys = key === 'area' ? ['areaName', 'allAddress'] : [nameKey]
+  draftFields.value = draftFields.value.map((field) => {
+    if (syncedKeys.indexOf(field.key) === -1) return field
+    return {
+      ...field,
+      value: option.label,
+      displayValue: option.label
+    }
+  })
 }
 
 function updateLeadConditionalRequirements(key, option) {
@@ -435,7 +594,11 @@ async function sendRecordedVoice(filePath, durationMs) {
 
   try {
     // 先只做语音识别，拿到转文字结果后立即展示到用户语音气泡下方。
-    const transcriptResponse = await sendVoiceTranscribeFileMessage(filePath, durationMs)
+    const transcriptResponse = await sendVoiceTranscribeFileMessage(
+      filePath,
+      durationMs,
+      conversationId.value
+    )
     const transcript = transcriptResponse.transcript || ''
     updateVoiceMessageStatus(
       voiceMessageId,
@@ -482,7 +645,19 @@ function handleAssistantWorkflow(response) {
     showLeadDraftFromWorkflow(workflow)
     return
   }
-  if (workflow.state === 'needs_confirmation' && workflow.confirmPayload && workflow.confirmPayload.operation === 'create_customer') {
+  if (workflow.state && workflow.confirmPayload && workflow.confirmPayload.operation === 'create_followup') {
+    showFollowupDraftFromWorkflow(workflow)
+    return
+  }
+  if (workflow.state && workflow.confirmPayload && workflow.confirmPayload.operation === 'create_contact') {
+    showContactDraftFromWorkflow(workflow)
+    return
+  }
+  if (workflow.state && workflow.confirmPayload && workflow.confirmPayload.operation === 'transition_lead') {
+    showLeadTransitionDraftFromWorkflow(workflow)
+    return
+  }
+  if (workflow.state && workflow.confirmPayload && workflow.confirmPayload.operation === 'create_customer') {
     showDraftFromWorkflow(workflow)
     return
   }
@@ -510,17 +685,256 @@ function showLeadDraftFromWorkflow(workflow) {
   })
 }
 
+function showFollowupDraftFromWorkflow(workflow) {
+  const fields = workflow.confirmPayload.fields || workflow.preview || {}
+  const options = workflow.confirmPayload.options || workflow.preview?.options || {}
+  showDraft({
+    title: '新增跟进记录',
+    subtitle: 'AI 已解析本次沟通内容，请核对后写入 CRM',
+    state: workflow.state === 'need_more_info' ? '待补充' : '待确认',
+    stateClass: workflow.state === 'need_more_info' ? 'danger' : 'warn',
+    action: workflow.confirmPayload.operation,
+    confirmPayload: workflow.confirmPayload,
+    fields: buildFollowupDraftFields(fields, options)
+  })
+}
+
+function showContactDraftFromWorkflow(workflow) {
+  const fields = workflow.confirmPayload.fields || workflow.preview || {}
+  const options = workflow.confirmPayload.options || workflow.preview?.options || {}
+  showDraft({
+    title: '新增联系人',
+    subtitle: 'AI 已解析联系人信息，请核对客户和必填选项后写入 CRM',
+    state: workflow.state === 'need_more_info' ? '待补充' : '待确认',
+    stateClass: workflow.state === 'need_more_info' ? 'danger' : 'warn',
+    action: workflow.confirmPayload.operation,
+    confirmPayload: workflow.confirmPayload,
+    fields: buildContactDraftFields(fields, options)
+  })
+}
+
+function updateLeadTransitionConditionalRequirements(key, option) {
+  if (pendingAction.value !== 'transition_lead' || key !== 'conversionTarget') return
+  const requiresChance = isBusinessChanceConversionTarget(option.id)
+  draftFields.value = draftFields.value.map((field) => {
+    if (['businessChanceName', 'estimatedAccountBillDate', 'saleMoney'].indexOf(field.key) === -1) {
+      return field
+    }
+    return {
+      ...field,
+      visible: requiresChance,
+      required: field.key === 'saleMoney' ? false : requiresChance,
+      value: requiresChance ? field.value : '',
+      displayValue: requiresChance ? field.displayValue : ''
+    }
+  })
+}
+
+function showLeadTransitionDraftFromWorkflow(workflow) {
+  const fields = workflow.confirmPayload.fields || workflow.preview || {}
+  const options = workflow.confirmPayload.options || workflow.preview?.options || {}
+  showDraft({
+    title: '线索转化',
+    subtitle: 'AI 已根据上一轮查询定位线索，请确认转化目标后提交 CRM',
+    state: workflow.state === 'need_more_info' ? '待补充' : '待确认',
+    stateClass: workflow.state === 'need_more_info' ? 'danger' : 'warn',
+    action: workflow.confirmPayload.operation,
+    confirmPayload: workflow.confirmPayload,
+    fields: buildLeadTransitionDraftFields(fields, options)
+  })
+}
+
 function showDraftFromWorkflow(workflow) {
   const fields = workflow.confirmPayload.fields || workflow.preview || {}
+  const options = workflow.confirmPayload.options || workflow.preview?.options || {}
   showDraft({
     title: '新增客户信息',
     subtitle: 'AI 已解析出客户资料，请核对后写入 CRM',
-    state: '待确认',
-    stateClass: 'warn',
+    state: workflow.state === 'need_more_info' ? '待补充' : '待确认',
+    stateClass: workflow.state === 'need_more_info' ? 'danger' : 'warn',
     action: workflow.confirmPayload.operation,
     confirmPayload: workflow.confirmPayload,
-    fields: buildDraftFields(fields)
+    fields: buildDraftFields(fields, options)
   })
+}
+
+function buildFollowupDraftFields(fields, options = {}) {
+  const displayFields = fields.displayFields || [
+    'contactsId',
+    'followupWay',
+    'principal',
+    'participant',
+    'followupTime',
+    'state',
+    'priority',
+    'area',
+    'detailAddress',
+    'followupContent',
+    'remark'
+  ]
+  const requiredFields = fields.requiredFields || [
+    'contactsId',
+    'followupWay',
+    'principal',
+    'followupTime',
+    'state',
+    'followupContent'
+  ]
+  const fieldConfigs = [
+    { key: 'contactsId', label: '联系人', placeholder: '请选择联系人', options: normalizeDraftOptions(options.contact) },
+    { key: 'followupWay', label: '跟进方式', placeholder: '请选择跟进方式', options: normalizeDraftOptions(options.followupWay) },
+    { key: 'principal', label: '负责人', placeholder: '请选择负责人', options: normalizeDraftOptions(options.principal) },
+    { key: 'participant', label: '参与人', placeholder: '请选择参与人', required: false, options: normalizeDraftOptions(options.participant) },
+    { key: 'followupTime', label: '跟进时间', placeholder: '请选择跟进时间', type: 'datetime' },
+    { key: 'state', label: '状态', placeholder: '请选择状态', options: normalizeDraftOptions(options.state) },
+    { key: 'priority', label: '优先级', placeholder: '请选择优先级', options: normalizeDraftOptions(options.priority) },
+    { key: 'area', label: '位置', placeholder: '请选择位置', options: normalizeDraftOptions(options.area) },
+    { key: 'detailAddress', label: '详细地址', placeholder: '请输入详细地址' },
+    { key: 'followupContent', label: '跟进内容', placeholder: '请输入本次沟通内容' },
+    { key: 'remark', label: '备注', placeholder: '请输入备注' },
+    { key: 'name', label: '主题', placeholder: '请输入跟进主题', required: false, visible: false, keepInDraft: true },
+    { key: 'relatedType', label: '关联类型', placeholder: '系统字段', required: false, visible: false, keepInDraft: true, options: normalizeDraftOptions(options.relatedType) },
+    { key: 'relationName', label: '关联类型对象', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'businessType', label: '业务类型', placeholder: '系统字段', required: false, visible: false, keepInDraft: true, options: normalizeDraftOptions(options.businessType) },
+    { key: 'customerName', label: '客户名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'customerId', label: '客户ID', placeholder: '系统解析客户后自动带出', required: true, visible: false, keepInDraft: true },
+    { key: 'contactsName', label: '联系人名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'contactName', label: '联系人', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'phone', label: '联系电话', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'nextFollowupTime', label: '下次跟进', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'followupWayName', label: '跟进方式名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'relatedTypeName', label: '关联类型名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'businessTypeName', label: '业务类型名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'principalName', label: '跟进负责人名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'participantName', label: '参与人名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'priorityName', label: '优先级名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'stateName', label: '状态名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'areaName', label: '位置名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'allAddress', label: '位置名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true }
+  ]
+  return fieldConfigs
+    .map((field) => ({
+      ...field,
+      required: field.required === true || requiredFields.indexOf(field.key) > -1,
+      visible: field.visible === false ? false : displayFields.indexOf(field.key) > -1
+    }))
+    .filter((field) => field.keepInDraft || field.visible !== false)
+    .map((field) => {
+      const nextField = {
+        ...field,
+        value: resolveDraftFieldValue(field, fields),
+        displayValue: resolveDraftFieldDisplayValue(field, fields)
+      }
+      return coerceDraftSelectField(field, nextField)
+    })
+}
+
+function buildContactDraftFields(fields, options) {
+  const fieldConfigs = [
+    { key: 'customerId', label: '客户', placeholder: '请选择客户', required: true, options: normalizeDraftOptions(options.customer) },
+    { key: 'customerName', label: '客户名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'type', label: '联系人类型', placeholder: '请选择联系人类型', required: true, options: normalizeDraftOptions(options.contactType) },
+    { key: 'name', label: '姓名', placeholder: '请输入联系人姓名', required: true },
+    { key: 'phone', label: '手机', placeholder: '请输入手机号', required: true },
+    { key: 'role', label: '企业组织角色', placeholder: '请选择企业组织角色', required: true, options: normalizeDraftOptions(options.role) },
+    { key: 'userId', label: '所有人', placeholder: '请选择所有人', required: true, options: normalizeDraftOptions(options.owner) },
+    { key: 'userName', label: '所有人名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'deptId', label: '联系人所属部门', placeholder: '请选择所属部门', required: true, options: normalizeDraftOptions(options.deptId) },
+    { key: 'orgId', label: '联系人所属组织', placeholder: '请选择所属组织', required: true, options: normalizeDraftOptions(options.orgId) },
+    { key: 'tel', label: '电话', placeholder: '请输入电话', required: false },
+    { key: 'email', label: '电子邮箱', placeholder: '请输入邮箱', required: false },
+    { key: 'department', label: '部门', placeholder: '请输入部门', required: false },
+    { key: 'job', label: '职务', placeholder: '请输入职务', required: false },
+    { key: 'title', label: '称谓', placeholder: '请选择称谓', required: false, options: normalizeDraftOptions(options.title) },
+    { key: 'postalCode', label: '邮政编码', placeholder: '请输入邮政编码', required: false },
+    { key: 'area', label: '地区', placeholder: '请选择地区', required: false, options: normalizeDraftOptions(options.area) },
+    { key: 'address', label: '详细地址', placeholder: '请输入详细地址', required: false },
+    { key: 'remark', label: '备注', placeholder: '请输入备注', required: false }
+  ]
+  return fieldConfigs
+    .filter((field) => (
+      field.keepInDraft ||
+      field.required ||
+      hasDraftValue(fields[field.key]) ||
+      (field.options && field.options.length)
+    ))
+    .map((field) => {
+      const nextField = {
+        ...field,
+        value: resolveDraftFieldValue(field, fields),
+        displayValue: resolveDraftFieldDisplayValue(field, fields)
+      }
+      return coerceDraftSelectField(field, nextField)
+    })
+}
+
+function buildLeadTransitionDraftFields(fields, options) {
+  const conversionTarget = fields.conversionTarget || 'customer_contact'
+  const requiresChance = isBusinessChanceConversionTarget(conversionTarget)
+  const fieldConfigs = [
+    { key: 'leadId', label: '线索ID', placeholder: '系统定位线索后自动带出', required: true, visible: false, keepInDraft: true },
+    { key: 'leadName', label: '线索名称', placeholder: '系统字段', required: false, visible: false, keepInDraft: true },
+    { key: 'company', label: '公司', placeholder: '请输入公司名称', required: true },
+    { key: 'contactName', label: '联系人', placeholder: '请输入联系人姓名', required: true },
+    { key: 'mobilePhone', label: '联系电话', placeholder: '请输入手机号或电话', required: true },
+    { key: 'contactsType', label: '联系人类型', placeholder: '例如：决策人、采购负责人', required: true },
+    {
+      key: 'conversionTarget',
+      label: '转化目标',
+      placeholder: '请选择要转成什么',
+      required: true,
+      options: normalizeDraftOptions(options.conversionTarget)
+    },
+    {
+      key: 'businessChanceName',
+      label: '业务机会名称',
+      placeholder: '转为业务机会时必填',
+      required: requiresChance,
+      visible: requiresChance,
+      keepInDraft: true,
+      clearWhenHidden: true
+    },
+    {
+      key: 'estimatedAccountBillDate',
+      label: '预计结单日期',
+      placeholder: '例如：2026-06-30',
+      required: requiresChance,
+      visible: requiresChance,
+      keepInDraft: true,
+      clearWhenHidden: true
+    },
+    {
+      key: 'saleMoney',
+      label: '预计金额',
+      placeholder: '请输入预计金额',
+      required: false,
+      visible: requiresChance,
+      keepInDraft: true,
+      clearWhenHidden: true
+    },
+    { key: 'sourceName', label: '线索来源', placeholder: '原线索来源', required: false },
+    { key: 'levelName', label: '线索等级', placeholder: '原线索等级', required: false },
+    { key: 'stateName', label: '线索状态', placeholder: '只有跟进中可转化', required: false },
+    { key: 'ownerName', label: '负责人', placeholder: '原线索负责人', required: false },
+    { key: 'remark', label: '备注', placeholder: '请输入转化备注', required: false }
+  ]
+  return fieldConfigs
+    .filter((field) => (
+      field.keepInDraft ||
+      field.required ||
+      hasDraftValue(fields[field.key]) ||
+      (field.options && field.options.length)
+    ))
+    .map((field) => {
+      const nextField = {
+        ...field,
+        value: field.key === 'conversionTarget' ? conversionTarget : resolveDraftFieldValue(field, fields),
+        displayValue: field.key === 'conversionTarget'
+          ? findOptionLabel(field.options, conversionTarget)
+          : resolveDraftFieldDisplayValue(field, fields)
+      }
+      return coerceDraftSelectField(field, nextField)
+    })
 }
 
 function buildLeadDraftFields(fields, options) {
@@ -575,11 +989,14 @@ function buildLeadDraftFields(fields, options) {
       hasDraftValue(fields[field.key]) ||
       (field.options && field.options.length)
     ))
-    .map((field) => ({
-      ...field,
-      value: resolveDraftFieldValue(field, fields),
-      displayValue: resolveDraftFieldDisplayValue(field, fields)
-    }))
+    .map((field) => {
+      const nextField = {
+        ...field,
+        value: resolveDraftFieldValue(field, fields),
+        displayValue: resolveDraftFieldDisplayValue(field, fields)
+      }
+      return coerceDraftSelectField(field, nextField)
+    })
 }
 
 function hasDraftValue(value) {
@@ -594,6 +1011,9 @@ function resolveDraftFieldValue(field, fields) {
 
 function resolveDraftFieldDisplayValue(field, fields) {
   if (field.clearWhenHidden && field.visible === false) return ''
+  if (field.key === 'contactsId') {
+    return fields.contactsName || fields.contactName || findOptionLabel(field.options, fields[field.key])
+  }
   return fields[`${field.key}Name`] || findOptionLabel(field.options, fields[field.key])
 }
 
@@ -602,27 +1022,117 @@ function findOptionLabel(options, value) {
   return matched ? matched.label : ''
 }
 
-function buildDraftFields(fields) {
+function getDatePart(value) {
+  const matched = String(value || '').match(/^(\d{4}-\d{2}-\d{2})/)
+  return matched ? matched[1] : ''
+}
+
+function getTimePart(value) {
+  const matched = String(value || '').match(/\s(\d{2}:\d{2})(?::\d{2})?$/)
+  return matched ? matched[1] : ''
+}
+
+function getTodayDateText() {
+  const now = new Date()
+  const year = now.getFullYear()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+function normalizeDraftOptions(options) {
+  return (options || []).map((option) => ({
+    id: option.id || option.value,
+    label: option.label || option.name || option.value || option.id
+  })).filter((option) => option.id && option.label)
+}
+
+function isSelectField(field) {
+  return Array.isArray(field.options)
+}
+
+function hasSelectableOptions(field) {
+  return isSelectField(field) && field.options.length > 0
+}
+
+function getSelectOptions(field) {
+  if (hasSelectableOptions(field)) return field.options
+  return [{ id: '__empty__', label: '暂无可选项，请稍后重试或刷新元数据' }]
+}
+
+function coerceDraftSelectField(field, nextField) {
+  if (!isSelectField(field)) return nextField
+  if (field.visible === false && field.keepInDraft) return nextField
+  const optionIds = new Set((field.options || []).map((item) => item.id))
+  if (!optionIds.size && nextField.value) {
+    return nextField
+  }
+  if (!optionIds.size || !optionIds.has(nextField.value)) {
+    return {
+      ...nextField,
+      value: '',
+      displayValue: ''
+    }
+  }
+  return nextField
+}
+
+function isBusinessChanceConversionTarget(value) {
+  return [
+    'business_chance',
+    'customer_business_chance',
+    'customer_contact_business_chance'
+  ].indexOf(value) > -1
+}
+
+function getConversionTargetLabel(value) {
+  const labelMap = {
+    customer: '客户',
+    contact: '联系人',
+    customer_contact: '客户 + 联系人',
+    business_chance: '业务机会',
+    customer_business_chance: '客户 + 业务机会',
+    customer_contact_business_chance: '客户 + 联系人 + 业务机会'
+  }
+  return labelMap[value] || value || ''
+}
+
+function buildDraftFields(fields, options = {}) {
   const fieldConfigs = [
     { key: 'customerName', label: '客户名称', placeholder: '请输入客户名称', required: true },
-    { key: 'customerTypeName', label: '客户类型', placeholder: '可选：客户默认类型 / 企业', required: true },
-    { key: 'categoryName', label: '客户分类', placeholder: '可选：企业客户 / 政府 / 个人客户', required: true },
+    { key: 'customerTypeId', label: '客户类型', placeholder: '请选择客户类型', required: true, options: normalizeDraftOptions(options.customerType) },
+    { key: 'customerArea', label: '客户区域', placeholder: '请选择客户区域', required: true, options: normalizeDraftOptions(options.customerArea) },
+    { key: 'categoryId', label: '客户分类', placeholder: '请选择客户分类', required: true, options: normalizeDraftOptions(options.category) },
+    { key: 'industry', label: '行业', placeholder: '请选择行业', required: true, options: normalizeDraftOptions(options.industry) },
+    { key: 'property', label: '客户性质', placeholder: '请选择客户性质', required: true, options: normalizeDraftOptions(options.property) },
+    { key: 'groupCustomerId', label: '所属公海/客户组', placeholder: '请选择所属公海或客户组', required: true, options: normalizeDraftOptions(options.groupCustomerId) },
+    { key: 'deptId', label: '客户所属部门', placeholder: '请选择客户所属部门', required: true, options: normalizeDraftOptions(options.deptId) },
+    { key: 'customerOrg', label: '客户所属组织', placeholder: '请选择客户所属组织', required: true, options: normalizeDraftOptions(options.customerOrg) },
+    { key: 'positioning', label: '客户定位', placeholder: '请选择客户定位', required: true, options: normalizeDraftOptions(options.positioning) },
+    { key: 'customerRating', label: '客户评级', placeholder: '请选择客户评级', required: true, options: normalizeDraftOptions(options.customerRating) },
     { key: 'phone', label: '手机', placeholder: '请输入手机号', required: false },
     { key: 'tel', label: '电话', placeholder: '请输入固定电话', required: false },
     { key: 'email', label: '邮箱', placeholder: '请输入邮箱', required: false },
     { key: 'uniformCreditCode', label: '统一社会信用代码', placeholder: '请输入统一社会信用代码', required: false },
-    { key: 'customerLevel', label: '客户等级', placeholder: '例如：A', required: false },
-    { key: 'property', label: '客户属性', placeholder: '例如：重点客户', required: false },
     { key: 'remark', label: '备注', placeholder: '请输入备注', required: false },
     { key: 'intentionProduct', label: '意向产品', placeholder: '请输入意向产品', required: false },
     { key: 'briefIntroduction', label: '客户简介', placeholder: '请输入客户简介', required: false }
   ]
   return fieldConfigs
-    .filter((field) => field.required || fields[field.key])
-    .map((field) => ({
-      ...field,
-      value: fields[field.key] || ''
-    }))
+    .filter((field) => (
+      field.keepInDraft ||
+      field.required ||
+      hasDraftValue(fields[field.key]) ||
+      (field.options && field.options.length)
+    ))
+    .map((field) => {
+      const nextField = {
+        ...field,
+        value: resolveDraftFieldValue(field, fields),
+        displayValue: resolveDraftFieldDisplayValue(field, fields)
+      }
+      return coerceDraftSelectField(field, nextField)
+    })
 }
 
 function updateVoiceMessageStatus(messageId, status, transcriptText) {
@@ -794,17 +1304,19 @@ async function confirmDraft() {
 
   if (pendingAction.value === 'create_customer') {
     try {
+      const submittedFields = collectDraftFieldValues()
       const result = await confirmCustomerCreate({
-        fields: collectDraftFieldValues(),
+        fields: submittedFields,
         operatorId: uni.getStorageSync('currentUserId') || 'dev-sales-user'
       })
-      draftVisible.value = false
-      pendingConfirmPayload.value = null
+      await clearBackendWorkflow('miniapp_customer_confirmed')
+      resetDraftState()
       appendMessage({
         role: 'assistant',
         intent: '新增客户信息',
         intentNote: '已写入 CRM',
-        content: `新增客户成功：${result.customerName || collectDraftFieldValues().customerName}，客户ID：${result.customerId}`
+        content: `新增客户成功：${result.customerName || submittedFields.customerName}，客户ID：${result.customerId}`,
+        submittedDraft: buildCancelledDraftCard(submittedFields, 'create_customer_submitted')
       })
     } catch (error) {
       appendMessage({
@@ -820,20 +1332,25 @@ async function confirmDraft() {
   if (pendingAction.value === 'create_lead') {
     try {
       const confirmPayload = pendingConfirmPayload.value || {}
+      const submittedFields = collectDraftFieldValues()
       const result = await confirmLeadCreate({
         workflowId: confirmPayload.workflowId || '',
         idempotencyKey: createIdempotencyKey('create_lead'),
         metadataVersion: confirmPayload.metadataVersion || '',
-        fields: collectDraftFieldValues(),
+        conversationId: conversationId.value,
+        fields: submittedFields,
         operatorId: uni.getStorageSync('currentUserId') || 'dev-sales-user'
       })
-      draftVisible.value = false
-      pendingConfirmPayload.value = null
+      await clearBackendWorkflow('miniapp_workflow_confirmed')
+      resetDraftState()
+      const companyName = result.company || submittedFields.company || '该公司'
+      const leadId = result.leadId || 'Java 已接收'
       appendMessage({
         role: 'assistant',
         intent: '新增线索',
         intentNote: '已提交 CRM',
-        content: `新增线索成功：${result.company || collectDraftFieldValues().company}，线索ID：${result.leadId || 'Java 已接收'}`
+        content: buildLeadSuccessReply(submittedFields, leadId),
+        submittedDraft: buildSubmittedLeadDraft(submittedFields, companyName, leadId)
       })
     } catch (error) {
       appendMessage({
@@ -841,6 +1358,109 @@ async function confirmDraft() {
         intent: '新增线索失败',
         intentNote: 'Java CRM 未写入',
         content: getRequestErrorText(error, '新增线索失败，请检查后端日志。')
+      })
+    }
+    return
+  }
+
+  if (pendingAction.value === 'create_followup') {
+    try {
+      const confirmPayload = pendingConfirmPayload.value || {}
+      const submittedFields = collectDraftFieldValues()
+      const result = await confirmFollowupCreate({
+        workflowId: confirmPayload.workflowId || '',
+        idempotencyKey: createIdempotencyKey('create_followup'),
+        metadataVersion: confirmPayload.metadataVersion || '',
+        conversationId: conversationId.value,
+        fields: submittedFields,
+        operatorId: uni.getStorageSync('currentUserId') || 'dev-sales-user'
+      })
+      await clearBackendWorkflow('miniapp_followup_confirmed')
+      resetDraftState()
+      const customerName = result.customerName || submittedFields.customerName || '该客户'
+      const followupId = result.followupId || 'Java 已接收'
+      appendMessage({
+        role: 'assistant',
+        intent: '新增跟进记录',
+        intentNote: '已提交 CRM',
+        content: buildFollowupSuccessReply(submittedFields, customerName, followupId),
+        submittedDraft: buildSubmittedFollowupDraft(submittedFields, customerName, followupId)
+      })
+    } catch (error) {
+      appendMessage({
+        role: 'assistant',
+        intent: '新增跟进失败',
+        intentNote: 'Java CRM 未写入',
+        content: getRequestErrorText(error, '新增跟进记录失败，请检查后端日志。')
+      })
+    }
+    return
+  }
+
+  if (pendingAction.value === 'create_contact') {
+    try {
+      const confirmPayload = pendingConfirmPayload.value || {}
+      const submittedFields = collectDraftFieldValues()
+      const result = await confirmContactCreate({
+        workflowId: confirmPayload.workflowId || '',
+        idempotencyKey: createIdempotencyKey('create_contact'),
+        metadataVersion: confirmPayload.metadataVersion || '',
+        conversationId: conversationId.value,
+        fields: submittedFields,
+        operatorId: uni.getStorageSync('currentUserId') || 'dev-sales-user'
+      })
+      await clearBackendWorkflow('miniapp_contact_confirmed')
+      resetDraftState()
+      const customerName = result.customerName || submittedFields.customerName || '该客户'
+      const contactName = result.contactName || submittedFields.name || '该联系人'
+      const contactId = result.contactId || 'Java 已接收'
+      appendMessage({
+        role: 'assistant',
+        intent: '新增联系人',
+        intentNote: '已提交 CRM',
+        content: buildContactSuccessReply(submittedFields, customerName, contactName, contactId),
+        submittedDraft: buildSubmittedContactDraft(submittedFields, customerName, contactName, contactId)
+      })
+    } catch (error) {
+      appendMessage({
+        role: 'assistant',
+        intent: '新增联系人失败',
+        intentNote: 'Java CRM 未写入',
+        content: getRequestErrorText(error, '新增联系人失败，请检查后端日志。')
+      })
+    }
+    return
+  }
+
+  if (pendingAction.value === 'transition_lead') {
+    try {
+      const confirmPayload = pendingConfirmPayload.value || {}
+      const submittedFields = collectDraftFieldValues()
+      const result = await confirmLeadTransition({
+        workflowId: confirmPayload.workflowId || '',
+        idempotencyKey: createIdempotencyKey('transition_lead'),
+        metadataVersion: confirmPayload.metadataVersion || '',
+        conversationId: conversationId.value,
+        fields: submittedFields,
+        operatorId: uni.getStorageSync('currentUserId') || 'dev-sales-user'
+      })
+      await clearBackendWorkflow('miniapp_lead_transition_confirmed')
+      resetDraftState()
+      const companyName = result.company || submittedFields.company || '该线索'
+      const transitionId = result.transitionId || 'Java 已接收'
+      appendMessage({
+        role: 'assistant',
+        intent: '线索转化',
+        intentNote: '已提交 CRM',
+        content: buildLeadTransitionSuccessReply(submittedFields, companyName, transitionId),
+        submittedDraft: buildSubmittedLeadTransitionDraft(submittedFields, companyName, transitionId)
+      })
+    } catch (error) {
+      appendMessage({
+        role: 'assistant',
+        intent: '线索转化失败',
+        intentNote: 'Java CRM 未写入',
+        content: getRequestErrorText(error, '线索转化失败，请检查后端日志。')
       })
     }
     return
@@ -868,18 +1488,362 @@ function collectDraftFieldValues() {
       fields[`${field.key}Name`] = field.displayValue
     }
   })
+  const ownerField = draftFields.value.find((field) => field.key === 'userId')
+  if (ownerField && ownerField.displayValue) {
+    fields.userName = ownerField.displayValue
+  }
+  const customerField = draftFields.value.find((field) => field.key === 'customerId')
+  if (customerField && customerField.displayValue) {
+    fields.customerName = customerField.displayValue
+  }
+  if (pendingAction.value === 'create_followup') {
+    const areaField = draftFields.value.find((field) => field.key === 'area')
+    if (areaField && areaField.displayValue) {
+      fields.area = areaField.value
+      fields.areaName = areaField.displayValue
+      fields.allAddress = areaField.displayValue
+    }
+    const contactField = draftFields.value.find((field) => field.key === 'contactsId')
+    if (contactField && contactField.displayValue) {
+      fields.contactsName = contactField.displayValue
+      fields.contactName = contactField.displayValue
+    }
+  }
   return {
     ...(pendingConfirmPayload.value && pendingConfirmPayload.value.fields ? pendingConfirmPayload.value.fields : {}),
     ...fields
   }
 }
 
-function cancelDraft() {
-  openedSelectKey.value = ''
-  draftVisible.value = false
+function buildFollowupSuccessReply(fields, customerName, followupId) {
+  const contactName = fields.contactName ? `，联系人是${fields.contactName}` : ''
+  const nextPlan = fields.nextFollowupTime ? `，下次跟进时间为${fields.nextFollowupTime}` : ''
+  return `好的，已经为${customerName}新增了一条跟进记录${contactName}。本次内容是：${fields.followupContent || '已记录本次沟通'}${nextPlan}。我已经提交到 CRM，跟进记录 ID：${followupId}。下面这张卡片会保留本次提交内容，之后可以点开复核。`
+}
+
+function buildContactSuccessReply(fields, customerName, contactName, contactId) {
+  const roleText = fields.roleName ? `，企业组织角色是${fields.roleName}` : ''
+  const phoneText = fields.phone ? `，手机号 ${fields.phone}` : ''
+  return `好的，已经为${customerName}新增联系人${contactName}${phoneText}${roleText}。我已经提交到 CRM，联系人 ID：${contactId}。下面这张卡片会保留本次提交内容，之后可以点开复核。`
+}
+
+function buildSubmittedContactDraft(fields, customerName, contactName, contactId) {
+  return {
+    title: '已提交联系人',
+    subtitle: `${customerName} · ${contactId}`,
+    expanded: false,
+    summary: compactSubmittedItems([
+      { label: '客户', value: customerName },
+      { label: '联系人', value: contactName },
+      { label: '手机', value: fields.phone },
+      { label: '角色', value: fields.roleName }
+    ]),
+    details: buildSubmittedContactDetails(fields)
+  }
+}
+
+function buildSubmittedContactDetails(fields) {
+  const labelMap = {
+    customerName: '客户',
+    typeName: '联系人类型',
+    name: '姓名',
+    phone: '手机',
+    roleName: '企业组织角色',
+    userName: '所有人',
+    deptName: '联系人所属部门',
+    orgName: '联系人所属组织',
+    tel: '电话',
+    email: '电子邮箱',
+    department: '部门',
+    job: '职务',
+    titleName: '称谓',
+    postalCode: '邮政编码',
+    areaName: '地区',
+    address: '详细地址',
+    remark: '备注'
+  }
+  const orderedKeys = [
+    'customerName',
+    'typeName',
+    'name',
+    'phone',
+    'roleName',
+    'userName',
+    'deptName',
+    'orgName',
+    'tel',
+    'email',
+    'department',
+    'job',
+    'titleName',
+    'postalCode',
+    'areaName',
+    'address',
+    'remark'
+  ]
+  return compactSubmittedItems(orderedKeys.map((key) => ({
+    label: labelMap[key],
+    value: fields[key]
+  })))
+}
+
+function buildSubmittedFollowupDraft(fields, customerName, followupId) {
+  const details = buildSubmittedFollowupDetails(fields)
+  return {
+    title: '已提交跟进',
+    subtitle: `${customerName} · ${followupId}`,
+    expanded: false,
+    summary: compactSubmittedItems([
+      { label: '客户', value: customerName },
+      { label: '联系人', value: fields.contactName || fields.contactsName },
+      { label: '跟进时间', value: fields.followupTime },
+      { label: '下次跟进', value: fields.nextFollowupTime }
+    ]),
+    details
+  }
+}
+
+function buildSubmittedFollowupDetails(fields) {
+  const labelMap = {
+    name: '主题',
+    followupWayName: '跟进方式',
+    principalName: '负责人',
+    participant: '参与人',
+    participantName: '参与人',
+    priorityName: '优先级',
+    allAddress: '位置',
+    detailAddress: '详细地址',
+    stateName: '状态',
+    remark: '备注',
+    customerName: '客户名称',
+    contactName: '联系人',
+    contactsName: '联系人',
+    phone: '联系电话',
+    followupContent: '跟进内容',
+    followupTime: '跟进时间',
+    nextFollowupTime: '下次跟进',
+    relationTypeName: '关联类型',
+    businessTypeName: '业务类型',
+    followupWay: '跟进方式',
+    location: '地点'
+  }
+  const orderedKeys = [
+    'followupWayName',
+    'principalName',
+    'participantName',
+    'participant',
+    'followupTime',
+    'stateName',
+    'priorityName',
+    'allAddress',
+    'detailAddress',
+    'contactName',
+    'contactsName',
+    'phone',
+    'followupContent',
+    'nextFollowupTime',
+    'remark'
+  ]
+  return compactSubmittedItems(orderedKeys.map((key) => ({
+    label: labelMap[key],
+    value: fields[key]
+  })))
+}
+
+function buildLeadTransitionSuccessReply(fields, companyName, transitionId) {
+  const targetName = fields.conversionTargetName || getConversionTargetLabel(fields.conversionTarget) || '客户'
+  const contactText = fields.contactName ? `，联系人是${fields.contactName}` : ''
+  const chanceText = fields.businessChanceName ? `，业务机会为${fields.businessChanceName}` : ''
+  return `好的，已经把${companyName}这条线索按“${targetName}”提交转化${contactText}${chanceText}。CRM 已接收本次操作，结果 ID：${transitionId}。下面的卡片会保留本次转化内容，之后可以点开复核。`
+}
+
+function buildSubmittedLeadTransitionDraft(fields, companyName, transitionId) {
+  const details = buildSubmittedLeadTransitionDetails(fields)
+  return {
+    title: '已提交线索转化',
+    subtitle: `${companyName} · ${transitionId}`,
+    expanded: false,
+    summary: compactSubmittedItems([
+      { label: '公司', value: companyName },
+      { label: '转化为', value: fields.conversionTargetName || getConversionTargetLabel(fields.conversionTarget) },
+      { label: '联系人', value: fields.contactName },
+      { label: '业务机会', value: fields.businessChanceName }
+    ]),
+    details
+  }
+}
+
+function buildSubmittedLeadTransitionDetails(fields) {
+  const labelMap = {
+    leadId: '线索ID',
+    company: '公司',
+    contactName: '联系人',
+    mobilePhone: '联系电话',
+    conversionTargetName: '转化目标',
+    conversionTarget: '转化目标',
+    businessChanceName: '业务机会名称',
+    estimatedAccountBillDate: '预计结单日期',
+    saleMoney: '预计金额',
+    sourceName: '线索来源',
+    levelName: '线索等级',
+    stateName: '线索状态',
+    ownerName: '负责人',
+    remark: '备注'
+  }
+  const orderedKeys = [
+    'leadId',
+    'company',
+    'contactName',
+    'mobilePhone',
+    'conversionTargetName',
+    'conversionTarget',
+    'businessChanceName',
+    'estimatedAccountBillDate',
+    'saleMoney',
+    'sourceName',
+    'levelName',
+    'stateName',
+    'ownerName',
+    'remark'
+  ]
+  return compactSubmittedItems(orderedKeys.map((key) => ({
+    label: labelMap[key],
+    value: key === 'conversionTarget' ? getConversionTargetLabel(fields[key]) : fields[key]
+  })))
+}
+
+function buildLeadSuccessReply(fields, leadId) {
+  const companyName = fields.company || '这个客户'
+  const contactName = fields.name ? `，联系人是${fields.name}` : ''
+  const sourceName = fields.sourceName ? `，来源为${fields.sourceName}` : ''
+  const intentText = inferLeadIntentText(fields)
+  return `好的，现在已经成功保存了一条关于${companyName}${intentText}的线索${contactName}${sourceName}。我已经提交到 CRM，线索 ID：${leadId}。下面这张卡片会保留本次提交内容，你之后可以点开复核。`
+}
+
+function inferLeadIntentText(fields) {
+  const text = `${fields.remark || ''}${fields.finalProductLevel || ''}`
+  if (text.indexOf('CRM') > -1 || text.indexOf('crm') > -1) return '的 CRM 采购意向'
+  if (text.indexOf('ERP') > -1 || text.indexOf('erp') > -1) return '的 ERP 采购意向'
+  if (text.indexOf('采购') > -1 || text.indexOf('购买') > -1 || text.indexOf('意向') > -1) return '的采购意向'
+  return ''
+}
+
+function buildSubmittedLeadDraft(fields, companyName, leadId) {
+  const details = buildSubmittedDetails(fields)
+  return {
+    title: '已提交线索',
+    subtitle: `${companyName} · ${leadId}`,
+    expanded: false,
+    summary: compactSubmittedItems([
+      { label: '公司', value: companyName },
+      { label: '联系人', value: fields.name },
+      { label: '来源', value: fields.sourceName },
+      { label: '线索等级', value: fields.levelName }
+    ]),
+    details
+  }
+}
+
+function buildSubmittedDetails(fields) {
+  const labelMap = {
+    company: '公司',
+    name: '联系人',
+    mobilePhone: '手机',
+    phone: '电话',
+    sourceName: '线索来源',
+    marketActivityTypeName: '活动类型',
+    marketActivityName: '活动名称',
+    onlineChannelName: '网络渠道',
+    levelName: '线索等级',
+    busiTypeName: '业务类别',
+    busiLineName: '业务线',
+    typeName: '线索类型',
+    theirPoolName: '所属公海',
+    leadsTheirGroupName: '线索所属部门',
+    leadsOrgName: '线索所属组织',
+    businessName: '行业',
+    classificationName: '分级',
+    job: '职务',
+    department: '部门',
+    email: '邮箱',
+    area: '地区',
+    detailedAddress: '详细地址',
+    remark: '备注'
+  }
+  const orderedKeys = [
+    'company',
+    'name',
+    'mobilePhone',
+    'phone',
+    'sourceName',
+    'marketActivityTypeName',
+    'marketActivityName',
+    'onlineChannelName',
+    'levelName',
+    'busiTypeName',
+    'busiLineName',
+    'typeName',
+    'theirPoolName',
+    'leadsTheirGroupName',
+    'leadsOrgName',
+    'businessName',
+    'classificationName',
+    'job',
+    'department',
+    'email',
+    'area',
+    'detailedAddress',
+    'remark'
+  ]
+  return compactSubmittedItems(orderedKeys.map((key) => ({
+    label: labelMap[key],
+    value: fields[key]
+  })))
+}
+
+function compactSubmittedItems(items) {
+  return items.filter((item) => item.label && hasDraftValue(item.value)).map((item) => ({
+    label: item.label,
+    value: String(item.value)
+  }))
+}
+
+function buildCancelledDraftCard(fields, action) {
+  const companyName = fields.company || fields.customerName || '未填写公司'
+  const details = action === 'transition_lead'
+    ? buildSubmittedLeadTransitionDetails(fields)
+    : buildSubmittedDetails(fields)
+  const isSubmittedCustomer = action === 'create_customer_submitted'
+  const isTransitionLead = action === 'transition_lead'
+  return {
+    title: isSubmittedCustomer ? '已提交客户' : (isTransitionLead ? '已取消线索转化草稿' : (action === 'create_lead' ? '已取消线索草稿' : '已取消操作草稿')),
+    subtitle: `${companyName} · ${isSubmittedCustomer ? '已写入 CRM' : '未写入 CRM'}`,
+    expanded: false,
+    summary: compactSubmittedItems([
+      { label: '公司', value: companyName },
+      { label: '联系人', value: fields.name || fields.contactName },
+      { label: '转化为', value: fields.conversionTargetName || getConversionTargetLabel(fields.conversionTarget) },
+      { label: '来源', value: fields.sourceName },
+      { label: '等级', value: fields.levelName }
+    ]),
+    details
+  }
+}
+
+async function cancelDraft() {
+  const fields = collectDraftFieldValues()
+  const action = pendingAction.value
+  const submittedDraft = buildCancelledDraftCard(fields, action)
+  const cleared = await clearBackendWorkflow('miniapp_user_cancel')
+  resetDraftState()
   appendMessage({
     role: 'assistant',
-    content: '已取消本次草稿，不会写入或修改 CRM。'
+    intent: '取消草稿',
+    intentNote: cleared ? '已清理会话' : '本地已取消',
+    content: cleared
+      ? '已取消本次草稿，不会写入或修改 CRM。下面的卡片会保留本次作废内容，方便你回看。'
+      : '已在本地取消本次草稿，但后端会话清理失败。请稍后重试或重新打开页面。',
+    submittedDraft
   })
 }
 
@@ -934,6 +1898,21 @@ function openMine() { uni.navigateTo({ url: '/pages/mine/index' }) }
 .intent-line { display: flex; align-items: center; gap: 12rpx; margin-top: 16rpx; flex-wrap: wrap; }
 .intent-chip { background: #eff6ff; color: #2563eb; border-radius: 999rpx; padding: 8rpx 14rpx; font-size: 20rpx; font-weight: 900; }
 .intent-note { color: #64748b; font-size: 20rpx; font-weight: 800; }
+.submitted-card { margin-top: 18rpx; border: 1rpx solid #dbeafe; border-radius: 24rpx; background: #f8fbff; overflow: hidden; }
+.submitted-head { width: 100%; min-height: 78rpx; background: #f8fbff; display: flex; align-items: center; justify-content: space-between; padding: 16rpx 18rpx; box-sizing: border-box; text-align: left; }
+.submitted-head::after { border: 0; }
+.submitted-title { display: block; color: #0f172a; font-size: 24rpx; font-weight: 900; }
+.submitted-sub { display: block; max-width: 420rpx; color: #64748b; font-size: 20rpx; margin-top: 6rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.submitted-toggle { color: #2563eb; font-size: 22rpx; font-weight: 900; }
+.submitted-summary { display: flex; flex-wrap: wrap; gap: 10rpx; padding: 0 18rpx 16rpx; }
+.submitted-summary-item { max-width: 100%; background: #eff6ff; border-radius: 999rpx; padding: 8rpx 14rpx; box-sizing: border-box; display: flex; align-items: center; gap: 8rpx; }
+.submitted-summary-label { color: #64748b; font-size: 19rpx; font-weight: 800; }
+.submitted-summary-value { color: #1d4ed8; font-size: 20rpx; font-weight: 900; max-width: 260rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.submitted-detail { border-top: 1rpx solid #dbeafe; padding: 8rpx 18rpx 18rpx; }
+.submitted-detail-row { display: flex; justify-content: space-between; gap: 20rpx; padding: 13rpx 0; border-bottom: 1rpx solid #eaf1f8; }
+.submitted-detail-row:last-child { border-bottom: 0; }
+.submitted-detail-label { width: 180rpx; flex-shrink: 0; color: #64748b; font-size: 21rpx; font-weight: 800; }
+.submitted-detail-value { flex: 1; color: #0f172a; font-size: 22rpx; line-height: 1.45; text-align: right; word-break: break-all; }
 .image-row { display: flex; gap: 12rpx; flex-wrap: wrap; margin-top: 16rpx; }
 .attach-image { width: 150rpx; height: 150rpx; border-radius: 22rpx; background: #e2e8f0; }
 .draft-card { background: #ffffff; border: 1rpx solid #dbe6f0; border-radius: 34rpx; padding: 26rpx; box-sizing: border-box; margin: 12rpx 0 24rpx; box-shadow: 0 14rpx 34rpx rgba(15, 23, 42, 0.06); }
@@ -948,6 +1927,8 @@ function openMine() { uni.navigateTo({ url: '/pages/mine/index' }) }
 .required-star { color: #ef4444; font-size: 25rpx; font-weight: 900; line-height: 1; }
 .field-label { display: block; color: #64748b; font-size: 23rpx; }
 .field-input { height: 72rpx; background: #f8fafc; border: 1rpx solid #dbe6f0; border-radius: 22rpx; padding: 0 20rpx; box-sizing: border-box; color: #0f172a; font-size: 25rpx; }
+.datetime-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx; }
+.datetime-trigger { min-height: 72rpx; background: #f8fafc; border: 1rpx solid #dbe6f0; border-radius: 22rpx; padding: 0 20rpx; box-sizing: border-box; color: #0f172a; font-size: 25rpx; display: flex; align-items: center; }
 .select-trigger { min-height: 72rpx; width: 100%; background: #f8fafc; border: 1rpx solid #dbe6f0; border-radius: 22rpx; padding: 0 20rpx; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; text-align: left; }
 .select-trigger::after { border: 0; }
 .select-value { flex: 1; color: #0f172a; font-size: 25rpx; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,9 +1,8 @@
+import asyncio
+
 import pytest
 
-from app.repositories.crm_customer_mutation_repository import (
-    CustomerCreateCommand,
-    CustomerCreateResult,
-)
+from app.repositories.crm_metadata_repository import CrmOption
 from app.schemas.crm_customer_write import CrmCustomerCreateConfirmRequest
 from app.services.crm_customer_write_service import (
     CrmCustomerWriteDefaults,
@@ -12,39 +11,44 @@ from app.services.crm_customer_write_service import (
 
 
 class FixedSnowflakeGenerator:
-    """固定返回主键，方便测试服务层是否正确组装写库命令。"""
-
     def next_id(self) -> str:
-        return "2029000000000000002"
+        return "unused-local-id"
 
 
 class FakeCustomerMutationRepository:
-    """记录服务层传入的写库命令，不连接真实数据库。"""
+    pass
 
+
+class FakeJavaCrmCustomerClient:
     def __init__(self) -> None:
-        self.last_command: CustomerCreateCommand | None = None
+        self.last_payload: dict | None = None
 
-    def create_customer(self, command: CustomerCreateCommand) -> CustomerCreateResult:
-        self.last_command = command
-        return CustomerCreateResult(
-            customer_id=command.customer_id,
-            sys_customer_id=command.customer_id,
-            crm_customer_id=command.customer_id,
-            customer_name=command.customer_name,
-            created=True,
-        )
+    async def create_customer(self, payload: dict) -> dict:
+        self.last_payload = payload
+        return {"meta": {"success": True}, "id": "java-customer-1", "data": payload["name"]}
 
 
 class FakeMetadataRepository:
-    """固定返回客户编码，避免单元测试连接真实 CRM 元数据表。"""
-
     def next_customer_unique_code(self) -> str:
         return "20260509-000725"
 
+    def get_customer_type(self, type_id: str) -> CrmOption | None:
+        if type_id == "type-1":
+            return CrmOption(id="type-1", name="企业客户类型")
+        return None
 
-def make_service(repository: FakeCustomerMutationRepository) -> CrmCustomerWriteService:
+    def get_customer_category(self, category_id: str) -> CrmOption | None:
+        if category_id == "category-1":
+            return CrmOption(id="category-1", name="企业客户")
+        return None
+
+    def customer_group_exists(self, group_id: str) -> bool:
+        return group_id == "group-1"
+
+
+def make_service(java_client: FakeJavaCrmCustomerClient) -> CrmCustomerWriteService:
     return CrmCustomerWriteService(
-        repository=repository,
+        repository=FakeCustomerMutationRepository(),
         metadata_repository=FakeMetadataRepository(),
         id_generator=FixedSnowflakeGenerator(),
         defaults=CrmCustomerWriteDefaults(
@@ -56,55 +60,89 @@ def make_service(repository: FakeCustomerMutationRepository) -> CrmCustomerWrite
             state="state-default",
             audit_state=1,
         ),
+        java_crm_client=java_client,
     )
 
 
-def test_confirm_customer_create_fills_defaults_and_returns_created_result() -> None:
-    repository = FakeCustomerMutationRepository()
-    service = make_service(repository)
+def test_confirm_customer_create_calls_java_crm_with_frontend_required_fields() -> None:
+    java_client = FakeJavaCrmCustomerClient()
+    service = make_service(java_client)
     request = CrmCustomerCreateConfirmRequest.model_validate(
         {
             "fields": {
                 "customerName": "测试智能科技有限公司",
                 "customerTypeId": "type-1",
                 "categoryId": "category-1",
-                "phone": "13800138000",
-                "customerLevel": "A",
-                "property": "重点客户",
+                "customerArea": "area-east",
+                "industry": "software",
+                "property": "private",
+                "groupCustomerId": "group-1",
+                "deptId": "dept-1",
+                "customerOrg": "org-1",
+                "positioning": "重点",
+                "customerRating": "A",
             },
             "operatorId": "dev-sales-user",
         }
     )
 
-    result = service.confirm_customer_create(request)
+    result = asyncio.run(service.confirm_customer_create(request))
 
-    assert result.customer_id == "2029000000000000002"
-    assert result.crm_customer_id == "2029000000000000002"
-    assert repository.last_command is not None
-    assert repository.last_command.customer_name == "测试智能科技有限公司"
-    assert repository.last_command.unique_code == "20260509-000725"
-    assert repository.last_command.customer_type_id == "type-1"
-    assert repository.last_command.category_id == "category-1"
-    assert repository.last_command.owner_id == "owner-default"
-    assert repository.last_command.create_by == "dev-sales-user"
-    assert repository.last_command.customer_level == "A"
-
-
-def test_confirm_customer_create_requires_customer_name() -> None:
-    repository = FakeCustomerMutationRepository()
-    service = make_service(repository)
-    request = CrmCustomerCreateConfirmRequest.model_validate({"fields": {"phone": "13800138000"}})
-
-    with pytest.raises(ValueError, match="客户名称"):
-        service.confirm_customer_create(request)
+    assert result.customer_id == "java-customer-1"
+    assert java_client.last_payload is not None
+    assert java_client.last_payload["name"] == "测试智能科技有限公司"
+    assert java_client.last_payload["type"] == "type-1"
+    assert java_client.last_payload["categoryId"] == "category-1"
+    assert java_client.last_payload["groupCustomerId"] == "group-1"
+    assert java_client.last_payload["customerArea"] == "area-east"
+    assert java_client.last_payload["industry"] == "software"
+    assert java_client.last_payload["positioning"] == "重点"
+    assert java_client.last_payload["customerRating"] == "A"
 
 
-def test_confirm_customer_create_requires_customer_type_and_category() -> None:
-    repository = FakeCustomerMutationRepository()
-    service = make_service(repository)
+def test_confirm_customer_create_rejects_invalid_customer_group() -> None:
+    service = make_service(FakeJavaCrmCustomerClient())
     request = CrmCustomerCreateConfirmRequest.model_validate(
-        {"fields": {"customerName": "测试智能科技有限公司"}}
+        {
+            "fields": {
+                "customerName": "上海XX科技",
+                "customerTypeId": "type-1",
+                "categoryId": "category-1",
+                "customerArea": "华东",
+                "industry": "软件",
+                "property": "民营",
+                "groupCustomerId": "2",
+                "deptId": "2",
+                "customerOrg": "2",
+                "positioning": "重点",
+                "customerRating": "A",
+            }
+        }
     )
 
-    with pytest.raises(ValueError, match="客户类型"):
-        service.confirm_customer_create(request)
+    with pytest.raises(ValueError, match="所属公海/客户组"):
+        asyncio.run(service.confirm_customer_create(request))
+
+
+def test_confirm_customer_create_rejects_invalid_type() -> None:
+    service = make_service(FakeJavaCrmCustomerClient())
+    request = CrmCustomerCreateConfirmRequest.model_validate(
+        {
+            "fields": {
+                "customerName": "测试客户",
+                "customerTypeId": "bad-type",
+                "categoryId": "category-1",
+                "customerArea": "华东",
+                "industry": "软件",
+                "property": "民营",
+                "groupCustomerId": "group-1",
+                "deptId": "dept-1",
+                "customerOrg": "org-1",
+                "positioning": "重点",
+                "customerRating": "A",
+            }
+        }
+    )
+
+    with pytest.raises(ValueError, match="客户类型必须从前端下拉选择"):
+        asyncio.run(service.confirm_customer_create(request))

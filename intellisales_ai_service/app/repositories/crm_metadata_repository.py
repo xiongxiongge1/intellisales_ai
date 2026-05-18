@@ -79,6 +79,59 @@ class CrmMetadataRepository:
         ).mappings().all()
         return [CrmOption(id=str(row["id"]), name=str(row["name"])) for row in rows]
 
+    def list_customer_groups(self, limit: int = 50) -> list[CrmOption]:
+        rows = self.session.execute(
+            text(
+                """
+                SELECT id, name
+                FROM crm_group_customer
+                WHERE is_enabled = 1
+                ORDER BY create_time DESC
+                LIMIT :limit
+                """
+            ),
+            {"limit": limit},
+        ).mappings().all()
+        return [CrmOption(id=str(row["id"]), name=str(row["name"])) for row in rows]
+
+    def list_enabled_users(self, limit: int = 200) -> list[CrmOption]:
+        """查询可作为“所有人”的系统用户。"""
+        rows = self.session.execute(
+            text(
+                """
+                SELECT
+                    id,
+                    COALESCE(NULLIF(identity_name, ''), NULLIF(contact_name, ''), username) AS name
+                FROM sys_user
+                WHERE id IS NOT NULL
+                  AND id <> ''
+                  AND COALESCE(NULLIF(identity_name, ''), NULLIF(contact_name, ''), username) IS NOT NULL
+                  AND COALESCE(NULLIF(identity_name, ''), NULLIF(contact_name, ''), username) <> ''
+                  AND COALESCE(del_flag, 0) = 0
+                  AND (user_state IS NULL OR user_state = 1)
+                ORDER BY update_time DESC, create_time DESC
+                LIMIT :limit
+                """
+            ),
+            {"limit": limit},
+        ).mappings().all()
+        return [CrmOption(id=str(row["id"]), name=str(row["name"])) for row in rows]
+
+    def customer_group_exists(self, group_id: str) -> bool:
+        row = self.session.execute(
+            text(
+                """
+                SELECT 1
+                FROM crm_group_customer
+                WHERE id = :group_id
+                  AND is_enabled = 1
+                LIMIT 1
+                """
+            ),
+            {"group_id": group_id},
+        ).scalar_one_or_none()
+        return row is not None
+
     def next_customer_unique_code(self, now: datetime | None = None) -> str:
         """生成类似 Java 端的客户编码：YYYYMMDD-000001。"""
         current = now or datetime.now()

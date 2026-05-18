@@ -20,5 +20,6 @@ def create_llm_client(settings: LLMSettings) -> LLMClient:
             base_url=settings.base_url.rstrip("/"),
             model=settings.model,
             timeout_seconds=settings.timeout_seconds,
+            enable_thinking=settings.enable_thinking,
         )
     raise ValueError(f"Unsupported LLM provider: {settings.provider}")

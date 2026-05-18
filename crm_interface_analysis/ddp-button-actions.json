@@ -1,0 +1,871 @@
+{
+  "contacts": [
+    {
+      "label": "新建",
+      "permission": "sys_customer_contacts_add",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {新增}",
+          "functionId": "bd6433de916013c5f0f8eecf729e64b0",
+          "functionName": "新增",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": false
+        },
+        {
+          "name": "打开弹窗",
+          "actionType": "openDialog",
+          "description": "打开弹窗{crm联系人新建弹窗}{views/crm/contactsNew/add}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "1050356988816637952",
+          "dialogName": "crm联系人新建弹窗",
+          "dialogPath": "views/crm/contactsNew/add",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "删除",
+      "permission": "sys_customer_contacts_delete",
+      "btnType": 3,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {删除}",
+          "functionId": "47304805777092f35210b74167a7c677",
+          "functionName": "删除",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{删除}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "转移所有人",
+      "permission": "sys_customer_contacts_transfer_owner",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {转移所有人}",
+          "functionId": "779802290dc658309fdb40d9aab67147",
+          "functionName": "转移所有人",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": false
+        },
+        {
+          "name": "打开页面",
+          "actionType": "openPage",
+          "description": "链接到{}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "1051427330557460480",
+          "linkPageType": "dialog",
+          "linkToUnitId": "373f33c04e83315738bfb64829efb3a6",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{转移所有人}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    }
+  ],
+  "business_chance": [
+    {
+      "label": "新建",
+      "permission": "",
+      "actions": [
+        {
+          "name": "打开页面",
+          "actionType": "openPage",
+          "description": "链接到{}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "1048923321597997056",
+          "linkPageType": "dialog",
+          "linkToUnitId": "3b99a928fa03d377350a3ee690625509",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "删除",
+      "permission": "crm_business_chance_delete",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {删除}",
+          "functionId": "636f3d9cf24c12f889b33c632ea33290",
+          "functionName": "删除",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "显示{删除}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "转移所有人",
+      "permission": "",
+      "actions": [
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "显示{转移所有人}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        },
+        {
+          "name": "打开弹窗",
+          "actionType": "openDialog",
+          "description": "打开弹窗{业务机会-转移所有人}{views/crm/chance/components/transfer}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "1049362721112895488",
+          "dialogName": "业务机会-转移所有人",
+          "dialogPath": "views/crm/chance/components/transfer",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    }
+  ],
+  "leads_public": [
+    {
+      "label": "新建",
+      "permission": "crm_leads_pool_add",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {新增}",
+          "functionId": "c893be241a1eedb57365cb3b44bd277b",
+          "functionName": "新增",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        },
+        {
+          "name": "打开弹窗",
+          "actionType": "openDialog",
+          "description": "打开弹窗{线索新建弹窗}{views/crm/leadsNew/add-leads}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "1042820245698048000",
+          "dialogName": "线索新建弹窗",
+          "dialogPath": "views/crm/leadsNew/add-leads",
+          "linkTo": ""
+        }
+      ]
+    },
+    {
+      "label": "分配",
+      "permission": "crm_leads_pool_allot",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {分配}",
+          "functionId": "63f461338be06ce9928a0015b61bc43f",
+          "functionName": "分配",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        },
+        {
+          "name": "打开页面",
+          "actionType": "openPage",
+          "description": "链接到{}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "1043170650305540096",
+          "linkPageType": "dialog",
+          "linkToUnitId": "2f955c61fbb8d2e8c92c4bd4e24e00e0"
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{分配}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        }
+      ]
+    },
+    {
+      "label": "领取",
+      "permission": "crm_leads_pool_get",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {领取}",
+          "functionId": "cd380558e2948fc624f107ce05a6ced7",
+          "functionName": "领取",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{领取}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        }
+      ]
+    },
+    {
+      "label": "转移所有人",
+      "permission": "crm_leads_pool_transfer_owner",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {转移所有人}",
+          "functionId": "1a896f17eb834b1f9f0b74832f7a3731",
+          "functionName": "转移所有人",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        },
+        {
+          "name": "打开页面",
+          "actionType": "openPage",
+          "description": "链接到{}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "1043529595014586368",
+          "linkPageType": "dialog",
+          "linkToUnitId": "2f955c61fbb8d2e8c92c4bd4e24e00e0"
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{转移所有人}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        }
+      ]
+    },
+    {
+      "label": "转移分组",
+      "permission": "crm_leads_pool_transfer_group",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {转移分组}",
+          "functionId": "2059b20f1c483ddba871663092a5b965",
+          "functionName": "转移分组",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        },
+        {
+          "name": "打开页面",
+          "actionType": "openPage",
+          "description": "链接到{}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "1043535123254059008",
+          "linkPageType": "dialog",
+          "linkToUnitId": "2f955c61fbb8d2e8c92c4bd4e24e00e0"
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{转移分组}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        }
+      ]
+    },
+    {
+      "label": "退回",
+      "permission": "crm_leads_pool_quit",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {退回}",
+          "functionId": "fe51a9b809be91d5fa219a61966b060f",
+          "functionName": "退回",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{退回}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        }
+      ]
+    },
+    {
+      "label": "废弃",
+      "permission": "crm_leads_pool_discard",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {废弃}",
+          "functionId": "4d7f4d4235f883f73d135bb60f966182",
+          "functionName": "废弃",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{废弃}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        }
+      ]
+    },
+    {
+      "label": "恢复",
+      "permission": "crm_leads_pool_recover",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {恢复}",
+          "functionId": "8c791218fc3069e8fc5c93b29e8994a3",
+          "functionName": "恢复",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{恢复}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        }
+      ]
+    },
+    {
+      "label": "删除",
+      "permission": "crm_leads_pool_delete",
+      "btnType": 3,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {删除}",
+          "functionId": "a93c6a490b1d366b287bba49da0bff84",
+          "functionName": "删除",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{删除}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": ""
+        }
+      ]
+    }
+  ],
+  "customer_list": [
+    {
+      "label": "新建",
+      "permission": "sys_customer_add",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "打开弹窗",
+          "actionType": "openDialog",
+          "description": "打开弹窗{crm客户新建弹窗}{views/crm/customerNew/add}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "1048614636097220608",
+          "dialogName": "crm客户新建弹窗",
+          "dialogPath": "views/crm/customerNew/add",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "删除",
+      "permission": "sys_customer_crm_delete",
+      "btnType": 3,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {crm客户删除}",
+          "functionId": "1048557904729845760",
+          "functionName": "crm客户删除",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{删除}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "分配",
+      "permission": "sys_customer_allot",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {分配}",
+          "functionId": "d5880ba77babe38ab97616a893384a7c",
+          "functionName": "分配",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": false
+        },
+        {
+          "name": "打开页面",
+          "actionType": "openPage",
+          "description": "链接到{}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "1048919351710232576",
+          "linkPageType": "dialog",
+          "linkToUnitId": "2b10e13f656d0c0d1e066e2c34673d7a",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{分配}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "领取",
+      "permission": "sys_customer_get",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {领取}",
+          "functionId": "4f80fcfdbb7302f4c8a37369aecd03e7",
+          "functionName": "领取",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{领取}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "转移所有人",
+      "permission": "sys_customer_transfer_user",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {转移所有人}",
+          "functionId": "d424c27f9ef078d8e8bebbd0b671658d",
+          "functionName": "转移所有人",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": false
+        },
+        {
+          "name": "打开页面",
+          "actionType": "openPage",
+          "description": "链接到{}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "1048923692391247872",
+          "linkPageType": "dialog",
+          "linkToUnitId": "2b10e13f656d0c0d1e066e2c34673d7a",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{转移所有人}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "转移分组",
+      "permission": "sys_customer_transfer_group",
+      "btnType": 6,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {转移分组}",
+          "functionId": "1e6f7cabdddffefbbfdc6b39c98e7dd9",
+          "functionName": "转移分组",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": false
+        },
+        {
+          "name": "打开页面",
+          "actionType": "openPage",
+          "description": "链接到{}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "1048963786355552256",
+          "linkPageType": "dialog",
+          "linkToUnitId": "2b10e13f656d0c0d1e066e2c34673d7a",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{转移分组}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "废弃",
+      "permission": "sys_customer_abandon",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {废弃}",
+          "functionId": "72ef12115977c476cdab928ee97b148d",
+          "functionName": "废弃",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{废弃}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "恢复",
+      "permission": "sys_customer_recover",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {恢复}",
+          "functionId": "87619b85694f8f8c1ea4b44c17a3b4a3",
+          "functionName": "恢复",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{恢复}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "退回",
+      "permission": "sys_customer_quit",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {退回}",
+          "functionId": "1625c9a4423900499a1182f6e7b738e1",
+          "functionName": "退回",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{退回}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    },
+    {
+      "label": "变更",
+      "permission": "sys_customer_change",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {变更}",
+          "functionId": "392638a79714f266d5002f42b0181e75",
+          "functionName": "变更",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": false
+        },
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "隐藏{变更}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    }
+  ],
+  "followup_records": [
+    {
+      "label": "删除",
+      "permission": "crm_followup_records_delete",
+      "btnType": 4,
+      "actions": [
+        {
+          "name": "显示/隐藏",
+          "actionType": "setVisible",
+          "description": "显示{删除}",
+          "functionId": "",
+          "functionName": "",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        },
+        {
+          "name": "执行功能",
+          "actionType": "callFunction",
+          "description": "执行功能 {删除}",
+          "functionId": "433a1ac681b5b4daca0207150100778e",
+          "functionName": "删除",
+          "dialogId": "",
+          "dialogName": "",
+          "dialogPath": "",
+          "linkTo": "",
+          "successRefresh": true
+        }
+      ]
+    }
+  ]
+}

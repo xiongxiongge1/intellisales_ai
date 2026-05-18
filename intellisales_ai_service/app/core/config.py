@@ -42,6 +42,7 @@ class LLMSettings(BaseSettings):
     )
     model: str = Field(default="qwen-plus", alias="LLM_MODEL")
     timeout_seconds: int = Field(default=60, alias="LLM_TIMEOUT_SECONDS")
+    enable_thinking: bool | None = Field(default=False, alias="LLM_ENABLE_THINKING")
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -114,6 +115,12 @@ class JavaCrmSettings(BaseSettings):
     client_id: str = Field(default="", alias="JAVA_CRM_CLIENT_ID")
     client_secret: str = Field(default="", alias="JAVA_CRM_CLIENT_SECRET")
     authorization_header: str = Field(default="", alias="JAVA_CRM_AUTHORIZATION")
+    org_id: str = Field(default="", alias="JAVA_CRM_ORG_ID")
+    web_origin: str = Field(default="", alias="JAVA_CRM_WEB_ORIGIN")
+    login_client: str = Field(default="psw-pc", alias="JAVA_CRM_LOGIN_CLIENT")
+    locale_language: str = Field(default="zh_CN", alias="JAVA_CRM_LOCALE_LANGUAGE")
+    user_session_id: str = Field(default="", alias="JAVA_CRM_USER_SESSION_ID")
+    source_code: str = Field(default="", alias="JAVA_CRM_SOURCE_CODE")
     code: str = Field(default="", alias="JAVA_CRM_CODE")
     random_str: str = Field(default="", alias="JAVA_CRM_RANDOM_STR")
     client_ip: str = Field(default="", alias="JAVA_CRM_CLIENT_IP")
@@ -149,6 +156,14 @@ class JavaCrmSettings(BaseSettings):
     timeout_seconds: int = Field(default=20, alias="JAVA_CRM_TIMEOUT_SECONDS")
     token_ttl_seconds: int = Field(default=1800, alias="JAVA_CRM_TOKEN_TTL_SECONDS")
     metadata_ttl_seconds: int = Field(default=0, alias="JAVA_CRM_METADATA_TTL_SECONDS")
+    metadata_auto_refresh_enabled: bool = Field(
+        default=True,
+        alias="JAVA_CRM_METADATA_AUTO_REFRESH_ENABLED",
+    )
+    metadata_refresh_interval_seconds: int = Field(
+        default=1800,
+        alias="JAVA_CRM_METADATA_REFRESH_INTERVAL_SECONDS",
+    )
     token_cache_key: str = Field(
         default="intellisales:java_crm:access_token",
         alias="JAVA_CRM_TOKEN_CACHE_KEY",

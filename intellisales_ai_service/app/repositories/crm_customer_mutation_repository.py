@@ -30,6 +30,10 @@ class CustomerCreateCommand:
     email: str | None = None
     uniform_credit_code: str | None = None
     customer_level: str | None = None
+    customer_area: str | None = None
+    industry: str | None = None
+    positioning: str | None = None
+    customer_rating: str | None = None
     property: str | None = None
     remark: str | None = None
     intention_product: str | None = None
@@ -72,6 +76,10 @@ class CrmCustomerMutationRepository:
             "email_addr": command.email,
             "uniform_credit_code": command.uniform_credit_code,
             "customer_level": command.customer_level,
+            "customer_area": command.customer_area,
+            "industry": command.industry,
+            "positioning": command.positioning,
+            "customer_rating": command.customer_rating,
             "remark": command.remark,
             "org_id": command.org_id,
             "owner": command.owner_id,
@@ -96,13 +104,15 @@ class CrmCustomerMutationRepository:
                 """
                 INSERT INTO sys_customer (
                     id, type, unique_code, name, category_id, cellphone_no, tel_no,
-                    email_addr, uniform_credit_code, customer_level, remark, org_id,
+                    email_addr, uniform_credit_code, customer_level, customer_area, industry,
+                    positioning, customer_rating, remark, org_id,
                     owner, dept_id, customer_org, group_customer_id, is_enabled,
                     audit_state, state, create_by, create_time,
                     update_by, update_time
                 ) VALUES (
                     :id, :type, :unique_code, :name, :category_id, :cellphone_no, :tel_no,
-                    :email_addr, :uniform_credit_code, :customer_level, :remark, :org_id,
+                    :email_addr, :uniform_credit_code, :customer_level, :customer_area, :industry,
+                    :positioning, :customer_rating, :remark, :org_id,
                     :owner, :dept_id, :customer_org, :group_customer_id, :is_enabled,
                     :audit_state, :state, :create_by, :create_time,
                     :update_by, :update_time

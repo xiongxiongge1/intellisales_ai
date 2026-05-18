@@ -1,0 +1,320 @@
+operation: create_lead_pool
+displayName: 新增线索池
+description: >
+  从用户语音或文字中整理线索公海池新增草稿，匹配 Java CRM 字典选项，
+  生成确认卡片，用户确认后调用 Java CRM 新增线索池接口。
+writeRequiresConfirmation: true
+
+crmEndpoint:
+  method: POST
+  path: /admin/crmleadspool
+
+intentExamples:
+  - 新增一条线索，北京新大陆科技有限公司，联系人王总，是在西博城展销会上认识的
+  - 今天拜访了德商科技，林总想了解 CRM 系统，帮我录入线索
+  - 新建线索池，长虹，小陈总，来源是市场活动，等级 A
+
+metadataDependencies:
+  - field: type
+    label: 线索类型
+    tool: list_lead_types
+    cache_key: lead_type
+    required: true
+    default_strategy: first_option_when_unmatched
+  - field: source
+    label: 线索来源
+    tool: list_param_items
+    args:
+      paramId: thread_origin
+    cache_key: source
+    required: true
+    default_strategy: semantic_match_then_first_option
+  - field: marketActivityType
+    label: 活动类型
+    tool: list_param_items
+    args:
+      paramId: crm_leads_market_activity_type
+    cache_key: market_activity_type
+    required: false
+    default_strategy: required_when_source_is_market_activity
+  - field: onlineChannel
+    label: 网络渠道
+    tool: list_param_items
+    args:
+      paramId: crm_leads_online_channel
+    cache_key: online_channel
+    required: false
+    default_strategy: required_when_source_is_online_marketing
+  - field: level
+    label: 线索等级
+    tool: list_param_items
+    args:
+      paramId: crm_leads_level
+    cache_key: level
+    required: true
+    default_strategy: semantic_match_then_first_option
+  - field: busiType
+    label: 业务类别
+    tool: list_param_items
+    args:
+      paramId: crm_leads_busi_type
+    cache_key: busi_type
+    required: true
+    default_strategy: semantic_match_then_first_option
+  - field: busiLine
+    label: 业务线
+    tool: list_param_items
+    args:
+      paramId: crm_leads_busi_line
+    cache_key: busi_line
+    required: true
+    default_strategy: semantic_match_then_first_option
+  - field: business
+    label: 行业
+    tool: list_param_items
+    args:
+      paramId: industry
+    cache_key: industry
+    required: false
+    default_strategy: semantic_match_optional
+  - field: classification
+    label: 分级
+    tool: list_param_items
+    args:
+      paramId: poten_cust_class
+    cache_key: classification
+    required: false
+    default_strategy: semantic_match_optional
+  - field: title
+    label: 称谓
+    tool: list_param_items
+    args:
+      paramId: crm_thread_followup_title
+    cache_key: title
+    required: false
+    default_strategy: semantic_match_optional
+  - field: area
+    label: 地区
+    tool: list_region_tree
+    cache_key: region_tree
+    required: false
+    default_strategy: user_select_optional
+  - field: theirPool
+    label: 所属公海
+    tool: list_lead_pools
+    cache_key: pools
+    required: true
+    default_strategy: first_option_when_missing
+  - field: leadsTheirGroup
+    label: 线索所属部门
+    tool: list_org_departments
+    cache_key: org_departments
+    required: true
+    default_strategy: current_user_department_then_first_option
+  - field: leadsOrg
+    label: 线索所属组织
+    tool: get_current_user
+    cache_key: lead_orgs
+    required: true
+    default_strategy: current_user_org_then_first_option
+
+requiredFields:
+  - name: name
+    label: 姓名
+    source: llm_extract
+    question: 请补充线索联系人姓名。
+  - name: company
+    label: 公司
+    source: llm_extract
+    question: 请补充线索公司名称。
+  - name: type
+    label: 线索类型
+    source: metadata_match
+    option_field: type
+    question: 请选择线索类型。
+  - name: source
+    label: 线索来源
+    source: metadata_match
+    option_field: source
+    question: 请选择线索来源。
+  - name: level
+    label: 线索等级
+    source: metadata_match
+    option_field: level
+    question: 请选择线索等级。
+  - name: busiType
+    label: 业务类别
+    source: metadata_match
+    option_field: busiType
+    question: 请选择业务类别。
+  - name: busiLine
+    label: 业务线
+    source: metadata_match
+    option_field: busiLine
+    question: 请选择业务线。
+  - name: theirPool
+    label: 所属公海
+    source: metadata_default
+    option_field: theirPool
+    question: 请选择所属公海。
+  - name: leadsTheirGroup
+    label: 线索所属部门
+    source: current_user_or_metadata_default
+    option_field: leadsTheirGroup
+    question: 请选择线索所属部门。
+  - name: leadsOrg
+    label: 线索所属组织
+    source: current_user_or_metadata_default
+    option_field: leadsOrg
+    question: 请选择线索所属组织。
+
+conditionalRequiredFields:
+  - name: marketActivityType
+    label: 活动类型
+    source: metadata_match
+    option_field: marketActivityType
+    when:
+      sourceName: 市场活动
+    question: 线索来源为市场活动时，请选择活动类型。
+  - name: onlineChannel
+    label: 网络渠道
+    source: metadata_match
+    option_field: onlineChannel
+    when:
+      sourceName: 网络营销
+    question: 线索来源为网络营销时，请选择网络渠道。
+
+optionalFields:
+  - name: uniqueCode
+    label: 线索编号
+    question: 如需手动指定编号，请补充线索编号。
+  - name: department
+    label: 部门
+    question: 如需记录联系人部门，请补充部门。
+  - name: job
+    label: 职务
+    question: 如需记录联系人职务，请补充职务。
+  - name: phone
+    label: 电话
+    question: 如需记录固定电话，请补充电话。
+  - name: mobilePhone
+    label: 手机
+    question: 如需记录手机号，请补充手机。
+  - name: email
+    label: 电子邮箱
+    question: 如需记录邮箱，请补充邮箱。
+  - name: postalCode
+    label: 邮政编码
+    question: 如需记录邮政编码，请补充邮政编码。
+  - name: area
+    label: 地区
+    question: 如需记录地区，请选择地区。
+  - name: detailedAddress
+    label: 详细地址
+    question: 如需记录详细地址，请补充地址。
+  - name: remark
+    label: 备注
+    question: 如需记录备注，请补充备注。
+  - name: marketActivityName
+    label: 活动名称
+    question: 如需记录具体活动名称，请补充活动名称。
+  - name: business
+    label: 行业
+    question: 如需记录行业，请选择行业。
+  - name: classification
+    label: 分级
+    question: 如需记录分级，请选择分级。
+  - name: finalProductLevel
+    label: 最终产品档级
+    question: 如需记录最终产品档级，请补充。
+  - name: processingYield
+    label: 处理产量
+    question: 如需记录处理产量，请补充。
+  - name: whatsapp
+    label: WhatsApp
+    question: 如需记录 WhatsApp，请补充。
+
+steps:
+  - name: extract_fields
+    tool: llm_extract_fields
+    description: 从用户输入和会话上下文中抽取公司、联系人、来源、等级、业务类别、业务线、备注等字段。
+    can_auto_execute: true
+  - name: load_metadata
+    tool: load_lead_metadata
+    description: 读取 Redis 中的线索元数据；如果缓存不存在，提示先刷新元数据。
+    can_auto_execute: true
+  - name: match_options
+    tool: match_metadata_options
+    description: 将模型抽取的中文描述匹配为 Java CRM 需要的选项 ID 和展示名称。
+    can_auto_execute: true
+  - name: apply_defaults
+    tool: apply_lead_defaults
+    description: 对线索类型、来源、等级、业务类别、业务线、所属公海、组织部门等字段应用默认策略。
+    can_auto_execute: true
+  - name: validate_required_fields
+    tool: validate_required_fields
+    description: 校验必填字段和条件必填字段，缺字段时生成追问或确认卡片缺失项。
+    can_auto_execute: true
+  - name: build_preview
+    tool: build_workflow_preview
+    description: 生成小程序确认卡片，包含字段值、下拉选项、metadataVersion 和 workflowId。
+    can_auto_execute: true
+  - name: wait_user_confirm
+    tool: wait_user_confirm
+    description: 写入操作必须等待用户点击确认；用户也可以继续语音修改草稿或取消。
+    can_auto_execute: false
+    requires_confirmation: true
+  - name: submit_to_crm
+    tool: submit_create_lead_pool
+    description: 用户确认后，带 workflowId 和 idempotencyKey 调用 Java CRM 新增线索池接口。
+    can_auto_execute: false
+    requires_confirmation: true
+
+fieldMapping:
+  metadataVersion: __metadata_version__
+  workflowId: __workflow_id__
+  area: area
+  busiLine: busiLine
+  busiType: busiType
+  business: business
+  classification: classification
+  company: company
+  department: department
+  designInstitute: designInstitute
+  detailedAddress: detailedAddress
+  email: email
+  finalProductLevel: finalProductLevel
+  isPool: isPool
+  job: job
+  leadsOrg: leadsOrg
+  leadsOrgName: leadsOrgName
+  leadsTheirGroup: leadsTheirGroup
+  leadsTheirGroupName: leadsTheirGroupName
+  level: level
+  marketActivityName: marketActivityName
+  marketActivityType: marketActivityType
+  mobilePhone: mobilePhone
+  name: name
+  onlineChannel: onlineChannel
+  oreType: oreType
+  phone: phone
+  postalCode: postalCode
+  processingYield: processingYield
+  remark: remark
+  source: source
+  theirPool: theirPool
+  theirPoolName: theirPoolName
+  title: title
+  type: type
+  uniqueCode: uniqueCode
+  userId: userId
+  userName: userName
+  whatsapp: whatsapp
+
+safetyRules:
+  - 大模型只能抽取字段和选择工具，不能直接提交 Java CRM。
+  - 写操作必须先生成确认卡片，用户确认后才能执行 submit_to_crm。
+  - 提交时必须携带 workflowId、metadataVersion 和 idempotencyKey。
+  - 提交前后端必须重新校验必填字段和 metadataVersion。
+  - 选项字段必须使用 metadataDependencies 中的系统选项 ID，不能使用模型编造的 ID。
+  - 如果元数据缓存不存在或过期，必须先刷新元数据再继续。

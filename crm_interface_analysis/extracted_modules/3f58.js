@@ -1,0 +1,1 @@
+"3f58":function(e,t,n){"use strict";n.r(t),n.d(t,"getCodeRule",(function(){return i})),n.d(t,"getCodeRuleByFuncId",(function(){return o}));var a=n("da6c");const i=e=>Object(a["default"])({url:"/admin/sysCode/info/bytablename",method:"get",params:e}),o=e=>Object(a["default"])({url:"/admin/sysCode/info/byfunc",method:"get",params:e})}

@@ -1,0 +1,87 @@
+operation: assign_lead
+displayName: 分配线索
+description: >
+  将线索公海池中的待分配线索分配给指定所有人。该动作只适用于线索状态为待分配 code=2 的记录，
+  confirm 时按前端 distributionClue 的表单提交 ids 和 userId。
+writeRequiresConfirmation: true
+
+crmEndpoint:
+  method: POST
+  path: /assistant/workflow/lead/assign/confirm
+
+intentExamples:
+  - 把这条线索分配给邓媛
+  - 将第二条线索分配给某个销售
+  - 分配青海科学技术有限公司这条线索
+  - 确认把这条线索分给邓媛
+
+metadataDependencies:
+  - field: userId
+    label: 所有人
+    tool: list_lead_group_users
+    args:
+      groupId: __their_pool__
+    required: true
+
+requiredFields:
+  - name: leadIds
+    label: 线索ID
+    source: resolve_lead_or_context
+    question: 请先告诉我要分配哪条线索，或从线索列表里选择一条。
+  - name: userId
+    label: 所有人
+    source: user_input_or_metadata_match
+    question: 请告诉我要把线索分配给哪个所有人。
+
+conditionalRequiredFields: []
+
+optionalFields:
+  - name: userName
+    label: 所有人名称
+    source: metadata_label
+    question: 如果已选择所有人，可以带上所有人名称用于前端展示。
+
+steps:
+  - name: understand_context
+    tool: read_session_context
+    description: 读取上一轮线索列表或线索详情上下文，支持“第二条”“这条线索”“某公司线索”等指代。
+    can_auto_execute: true
+  - name: resolve_lead
+    tool: resolve_lead
+    description: 根据线索 ID、公司名、联系人或上一轮列表序号解析目标线索；多条候选时让用户选择。
+    can_auto_execute: true
+  - name: resolve_owner
+    tool: list_lead_group_users
+    description: 按线索所属公海/分组过滤可分配所有人，匹配用户说的姓名，不能编造 userId。
+    can_auto_execute: true
+  - name: prepare_assign
+    tool: prepare_lead_assign
+    description: 调用后端 prepare 接口校验线索状态、目标所有人和分组一致性，且不写入 CRM。
+    can_auto_execute: true
+  - name: build_preview
+    tool: build_workflow_preview
+    description: 生成分配确认卡片，展示目标线索、所有人和即将提交给 CRM 的内容。
+    can_auto_execute: true
+  - name: wait_user_confirm
+    tool: wait_user_confirm
+    description: 分配会改变线索所有人和状态，必须等待用户确认。
+    can_auto_execute: false
+    requires_confirmation: true
+  - name: submit_to_crm
+    tool: submit_lead_assign
+    description: 用户确认后，携带 workflowId 和 idempotencyKey 调用后端 confirm 接口。
+    can_auto_execute: false
+    requires_confirmation: true
+
+fieldMapping:
+  workflowId: __workflow_id__
+  leadIds: leadIds
+  userId: userId
+  userName: userName
+
+safetyRules:
+  - 只允许待分配 code=2 的线索分配。
+  - Agent 不自动分配，真实写入必须用户确认。
+  - 分配请求体必须保持前端形态：ids + userId，userName 仅用于展示或兼容。
+  - 所有人必须来自前端同一公海/分组过滤后的候选项，不能让模型编造 ID。
+  - 如果一次选择了不同公海/分组的线索，必须分批分配。

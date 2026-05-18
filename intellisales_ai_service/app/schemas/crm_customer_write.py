@@ -1,18 +1,37 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 
 
 class CrmCustomerCreateFields(BaseModel):
     """前端确认新增客户时提交的可写字段。"""
 
-    customer_name: str | None = Field(default=None, alias="customerName")
-    customer_type_id: str | None = Field(default=None, alias="customerTypeId")
+    customer_name: str | None = Field(
+        default=None,
+        alias="customerName",
+        validation_alias=AliasChoices("customerName", "name"),
+    )
+    customer_type_id: str | None = Field(
+        default=None,
+        alias="customerTypeId",
+        validation_alias=AliasChoices("customerTypeId", "type"),
+    )
     category_id: str | None = Field(default=None, alias="categoryId")
-    phone: str | None = None
-    tel: str | None = None
-    email: str | None = None
+    phone: str | None = Field(default=None, validation_alias=AliasChoices("phone", "cellphoneNo"))
+    tel: str | None = Field(default=None, validation_alias=AliasChoices("tel", "telNo"))
+    email: str | None = Field(default=None, validation_alias=AliasChoices("email", "emailAddr"))
     uniform_credit_code: str | None = Field(default=None, alias="uniformCreditCode")
     customer_level: str | None = Field(default=None, alias="customerLevel")
+    customer_area: str | None = Field(default=None, alias="customerArea")
+    industry: str | None = None
     property: str | None = None
+    group_customer_id: str | None = Field(default=None, alias="groupCustomerId")
+    dept_id: str | None = Field(default=None, alias="deptId")
+    customer_org: str | None = Field(default=None, alias="customerOrg")
+    positioning: str | None = None
+    customer_rating: str | None = Field(
+        default=None,
+        alias="customerRating",
+        validation_alias=AliasChoices("customerRating", "customerLevel"),
+    )
     remark: str | None = None
     intention_product: str | None = Field(default=None, alias="intentionProduct")
     brief_introduction: str | None = Field(default=None, alias="briefIntroduction")

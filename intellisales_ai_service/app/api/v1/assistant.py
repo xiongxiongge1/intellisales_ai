@@ -19,16 +19,24 @@ from app.schemas.assistant import (
     AssistantMessageResponse,
     AssistantTextMessageCreate,
     AssistantVoiceMessageCreate,
+    AssistantWorkflowCancelRequest,
     VoiceUploadResponse,
 )
 from app.services.assistant_conversation_state import RedisAssistantConversationState
 from app.services.assistant_service import AssistantService
 from app.services.crm_query_service import CrmQueryService
 from app.services.crm_workflow_service import CrmWorkflowDefaults, CrmWorkflowService
+from app.services.java_crm_customer_resolution_service import JavaCrmPermissionCustomerResolver
+from app.services.java_crm_leads_service import JavaCrmLeadsService
 from app.services.java_crm_metadata_cache_service import JavaCrmMetadataCacheService
 from app.services.java_crm_user_service import JavaCrmCurrentUserService
 
 router = APIRouter()
+
+
+def get_assistant_conversation_state() -> RedisAssistantConversationState:
+    settings = get_settings()
+    return RedisAssistantConversationState(settings.redis)
 
 
 def get_assistant_service(
@@ -43,14 +51,16 @@ def get_assistant_service(
     llm_client = create_llm_client(settings.llm)
     resolution_repository = CrmResolutionRepository(session)
     metadata_repository = CrmMetadataRepository(session)
+    java_crm_client = JavaCrmClient(
+        settings=settings.java_crm,
+        token_store=RedisTokenStore(settings.redis),
+    )
     crm_query_service = CrmQueryService(
         llm_client=llm_client,
         resolution_repository=resolution_repository,
         query_repository=CrmQueryRepository(session),
-    )
-    java_crm_client = JavaCrmClient(
-        settings=settings.java_crm,
-        token_store=RedisTokenStore(settings.redis),
+        lead_pool_service=JavaCrmLeadsService(java_crm_client),
+        java_crm_query_service=java_crm_client,
     )
     metadata_cache = RedisMetadataCache(settings.redis)
     crm_workflow_service = CrmWorkflowService(
@@ -71,6 +81,7 @@ def get_assistant_service(
             cache=metadata_cache,
             ttl_seconds=settings.java_crm.token_ttl_seconds,
         ),
+        permission_customer_resolver=JavaCrmPermissionCustomerResolver(java_crm_client),
     )
     return AssistantService(
         upload_dir=Path(settings.asr.upload_dir),
@@ -96,6 +107,25 @@ async def create_text_message(
 
     data = AssistantMessageResponse.model_validate(record).model_dump(by_alias=True)
     return success(data)
+
+
+@router.post("/workflow/cancel", response_model=dict)
+async def cancel_pending_workflow(
+    payload: AssistantWorkflowCancelRequest,
+    conversation_state: Annotated[
+        RedisAssistantConversationState,
+        Depends(get_assistant_conversation_state),
+    ],
+) -> dict:
+    """清理当前会话中尚未提交的 workflow 草稿。"""
+    conversation_state.clear_pending_workflow(payload.conversation_id)
+    return success(
+        {
+            "cancelled": True,
+            "conversationId": payload.conversation_id,
+            "reason": payload.reason or "",
+        }
+    )
 
 
 @router.post(
@@ -149,6 +179,7 @@ async def create_voice_file_message(
     client_message_id: Annotated[str | None, Form(alias="clientMessageId")] = None,
     duration_ms: Annotated[int | None, Form(alias="durationMs")] = None,
     audio_format: Annotated[str | None, Form(alias="format")] = None,
+    conversation_id: Annotated[str | None, Form(alias="conversationId")] = None,
 ) -> dict:
     """一站式处理小程序语音：上传文件、保存文件、执行语音识别并返回文本。"""
     try:
@@ -157,6 +188,7 @@ async def create_voice_file_message(
             client_message_id=client_message_id,
             duration_ms=duration_ms,
             audio_format=audio_format,
+            conversation_id=conversation_id,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -174,11 +206,13 @@ async def transcribe_voice_file_message(
     client_message_id: Annotated[str | None, Form(alias="clientMessageId")] = None,
     duration_ms: Annotated[int | None, Form(alias="durationMs")] = None,
     audio_format: Annotated[str | None, Form(alias="format")] = None,
+    conversation_id: Annotated[str | None, Form(alias="conversationId")] = None,
 ) -> dict:
     """上传语音并仅执行 ASR 识别，不调用大模型。
 
     这个接口用于前端先展示“已识别文字”，随后再把文字发送到聊天接口继续处理。
     """
+    _ = conversation_id
     try:
         record = await service.transcribe_voice_file_message(
             file,

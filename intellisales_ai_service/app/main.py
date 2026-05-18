@@ -1,6 +1,7 @@
 import json
 import logging
 import time
+from contextlib import asynccontextmanager
 from typing import Any
 from urllib.parse import unquote
 from uuid import uuid4
@@ -10,6 +11,11 @@ from starlette.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
+from app.integrations.java_crm.client import JavaCrmClient
+from app.integrations.java_crm.metadata_cache import RedisMetadataCache
+from app.integrations.java_crm.token_store import RedisTokenStore
+from app.services.java_crm_metadata_cache_service import JavaCrmMetadataCacheService
+from app.services.java_crm_metadata_refresh_scheduler import JavaCrmMetadataRefreshScheduler
 
 
 class AsciiJSONResponse(JSONResponse):
@@ -42,11 +48,37 @@ def get_request_user(request: Request) -> tuple[str, str]:
 def create_app() -> FastAPI:
     configure_logging()
     settings = get_settings()
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI):
+        scheduler: JavaCrmMetadataRefreshScheduler | None = None
+        if settings.java_crm.metadata_auto_refresh_enabled:
+            metadata_service = JavaCrmMetadataCacheService(
+                java_crm_client=JavaCrmClient(
+                    settings=settings.java_crm,
+                    token_store=RedisTokenStore(settings.redis),
+                ),
+                cache=RedisMetadataCache(settings.redis),
+                ttl_seconds=settings.java_crm.metadata_ttl_seconds,
+            )
+            scheduler = JavaCrmMetadataRefreshScheduler(
+                metadata_service=metadata_service,
+                interval_seconds=settings.java_crm.metadata_refresh_interval_seconds,
+            )
+            scheduler.start()
+        application.state.java_crm_metadata_scheduler = scheduler
+        try:
+            yield
+        finally:
+            if scheduler:
+                await scheduler.stop()
+
     application = FastAPI(
         title=settings.app_name,
         version="0.1.0",
         debug=settings.debug,
         default_response_class=AsciiJSONResponse,
+        lifespan=lifespan,
     )
 
     @application.middleware("http")

@@ -1,0 +1,242 @@
+operation: create_followup_record
+displayName: 新增跟进记录
+description: >
+  从用户语音或文字中整理客户跟进记录草稿，优先继承上一轮客户/线索上下文，
+  解析客户和联系人，匹配跟进相关字典，生成确认卡片，用户确认后调用 Java CRM 跟进记录接口。
+writeRequiresConfirmation: true
+
+crmEndpoint:
+  method: POST
+  path: /admin/ui/button/handler
+
+intentExamples:
+  - 今天拜访了正西智能陈总，聊了 ERP 采购计划，下周继续跟进
+  - 给它记一条跟进，客户说下周要报价
+  - 记录一下德邦物流小李总的电话沟通，确认需要 CRM 系统演示
+  - 刚和这个客户沟通了价格，客户希望月底前出方案
+
+metadataDependencies:
+  - field: state
+    label: 跟进状态
+    tool: search_common_api
+    args:
+      busiUnitId: 7b11c17da3903709bfe83e10e161ca77
+    cache_key: followup_state
+    required: true
+    default_strategy: first_option_when_missing
+  - field: relationType
+    label: 关联类型
+    tool: list_param_items
+    args:
+      paramId: crm_relation_type
+    cache_key: followup_relation_type
+    required: true
+    default_strategy: semantic_match_then_first_option
+  - field: businessType
+    label: 业务类型
+    tool: list_param_items
+    args:
+      paramId: crm_business_type
+    cache_key: followup_business_type
+    required: true
+    default_strategy: semantic_match_then_first_option
+  - field: remindTimeYes
+    label: 全天提醒时间
+    tool: list_param_items
+    args:
+      paramId: crm_remind_time_yes
+    cache_key: followup_remind_time_yes
+    required: false
+    default_strategy: user_select_optional
+  - field: remindTimeNo
+    label: 非全天提醒时间
+    tool: list_param_items
+    args:
+      paramId: crm_remind_time_no
+    cache_key: followup_remind_time_no
+    required: false
+    default_strategy: user_select_optional
+  - field: area
+    label: 地区
+    tool: list_region_tree
+    cache_key: region_tree
+    required: false
+    default_strategy: user_select_optional
+  - field: owner
+    label: 所有人
+    tool: get_current_user
+    cache_key: current_user
+    required: true
+    default_strategy: current_user
+
+requiredFields:
+  - name: customerId
+    label: 客户ID
+    source: resolve_customer_or_context
+    question: 请补充跟进所属客户，或先查询/选择一个客户。
+  - name: customerName
+    label: 客户名称
+    source: resolve_customer_or_context
+    question: 请补充跟进所属客户名称。
+  - name: followupContent
+    label: 跟进内容
+    source: llm_extract
+    question: 请补充这次跟进沟通了什么、客户反馈或下一步计划。
+  - name: followupTime
+    label: 跟进时间
+    source: llm_extract_or_default_now
+    default_strategy: current_datetime
+    question: 请补充跟进时间；如果不说，默认记录为当前时间。
+  - name: relationType
+    label: 关联类型
+    source: metadata_match
+    option_field: relationType
+    question: 请选择关联类型。
+  - name: businessType
+    label: 业务类型
+    source: metadata_match
+    option_field: businessType
+    question: 请选择业务类型。
+  - name: state
+    label: 跟进状态
+    source: metadata_default
+    option_field: state
+    question: 请选择跟进状态。
+  - name: ownerId
+    label: 所有人ID
+    source: current_user
+    question: 请先完成 Java CRM 登录，以便获取当前操作人。
+  - name: ownerName
+    label: 所有人
+    source: current_user
+    question: 请先完成 Java CRM 登录，以便获取当前操作人。
+
+conditionalRequiredFields: []
+
+optionalFields:
+  - name: contactId
+    label: 联系人ID
+    source: resolve_contact
+    question: 如需关联联系人，请补充联系人姓名或电话。
+  - name: contactName
+    label: 联系人
+    source: llm_extract_or_resolve_contact
+    question: 如需记录联系人，请补充联系人姓名。
+  - name: phone
+    label: 联系电话
+    source: llm_extract
+    question: 如需记录本次沟通电话，请补充电话。
+  - name: followupWay
+    label: 跟进方式
+    source: llm_extract
+    question: 如需记录跟进方式，请说明电话、微信、拜访或会议。
+  - name: nextFollowupTime
+    label: 下次跟进时间
+    source: llm_extract
+    question: 如需设置下次跟进计划，请补充时间。
+  - name: remindTime
+    label: 提醒时间
+    source: metadata_match
+    option_field: remindTimeYes_or_remindTimeNo
+    question: 如需提醒，请选择提醒时间。
+  - name: isAllDay
+    label: 是否全天
+    source: llm_extract
+    question: 如需设置提醒，请说明是否全天提醒。
+  - name: location
+    label: 跟进地点
+    source: llm_extract
+    question: 如需记录拜访地点，请补充地点。
+  - name: area
+    label: 地区
+    source: metadata_match
+    option_field: area
+    question: 如需记录地区，请选择地区。
+  - name: attachmentIds
+    label: 附件
+    source: uploaded_files
+    question: 如需关联图片或附件，请上传后再确认。
+
+steps:
+  - name: understand_context
+    tool: read_session_context
+    description: 读取上一轮客户、线索、联系人或跟进上下文，解析“它、这个客户、这条线索”指向的目标。
+    can_auto_execute: true
+  - name: extract_fields
+    tool: llm_extract_fields
+    description: 从用户输入中抽取跟进内容、客户名、联系人、电话、跟进方式、下次跟进时间和提醒要求。
+    can_auto_execute: true
+  - name: resolve_customer
+    tool: resolve_customer
+    description: 用客户名、线索公司名、电话或上下文解析 CRM 客户 ID；0 条追问，多条返回候选卡片让用户选择。
+    can_auto_execute: true
+  - name: resolve_contact
+    tool: resolve_contact
+    description: 如果用户提到联系人，在已解析客户范围内解析联系人 ID；找不到时允许仅保存联系人姓名。
+    can_auto_execute: true
+  - name: load_metadata
+    tool: load_followup_metadata
+    description: 读取跟进状态、关联类型、业务类型、提醒时间和地区等元数据缓存。
+    can_auto_execute: true
+  - name: match_options
+    tool: match_metadata_options
+    description: 将用户文本中的“电话沟通、拜访、下周提醒”等描述匹配为 Java CRM 需要的选项 ID。
+    can_auto_execute: true
+  - name: apply_defaults
+    tool: apply_followup_defaults
+    description: 默认跟进时间为当前时间，所有人为当前登录用户，状态/关联类型/业务类型按默认策略补齐。
+    can_auto_execute: true
+  - name: validate_required_fields
+    tool: validate_required_fields
+    description: 校验客户、跟进内容、跟进时间、状态、关联类型、业务类型和当前用户信息。
+    can_auto_execute: true
+  - name: build_preview
+    tool: build_workflow_preview
+    description: 生成小程序确认卡片，包含结构化字段、候选客户/联系人、选项列表、metadataVersion 和 workflowId。
+    can_auto_execute: true
+  - name: wait_user_confirm
+    tool: wait_user_confirm
+    description: 写入操作必须等待用户确认；用户可以继续语音修改草稿或取消。
+    can_auto_execute: false
+    requires_confirmation: true
+  - name: submit_to_crm
+    tool: submit_create_followup_record
+    description: 用户确认后，带 workflowId 和 idempotencyKey 调用 Java CRM 低代码按钮接口。
+    can_auto_execute: false
+    requires_confirmation: true
+
+fieldMapping:
+  metadataVersion: __metadata_version__
+  workflowId: __workflow_id__
+  customerId: customerId
+  customerName: customerName
+  contactId: contactsId
+  contactName: contactsName
+  followupContent: followupContent
+  followupTime: followupTime
+  followupWay: followupWay
+  relationType: relationType
+  businessType: businessType
+  state: state
+  nextFollowupTime: nextFollowupTime
+  remindTime: remindTime
+  isAllDay: isAllDay
+  location: location
+  area: area
+  phone: phone
+  ownerId: owner
+  ownerName: ownerName
+  creatorId: userId
+  creatorName: userName
+  attachmentIds: attachmentIds
+  relationName: relationName
+  relationId: relationId
+
+safetyRules:
+  - 大模型只能抽取字段和提出工具调用计划，不能直接提交 Java CRM。
+  - 新增跟进记录属于写操作，必须先生成确认卡片并等待用户确认。
+  - 如果客户解析到 0 条或多条，不能直接写入，必须追问或让用户选择。
+  - 联系人解析不到时可以保留联系人姓名，但必须清晰展示“未绑定联系人ID”。
+  - 提交时必须携带 workflowId、metadataVersion 和 idempotencyKey。
+  - 提交前后端必须重新校验必填字段和元数据版本。
+  - 用户说“取消、算了、重新来”时必须清空当前跟进草稿。

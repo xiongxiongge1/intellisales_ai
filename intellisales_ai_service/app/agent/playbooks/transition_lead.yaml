@@ -1,0 +1,113 @@
+operation: transition_lead
+displayName: 线索转客户联系人
+description: >
+  在系统审核后检查线索是否已经进入跟进中。只有跟进中且当前账号是负责人或管理员时，
+  才生成客户+联系人转化预览；待分配线索只提示需要先领取或分配，不自动领取、不自动分配。
+writeRequiresConfirmation: true
+
+crmEndpoint:
+  method: POST
+  path: /assistant/workflow/lead/transition/confirm
+
+intentExamples:
+  - 帮我把这个线索转成客户和联系人
+  - 审核通过后看看这条线索能不能转客户
+  - 这个线索现在能转化了吗
+  - 确认把这条线索转成客户联系人
+
+metadataDependencies: []
+
+requiredFields:
+  - name: leadId
+    label: 线索ID
+    source: resolve_lead_or_context
+    question: 请先告诉我要转化哪条线索，或从线索列表中选择一条。
+  - name: company
+    label: 客户名称
+    source: lead_detail_or_user_input
+    question: 请补充要生成或关联的客户名称。
+  - name: contactsName
+    label: 联系人姓名
+    source: lead_detail_or_user_input
+    question: 请补充联系人姓名。
+  - name: phone
+    label: 手机号
+    source: lead_detail_or_user_input
+    question: 请补充联系人手机号。
+  - name: contactsType
+    label: 联系人类型
+    source: user_input_or_metadata_match
+    question: 请补充联系人类型。
+
+conditionalRequiredFields: []
+
+optionalFields:
+  - name: remark
+    label: 备注
+    source: llm_extract
+    question: 如需记录转化备注，请补充备注。
+
+steps:
+  - name: understand_context
+    tool: read_session_context
+    description: 读取上一轮线索列表或线索详情上下文，支持“这条线索、第一条线索、某公司线索”等指代。
+    can_auto_execute: true
+  - name: resolve_lead
+    tool: resolve_lead
+    description: 根据线索ID、公司名、联系人、手机号或上下文解析目标线索；多条候选时必须让用户选择。
+    can_auto_execute: true
+  - name: load_lead_detail
+    tool: get_lead_pool_detail
+    description: 读取 Java CRM 线索详情，作为状态判断和默认字段来源。
+    can_auto_execute: true
+  - name: check_conversion_status
+    tool: get_lead_conversion_status
+    description: 调用后端状态守卫，只有跟进中且当前账号是负责人或管理员才允许继续；待分配只提示领取/分配。
+    can_auto_execute: true
+  - name: apply_customer_contact_defaults
+    tool: apply_customer_contact_defaults
+    description: 从线索详情继承客户名称、联系人姓名和手机号，默认转化目标固定为客户+联系人。
+    can_auto_execute: true
+  - name: validate_customer_contact_fields
+    tool: validate_required_fields
+    description: 校验客户名称、联系人姓名、手机号、联系人类型；客户名称不能超过 30 个字符。
+    can_auto_execute: true
+  - name: check_similar_entities
+    tool: prepare_lead_conversion
+    description: 调用后端 prepare 接口，执行状态重校验、字段校验、相似客户和相似联系人检查，并生成预览。
+    can_auto_execute: true
+  - name: build_preview
+    tool: build_workflow_preview
+    description: 生成转化确认卡片，展示目标线索、客户、联系人、查重结果和待写入字段。
+    can_auto_execute: true
+  - name: wait_user_confirm
+    tool: wait_user_confirm
+    description: 转化属于写操作，必须等待用户确认。
+    can_auto_execute: false
+    requires_confirmation: true
+  - name: submit_to_crm
+    tool: submit_transition_lead
+    description: 用户确认后，携带 workflowId 和 idempotencyKey 调用后端 confirm 接口。
+    can_auto_execute: false
+    requires_confirmation: true
+
+fieldMapping:
+  metadataVersion: __metadata_version__
+  workflowId: __workflow_id__
+  leadId: leadId
+  company: company
+  conversionTarget: conversionTarget
+  contactsName: contactsName
+  contactName: contactsName
+  phone: phone
+  mobilePhone: phone
+  contactsType: contactsType
+  remark: remark
+
+safetyRules:
+  - Agent 不提交审核。
+  - Agent 不自动领取线索。
+  - Agent 不自动分配线索。
+  - Agent 不默认创建商机。
+  - 待分配线索只提示需要先领取或分配，不能绕过 CRM 状态限制。
+  - 所有真实写入必须先 prepare，再由用户确认后 confirm。

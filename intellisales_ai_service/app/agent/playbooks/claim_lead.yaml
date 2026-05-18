@@ -1,0 +1,65 @@
+operation: claim_lead
+displayName: 领取线索
+description: >
+  领取线索公海池中的待分配线索。该动作只适用于线索状态为待分配 code=2 的记录，
+  confirm 时按前端 receiveClue 的请求体直接提交线索 ID 数组。
+writeRequiresConfirmation: true
+
+crmEndpoint:
+  method: POST
+  path: /assistant/workflow/lead/claim/confirm
+
+intentExamples:
+  - 帮我领取这条线索
+  - 把第二条线索领取一下
+  - 领取青海科学技术有限公司这条线索
+  - 确认领取这条待分配线索
+
+metadataDependencies: []
+
+requiredFields:
+  - name: leadIds
+    label: 线索ID
+    source: resolve_lead_or_context
+    question: 请先告诉我要领取哪条线索，或从线索列表里选择一条。
+
+conditionalRequiredFields: []
+optionalFields: []
+
+steps:
+  - name: understand_context
+    tool: read_session_context
+    description: 读取上一轮线索列表或线索详情上下文，支持“第二条”“这条线索”“某公司线索”等指代。
+    can_auto_execute: true
+  - name: resolve_lead
+    tool: resolve_lead
+    description: 根据线索 ID、公司名、联系人或上一轮列表序号解析目标线索；多条候选时让用户选择。
+    can_auto_execute: true
+  - name: prepare_claim
+    tool: prepare_lead_claim
+    description: 调用后端 prepare 接口校验线索状态必须是待分配，且不写入 CRM。
+    can_auto_execute: true
+  - name: build_preview
+    tool: build_workflow_preview
+    description: 生成领取确认卡片，展示目标线索和即将提交给 CRM 的内容。
+    can_auto_execute: true
+  - name: wait_user_confirm
+    tool: wait_user_confirm
+    description: 领取会改变线索所有人和状态，必须等待用户确认。
+    can_auto_execute: false
+    requires_confirmation: true
+  - name: submit_to_crm
+    tool: submit_lead_claim
+    description: 用户确认后，携带 workflowId 和 idempotencyKey 调用后端 confirm 接口。
+    can_auto_execute: false
+    requires_confirmation: true
+
+fieldMapping:
+  workflowId: __workflow_id__
+  leadIds: leadIds
+
+safetyRules:
+  - 只允许待分配 code=2 的线索领取。
+  - Agent 不自动领取，真实写入必须用户确认。
+  - 领取请求体必须保持前端形态：线索 ID 数组。
+  - 如果线索已经跟进中、废弃或已转换，只提示原因，不调用 Java CRM 写接口。

@@ -115,7 +115,7 @@ export function sendTextMessage(text, conversationId) {
   })
 }
 
-export function sendVoiceFileMessage(filePath, durationMs) {
+export function sendVoiceFileMessage(filePath, durationMs, conversationId) {
   // 小程序语音走一站式接口：上传录音文件，后端保存、转码并调用腾讯云 ASR。
   return uploadFile({
     url: '/assistant/messages/voice-file',
@@ -124,12 +124,13 @@ export function sendVoiceFileMessage(filePath, durationMs) {
       clientMessageId: `miniapp_voice_${Date.now()}`,
       durationMs: String(durationMs || 0),
       format: 'mp3',
+      conversationId,
       scene: 'crm_assistant'
     }
   })
 }
 
-export function sendVoiceTranscribeFileMessage(filePath, durationMs) {
+export function sendVoiceTranscribeFileMessage(filePath, durationMs, conversationId) {
   // 仅执行语音识别，不等待大模型或数据库查询，方便前端先展示转文字结果。
   return uploadFile({
     url: '/assistant/messages/voice-transcribe-file',
@@ -138,6 +139,7 @@ export function sendVoiceTranscribeFileMessage(filePath, durationMs) {
       clientMessageId: `miniapp_voice_transcribe_${Date.now()}`,
       durationMs: String(durationMs || 0),
       format: 'mp3',
+      conversationId,
       scene: 'crm_assistant'
     }
   })
@@ -158,5 +160,43 @@ export function confirmLeadCreate(data) {
     url: '/assistant/workflow/lead/create/confirm',
     method: 'POST',
     data
+  })
+}
+
+export function confirmFollowupCreate(data) {
+  // 用户在确认卡片点击“确认执行”后，才调用新增跟进记录接口并转发到 Java CRM。
+  return request({
+    url: '/assistant/workflow/followup/create/confirm',
+    method: 'POST',
+    data
+  })
+}
+
+export function confirmContactCreate(data) {
+  // 用户在确认卡片点击“确认执行”后，才调用新增联系人接口并转发到 Java CRM。
+  return request({
+    url: '/assistant/workflow/contact/create/confirm',
+    method: 'POST',
+    data
+  })
+}
+
+export function confirmLeadTransition(data) {
+  // 用户确认线索转化草稿后，后端会做幂等校验并转发到 Java CRM 线索转化接口。
+  return request({
+    url: '/assistant/workflow/lead/transition/confirm',
+    method: 'POST',
+    data
+  })
+}
+
+export function clearAssistantWorkflow(conversationId, reason) {
+  return request({
+    url: '/assistant/workflow/cancel',
+    method: 'POST',
+    data: {
+      conversationId,
+      reason: reason || 'miniapp_clear_workflow'
+    }
   })
 }

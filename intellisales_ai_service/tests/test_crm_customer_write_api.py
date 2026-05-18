@@ -8,7 +8,7 @@ from app.schemas.crm_customer_write import CrmCustomerCreateResult
 class FakeCustomerWriteService:
     """替换真实写库服务，只验证 API 层路由、入参和出参包装。"""
 
-    def confirm_customer_create(self, request):
+    async def confirm_customer_create(self, request):
         return CrmCustomerCreateResult(
             customerId="2029000000000000003",
             sysCustomerId="2029000000000000003",

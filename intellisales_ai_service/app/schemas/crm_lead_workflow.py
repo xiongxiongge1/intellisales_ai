@@ -13,6 +13,7 @@ class CrmLeadCreateConfirmRequest(BaseModel):
     workflow_id: str | None = Field(default=None, alias="workflowId")
     idempotency_key: str | None = Field(default=None, alias="idempotencyKey")
     metadata_version: str | None = Field(default=None, alias="metadataVersion")
+    conversation_id: str | None = Field(default=None, alias="conversationId")
     operator_id: str | None = Field(default=None, alias="operatorId")
 
     model_config = ConfigDict(populate_by_name=True)
